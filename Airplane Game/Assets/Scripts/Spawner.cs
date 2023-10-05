@@ -4,8 +4,9 @@ using UnityEngine;
 public class Spawner : MonoBehaviour
 {
     [SerializeField] GameObject enemyPrefab;
-    [SerializeField] float xSpawnPos;
-    [SerializeField] float ySpawnPos;
+    [SerializeField] float maxSpawnPosX;
+    [SerializeField] float minSpawnPosX;
+    [SerializeField] float spawnPosY;
     [SerializeField] float spawnDelay;
 
     bool isSpawningEnemy;
@@ -22,7 +23,7 @@ public class Spawner : MonoBehaviour
     {
         isSpawningEnemy = true;
 
-        Vector2 spawnPos = new Vector2(Random.Range(xSpawnPos, -xSpawnPos), ySpawnPos);
+        Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX + 1), spawnPosY);
         Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
 
         yield return new WaitForSeconds(spawnDelay);

@@ -28,7 +28,7 @@ public class Player : MonoBehaviour
         if (isDead) { return; }
 
         myRigidbody.velocity = new Vector2(0, 10);
-        //myRigidbody.MovePosition(myRigidbody.position + moveInput * moveSpeed * Time.fixedDeltaTime);
+        myRigidbody.MovePosition(myRigidbody.position + moveInput * moveSpeed * Time.fixedDeltaTime);
     }
 
     void OnMove(InputValue value)

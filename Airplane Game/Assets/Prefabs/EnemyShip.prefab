@@ -85,12 +85,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fc1e13bceb71304586f63bcf8110070, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemySpeed: 4
-  xSpawn: 4
-  ySpawn: {fileID: 0}
+  enemySpeed: 10
   bulletPrefab: {fileID: 6292705557243492921, guid: 61db8821b037ecf40928f85efcc09720, type: 3}
   enemyShootTransform: {fileID: 8680607565788297599}
-  spawnBulletTimer: 3
+  shootDelay: 2
 --- !u!1 &8680607565221663082
 GameObject:
   m_ObjectHideFlags: 0
