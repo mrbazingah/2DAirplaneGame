@@ -8,14 +8,42 @@ public class Spawner : MonoBehaviour
     [SerializeField] float minSpawnPosX;
     [SerializeField] float spawnPosY;
     [SerializeField] float spawnDelay;
+    [SerializeField] float timeIncrements;
+    [SerializeField] float spawnIncrease;
 
     bool isSpawningEnemy;
+    bool gameStarted;
+
+    GameManager gameManager;
+    TimerManager timerManager;
+
+    void Start()
+    {
+        gameManager = FindObjectOfType<GameManager>();
+        timerManager = FindObjectOfType<TimerManager>();
+    }
 
     void Update()
     {
+        gameStarted = gameManager.ReturnGameStarted();
+        if (!gameStarted) { return; }
+
         if (!isSpawningEnemy)
         {
             StartCoroutine(SpawnEnemy());
+        }
+
+        IncreaseSpawing();
+    }
+
+    void IncreaseSpawing()
+    {
+        float elapsedTime = timerManager.ReturnTime();
+
+        if (elapsedTime >= timeIncrements)
+        {
+            timeIncrements += timeIncrements;
+            spawnDelay -= spawnIncrease;
         }
     }
 

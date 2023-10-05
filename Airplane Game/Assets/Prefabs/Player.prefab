@@ -257,3 +257,4 @@ MonoBehaviour:
   playerShootTransform: {fileID: 920798054}
   xMinMax: 3.5
   yMinMax: 4.5
+  explosionPrefab: {fileID: 8583753431666797738, guid: d81b86fcb42333a4cb8712341a868882, type: 3}

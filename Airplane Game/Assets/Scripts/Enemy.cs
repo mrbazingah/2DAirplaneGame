@@ -8,34 +8,43 @@ public class Enemy : MonoBehaviour
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] Transform enemyShootTransform;
     [SerializeField] float shootDelay = 2;
+    [SerializeField] GameObject explosionPrefab;
+
+    bool gameStarted;
+    bool isShooting;
 
     Rigidbody2D myRigidbody;
-    GameManager gameSession;
+    GameManager gameManager;
 
     void Start()
     {
         myRigidbody = GetComponent<Rigidbody2D>();
-        gameSession = FindObjectOfType<GameManager>();
-    }
+        gameManager = FindObjectOfType<GameManager>();
 
-    void Update()
-    {
-        shootDelay -= Time.deltaTime;
+        Quaternion rot = Quaternion.Euler(0, 0, -180);
+        transform.rotation = rot;
     }
 
     void FixedUpdate()
     {
+        gameStarted = gameManager.ReturnGameStarted();
+        if (!gameStarted ) { return; }
+
         myRigidbody.velocity = new Vector2(myRigidbody.velocity.x, -enemySpeed);
-        Shoot();
+
+        if (!isShooting)
+        {
+            StartCoroutine(Shooting());
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Bullet"))
         {
-            Destroy(gameObject);
+            Instantiate(explosionPrefab, transform.position, Quaternion.identity);
             Destroy(other.gameObject);
-            gameSession.AddToScore();
+            Destroy(gameObject);
         }
         if (other.CompareTag("ResetCollider"))
         {
@@ -43,12 +52,13 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    void Shoot()
+    IEnumerator Shooting()
     {
-        if (shootDelay < 0)
-        {
-            Instantiate(bulletPrefab, enemyShootTransform.position, transform.rotation);
-            shootDelay = 3;
-        }
+        isShooting = true;
+        Instantiate(bulletPrefab, enemyShootTransform.position, Quaternion.identity);
+
+        yield return new WaitForSeconds(shootDelay);
+
+        isShooting = false;
     }
 }

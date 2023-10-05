@@ -9,6 +9,8 @@ TagManager:
   - EnemyBullet
   - ResetCollider2
   - Enemy
+  - Medkit
+  - Shield
   layers:
   - Default
   - TransparentFX
@@ -51,6 +53,9 @@ TagManager:
     locked: 0
   - name: LandTilemap
     uniqueID: 313823987
+    locked: 0
+  - name: Interactables
+    uniqueID: 3986586151
     locked: 0
   - name: Bullet
     uniqueID: 1146101391

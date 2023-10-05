@@ -7,12 +7,13 @@ public class EnemyBullet : MonoBehaviour
     [SerializeField] float bulletSpeed = 20f;
 
     Rigidbody2D myRigidbody;
-    GameManager gameSession;
 
     void Start()
     {
         myRigidbody = GetComponent<Rigidbody2D>();
-        gameSession = FindObjectOfType<GameManager>();
+
+        Quaternion rot = Quaternion.Euler(0, 0, -180);
+        transform.rotation = rot;
     }
 
     void Update()

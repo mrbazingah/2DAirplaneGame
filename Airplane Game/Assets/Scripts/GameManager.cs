@@ -1,3 +1,4 @@
+using Newtonsoft.Json.Bson;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -6,15 +7,30 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] int score;
-    [SerializeField] TextMeshProUGUI scoreText;
+    [Header("Lives")]
     [SerializeField] int lives;
     [SerializeField] TextMeshProUGUI livesText;
-    [SerializeField] float explosionTimeDelay;
-    [SerializeField] GameObject explosionPrefab;
+    [Header("Countdown")]
+    [SerializeField] int gameCountdown;
+    [SerializeField] TextMeshProUGUI gameCountdownText;
+
+    bool gameStarted = false;
+    bool countingDown = false;
+    int gameCountDownAtStart;
+    int livesAtStart;
+
+    TimerManager timerManager;
 
     private void Awake()
     {
+        timerManager = FindObjectOfType<TimerManager>();
+
+        gameCountDownAtStart = gameCountdown;
+        livesAtStart = lives;
+
+        gameCountdownText.text = gameCountdown.ToString();
+        livesText.text = lives.ToString();
+
         int numberOfGameSessions = FindObjectsOfType<GameManager>().Length;
         if (numberOfGameSessions > 1)
         {
@@ -27,16 +43,36 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void Start()
+    void Update()
     {
-        livesText.text = lives.ToString();
-        scoreText.text = score.ToString();
+        CountdownTillStart();
     }
 
-    public void AddToScore()
+    void CountdownTillStart()
     {
-        score++;
-        scoreText.text = score.ToString();
+        if (gameCountdown > 0 && !countingDown)
+        {
+            gameStarted = false;
+            StartCoroutine(BeginCountDown());
+        }
+        else if (gameCountdown <= 0 && !gameStarted)
+        {
+            gameStarted = true;
+            gameCountdownText.enabled = false;
+            timerManager.BeginTimer();
+        }
+    }
+
+    IEnumerator BeginCountDown()
+    {
+        countingDown = true;
+
+        yield return new WaitForSeconds(1);
+
+        gameCountdown--;
+        gameCountdownText.text = gameCountdown.ToString();
+
+        countingDown = false;
     }
 
     public void LoseLife()
@@ -52,11 +88,26 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void ResetGameSession()
+    public void ResetLives()
     {
-        score = 0;
-        lives = 10;
-        scoreText.text = score.ToString();
+        lives = livesAtStart;
+    }
+
+    public void ResetGame()
+    {
+        lives = livesAtStart;
         livesText.text = lives.ToString();
+
+        gameCountdown = gameCountDownAtStart;
+        gameCountdownText.enabled = true;
+        gameCountdownText.text = gameCountdown.ToString();
+
+        timerManager.StopTimer();
+        timerManager.ResetTimer();
+    }
+
+    public bool ReturnGameStarted()
+    {
+        return gameStarted;
     }
 }
