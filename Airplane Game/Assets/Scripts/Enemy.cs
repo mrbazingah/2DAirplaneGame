@@ -18,6 +18,7 @@ public class Enemy : MonoBehaviour
 
     bool gameStarted;
     bool isShooting;
+    Quaternion rot;
 
     Rigidbody2D myRigidbody;
     GameManager gameManager;
@@ -27,7 +28,7 @@ public class Enemy : MonoBehaviour
         myRigidbody = GetComponent<Rigidbody2D>();
         gameManager = FindObjectOfType<GameManager>();
 
-        Quaternion rot = Quaternion.Euler(0, 0, -180);
+        rot = Quaternion.Euler(0, 0, -180);
         transform.rotation = rot;
 
     }
@@ -50,7 +51,7 @@ public class Enemy : MonoBehaviour
     {
         if (other.CompareTag("Bullet"))
         {
-            Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+            Instantiate(explosionPrefab, transform.position, rot);
             RandomDrop();
             Destroy(other.gameObject);
             Destroy(gameObject);

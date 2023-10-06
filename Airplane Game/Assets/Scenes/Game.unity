@@ -572,7 +572,7 @@ CircleCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -611,7 +611,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 311fe4e8a77c76a4daf5306bd45a83dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 6292705557243492921, guid: 61db8821b037ecf40928f85efcc09720, type: 3}
+  bulletPrefab: {fileID: 2355063339169425859, guid: dcb8e3c4ee80e4946a893395fa400ce7, type: 3}
   shootDelay: 10
   rotationSpeed: 1.5
   rotationModifier: 0
@@ -788,7 +788,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1603444489}
   m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
-  m_LocalPosition: {x: 4, y: -0.98, z: 0}
+  m_LocalPosition: {x: -1, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1158,8 +1158,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 631251688, guid: 58be894f529629a40b5ad8aa7f1a0a1b, type: 3}
+    m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 58be894f529629a40b5ad8aa7f1a0a1b, type: 3}
 --- !u!1001 &6619427139961920453
 PrefabInstance:

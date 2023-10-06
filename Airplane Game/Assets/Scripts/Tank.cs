@@ -32,6 +32,8 @@ public class Tank : MonoBehaviour
     {
         isShooting = true;
 
+        
+
         Instantiate(bulletPrefab, transform.position, Quaternion.identity);
 
         yield return new WaitForSeconds(shootDelay);

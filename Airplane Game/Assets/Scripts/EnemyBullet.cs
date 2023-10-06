@@ -11,9 +11,6 @@ public class EnemyBullet : MonoBehaviour
     void Start()
     {
         myRigidbody = GetComponent<Rigidbody2D>();
-
-        Quaternion rot = Quaternion.Euler(0, 0, -180);
-        transform.rotation = rot;
     }
 
     void Update()
