@@ -28,6 +28,8 @@ public class TimerManager : MonoBehaviour
     public void StopTimer()
     {
         timerGoing = false;
+        string timePlayingString = timePlaying.ToString("mm':'ss'.'ff");
+        timerText.text = timePlayingString;
     }
 
     public void ResetTimer()

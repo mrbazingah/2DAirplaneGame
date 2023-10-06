@@ -10,6 +10,7 @@ public class Spawner : MonoBehaviour
     [SerializeField] float spawnDelay;
     [SerializeField] float timeIncrements;
     [SerializeField] float spawnIncrease;
+    [SerializeField] bool spawnEnemy;
 
     bool isSpawningEnemy;
     bool gameStarted;
@@ -28,7 +29,7 @@ public class Spawner : MonoBehaviour
         gameStarted = gameManager.ReturnGameStarted();
         if (!gameStarted) { return; }
 
-        if (!isSpawningEnemy)
+        if (!isSpawningEnemy && spawnEnemy)
         {
             StartCoroutine(SpawnEnemy());
         }

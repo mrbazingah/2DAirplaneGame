@@ -4,13 +4,14 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - ResetCollider
   - Bullet
   - EnemyBullet
-  - ResetCollider2
   - Enemy
   - Medkit
   - Shield
+  - ResetColliderBottom
+  - ResetColliderTop
+  - ResetCollider
   layers:
   - Default
   - TransparentFX
@@ -56,6 +57,12 @@ TagManager:
     locked: 0
   - name: Interactables
     uniqueID: 3986586151
+    locked: 0
+  - name: Tank
+    uniqueID: 2436387861
+    locked: 0
+  - name: Bomb
+    uniqueID: 4118034171
     locked: 0
   - name: Bullet
     uniqueID: 1146101391

@@ -31,8 +31,8 @@ public class GameManager : MonoBehaviour
         gameCountdownText.text = gameCountdown.ToString();
         livesText.text = lives.ToString();
 
-        int numberOfGameSessions = FindObjectsOfType<GameManager>().Length;
-        if (numberOfGameSessions > 1)
+        int numberOfGameManagers = FindObjectsOfType<GameManager>().Length;
+        if (numberOfGameManagers > 1)
         {
             gameObject.SetActive(false);
             Destroy(gameObject);
@@ -45,6 +45,15 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        if (SceneManager.GetActiveScene().name == "Start")
+        {
+            Destroy(gameObject);
+        }
+        else if (SceneManager.GetActiveScene().name == "Game" && gameCountdown > 0)
+        {
+            gameCountdownText.enabled = true;
+        }
+
         CountdownTillStart();
     }
 
@@ -82,25 +91,27 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Life Lost");
 
-        if (lives < 1)
+        if (lives <= 0)
         {
             SceneManager.LoadScene("GameOver");
+            timerManager.StopTimer();
         }
     }
 
     public void ResetLives()
     {
         lives = livesAtStart;
+        livesText.text = lives.ToString();
+        Debug.Log("Lives reset");
     }
 
     public void ResetGame()
     {
-        lives = livesAtStart;
-        livesText.text = lives.ToString();
-
         gameCountdown = gameCountDownAtStart;
         gameCountdownText.enabled = true;
         gameCountdownText.text = gameCountdown.ToString();
+
+        timerManager = FindObjectOfType<TimerManager>();
 
         timerManager.StopTimer();
         timerManager.ResetTimer();

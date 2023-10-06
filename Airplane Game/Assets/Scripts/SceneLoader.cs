@@ -5,6 +5,13 @@ using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
+    GameManager gameManager;
+
+    private void Awake()
+    {
+        gameManager = FindObjectOfType<GameManager>();
+    }
+
     public void LoadStart()
     {
         SceneManager.LoadScene("Start");
@@ -12,7 +19,10 @@ public class SceneLoader : MonoBehaviour
 
     public void LoadGame()
     {
+        gameManager = FindObjectOfType<GameManager>();
+
         SceneManager.LoadScene("Game");
+        gameManager.ResetLives();
     }
 
     public void Quit()

@@ -28,7 +28,7 @@ public class Player : MonoBehaviour
     void Start()
     {
         myRigidbody = GetComponent<Rigidbody2D>();
-        mySpriteRenderer = GetComponent<SpriteRenderer>();
+        mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         gameManager = FindObjectOfType<GameManager>();
     }
 
@@ -65,18 +65,21 @@ public class Player : MonoBehaviour
             {
                 gameManager.LoseLife();
                 Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-                Destroy(other.gameObject);
             }
+
+            Destroy(other.gameObject);
         }
 
         if (other.CompareTag("Medkit"))
         {
             gameManager.ResetLives();
+            Destroy(other.gameObject);
         }
         if (other.CompareTag("Shield"))
         {
             StopCoroutine(ShieldEffect());
             StartCoroutine(ShieldEffect());
+            Destroy(other.gameObject);
         }
     }
 
@@ -85,10 +88,12 @@ public class Player : MonoBehaviour
         isShielded = true;
 
         mySpriteRenderer.color = shieldColor;
+        mySpriteRenderer.sortingLayerName = "Player"; 
 
         yield return new WaitForSeconds(shieldDuration);
 
         mySpriteRenderer.color = Color.white;
+        mySpriteRenderer.sortingLayerName = "Player";
 
         isShielded = false;
     }

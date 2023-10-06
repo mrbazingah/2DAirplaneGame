@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MoveDown : MonoBehaviour
 {
@@ -19,8 +20,11 @@ public class MoveDown : MonoBehaviour
 
     void FixedUpdate()
     {
-        gameStarted = gameManager.ReturnGameStarted();
-        if (!gameStarted) { return; }
+        if (SceneManager.GetActiveScene().name == "Game")
+        {
+            gameStarted = gameManager.ReturnGameStarted();
+            if (!gameStarted) { return; }
+        }
 
         myRigidbody.velocity = new Vector2(myRigidbody.velocity.x, -speed);
     }

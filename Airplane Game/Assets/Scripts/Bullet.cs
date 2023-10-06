@@ -20,7 +20,7 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("ResetCollider2"))
+        if (other.CompareTag("ResetColliderTop"))
         {
             Destroy(gameObject);
         }

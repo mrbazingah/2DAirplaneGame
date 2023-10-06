@@ -90,6 +90,8 @@ MonoBehaviour:
   enemyShootTransform: {fileID: 8680607565788297599}
   shootDelay: 2
   explosionPrefab: {fileID: 8583753431666797738, guid: d81b86fcb42333a4cb8712341a868882, type: 3}
+  medkitPrefab: {fileID: 2429316979824023869, guid: 47b9de8b7512b9e4baf63266ae0b34cf, type: 3}
+  shieldPrefab: {fileID: 2079684111001275842, guid: 60f025ee8318cb444b5f6c361e030325, type: 3}
 --- !u!1 &8680607565221663082
 GameObject:
   m_ObjectHideFlags: 0
@@ -161,7 +163,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 629807799
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 72c903d4a3c4232499b069fec322ba51, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
