@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -14,6 +13,7 @@ public class Enemy : MonoBehaviour
     [Header("Droping")]
     [SerializeField] GameObject medkitPrefab;
     [SerializeField] GameObject shieldPrefab;
+    [SerializeField] GameObject powerUpPrefab;
     [SerializeField] int dropChance;
 
     bool gameStarted;
@@ -30,7 +30,6 @@ public class Enemy : MonoBehaviour
 
         rot = Quaternion.Euler(0, 0, -180);
         transform.rotation = rot;
-
     }
 
     void FixedUpdate()
@@ -64,19 +63,23 @@ public class Enemy : MonoBehaviour
 
     void RandomDrop()
     {
-        dropChance = Random.Range(1, 7);
+        dropChance = Random.Range(1, dropChance + 1);
 
         if (dropChance == 1)
         {
-            int which = Random.Range(1, 3);
+            int which = Random.Range(1, 4);
 
             if (which == 1)
             {
                 Instantiate(medkitPrefab, transform.position, Quaternion.identity);
             }
-            else if (which <= 2 && which != 1)
+            else if (which == 2)
             {
                 Instantiate(shieldPrefab, transform.position, Quaternion.identity);
+            }
+            else if (which == 3)
+            {
+                Instantiate(powerUpPrefab, transform.position, Quaternion.identity);
             }
         }
     }
@@ -84,6 +87,7 @@ public class Enemy : MonoBehaviour
     IEnumerator Shooting()
     {
         isShooting = true;
+
         Instantiate(bulletPrefab, enemyShootTransform.position, Quaternion.identity);
 
         yield return new WaitForSeconds(shootDelay);

@@ -3,14 +3,17 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
+    [Header("Enemy")]
     [SerializeField] GameObject enemyPrefab;
+    [SerializeField] bool spawnEnemy;
+    [Header("Position")]
     [SerializeField] float maxSpawnPosX;
     [SerializeField] float minSpawnPosX;
     [SerializeField] float spawnPosY;
+    [Header("Spawn")]
     [SerializeField] float spawnDelay;
     [SerializeField] float timeIncrements;
     [SerializeField] float spawnIncrease;
-    [SerializeField] bool spawnEnemy;
 
     bool isSpawningEnemy;
     bool gameStarted;

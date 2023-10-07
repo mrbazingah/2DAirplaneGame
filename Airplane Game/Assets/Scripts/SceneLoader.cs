@@ -21,8 +21,13 @@ public class SceneLoader : MonoBehaviour
     {
         gameManager = FindObjectOfType<GameManager>();
 
+        if (gameManager != null)
+        {
+            gameManager.ResetLives();
+            gameManager.ResetCountdown();
+        }
+
         SceneManager.LoadScene("Game");
-        gameManager.ResetLives();
     }
 
     public void Quit()

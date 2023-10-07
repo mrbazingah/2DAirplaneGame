@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyBullet : MonoBehaviour
@@ -16,6 +14,9 @@ public class EnemyBullet : MonoBehaviour
     void Update()
     {
         myRigidbody.velocity = new Vector2(0, -bulletSpeed);
+
+        Quaternion rot = Quaternion.Euler(0, 0, -180);
+        transform.rotation = rot;
     }
 
     private void OnTriggerEnter2D(Collider2D other)

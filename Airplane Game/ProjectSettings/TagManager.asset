@@ -12,6 +12,7 @@ TagManager:
   - ResetColliderBottom
   - ResetColliderTop
   - ResetCollider
+  - PowerUp
   layers:
   - Default
   - TransparentFX
@@ -72,4 +73,7 @@ TagManager:
     locked: 0
   - name: Player
     uniqueID: 924066169
+    locked: 0
+  - name: Canvas
+    uniqueID: 989396577
     locked: 0

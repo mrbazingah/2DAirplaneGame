@@ -1,6 +1,4 @@
-using Newtonsoft.Json.Bson;
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -13,6 +11,8 @@ public class GameManager : MonoBehaviour
     [Header("Countdown")]
     [SerializeField] int gameCountdown;
     [SerializeField] TextMeshProUGUI gameCountdownText;
+    [Header("Pause Menu")]
+    [SerializeField] GameObject pauseCanvas;
 
     bool gameStarted = false;
     bool countingDown = false;
@@ -30,6 +30,8 @@ public class GameManager : MonoBehaviour
 
         gameCountdownText.text = gameCountdown.ToString();
         livesText.text = lives.ToString();
+
+        pauseCanvas.SetActive(false);
 
         int numberOfGameManagers = FindObjectsOfType<GameManager>().Length;
         if (numberOfGameManagers > 1)
@@ -54,9 +56,19 @@ public class GameManager : MonoBehaviour
             gameCountdownText.enabled = true;
         }
 
+        if (Input.GetKeyDown(KeyCode.Escape) && !pauseCanvas.activeInHierarchy && SceneManager.GetActiveScene().name != "GameOver")
+        {
+            OpenPauseMenu();
+        }
+        else if (Input.GetKeyDown(KeyCode.Escape) && pauseCanvas.activeInHierarchy)
+        {
+            ClosePauseMenu();
+        }
+
         CountdownTillStart();
     }
 
+    #region Countdown
     void CountdownTillStart()
     {
         if (gameCountdown > 0 && !countingDown)
@@ -83,6 +95,21 @@ public class GameManager : MonoBehaviour
 
         countingDown = false;
     }
+    #endregion
+
+    #region Pause Menu
+    void OpenPauseMenu()
+    {
+        pauseCanvas.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    public void ClosePauseMenu()
+    {
+        pauseCanvas.SetActive(false);
+        Time.timeScale = 1f;
+    }
+    #endregion
 
     public void LoseLife()
     {
@@ -98,6 +125,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    #region Reset
     public void ResetLives()
     {
         lives = livesAtStart;
@@ -105,10 +133,15 @@ public class GameManager : MonoBehaviour
         Debug.Log("Lives reset");
     }
 
-    public void ResetGame()
+    public void ResetCountdown()
     {
         gameCountdown = gameCountDownAtStart;
+        gameCountdownText.text = gameCountdown.ToString();
         gameCountdownText.enabled = true;
+    }
+
+    public void ResetGame()
+    {
         gameCountdownText.text = gameCountdown.ToString();
 
         timerManager = FindObjectOfType<TimerManager>();
@@ -116,6 +149,7 @@ public class GameManager : MonoBehaviour
         timerManager.StopTimer();
         timerManager.ResetTimer();
     }
+    #endregion
 
     public bool ReturnGameStarted()
     {

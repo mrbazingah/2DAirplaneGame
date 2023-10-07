@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,11 +14,17 @@ public class Player : MonoBehaviour
     [Header("Shield")]
     [SerializeField] float shieldDuration;
     [SerializeField] Color shieldColor;
+    [Header("Power Up")]
+    [SerializeField] float powerUpDuration;
+    [SerializeField] Transform powerUpShootTransform1;
+    [SerializeField] Transform powerUpShootTransform2;
 
     Vector2 moveInput;
     bool isDead = false;
     bool gameStarted;
+    bool isShooting;
     bool isShielded;
+    bool hasPowerUp;
 
     Rigidbody2D myRigidbody;
     SpriteRenderer mySpriteRenderer;
@@ -41,21 +46,47 @@ public class Player : MonoBehaviour
 
         myRigidbody.velocity = new Vector2(0, 10);
         myRigidbody.MovePosition(myRigidbody.position + moveInput * moveSpeed * Time.fixedDeltaTime);
+
+        Shooting();
     }
 
+    #region Movement
     void OnMove(InputValue value)
     {
         if (isDead || !gameStarted) { return; }
 
         moveInput = value.Get<Vector2>();
     }
+    #endregion
 
-    void OnFire(InputValue value)
+    #region Shoting
+    void Shooting()
     {
-        if (isDead || !gameStarted) { return; }
-
-        Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
+        if (Input.GetKey(KeyCode.Space) && !isShooting)
+        {
+            StartCoroutine(ShootingDelay());
+        }
     }
+
+    IEnumerator ShootingDelay()
+    {
+        isShooting = true;
+
+        if (!hasPowerUp)
+        {
+            Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
+        }
+        else if (hasPowerUp)
+        {
+            Instantiate(bulletPrefab, powerUpShootTransform1.position, transform.rotation);
+            Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
+        }
+
+        yield return new WaitForSeconds(0.15f);
+
+        isShooting = false;
+    }
+    #endregion
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -81,8 +112,15 @@ public class Player : MonoBehaviour
             StartCoroutine(ShieldEffect());
             Destroy(other.gameObject);
         }
+        if (other.CompareTag("PowerUp"))
+        {
+            StopCoroutine(PowerUpEffect());
+            StartCoroutine(PowerUpEffect());
+            Destroy(other.gameObject);
+        }
     }
 
+    #region Upgrades
     IEnumerator ShieldEffect()
     {
         isShielded = true;
@@ -97,4 +135,14 @@ public class Player : MonoBehaviour
 
         isShielded = false;
     }
+
+    IEnumerator PowerUpEffect()
+    {
+        hasPowerUp = true;
+
+        yield return new WaitForSeconds(powerUpDuration);
+
+        hasPowerUp = false;
+    }
+    #endregion
 }
