@@ -59,7 +59,7 @@ public class Player : MonoBehaviour
     }
     #endregion
 
-    #region Shoting
+    #region Shooting
     void Shooting()
     {
         if (Input.GetKey(KeyCode.Space) && !isShooting)
