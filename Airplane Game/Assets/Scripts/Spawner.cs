@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
+    #region Variables
     [Header("Enemy")]
     [SerializeField] GameObject enemyPrefab;
     [SerializeField] bool spawnEnemy;
@@ -20,6 +21,7 @@ public class Spawner : MonoBehaviour
 
     GameManager gameManager;
     TimerManager timerManager;
+    #endregion
 
     void Start()
     {
