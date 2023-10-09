@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    #region Variables
     [Header("Movement")]
     [SerializeField] float enemySpeed;
     [Header("Shooting")]
@@ -22,6 +23,7 @@ public class Enemy : MonoBehaviour
 
     Rigidbody2D myRigidbody;
     GameManager gameManager;
+    #endregion
 
     void Start()
     {

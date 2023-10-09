@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    #region Variables
     [Header("Movement")]
     [SerializeField] float moveSpeed = 1f;
     [Header("Shooting")]
@@ -29,6 +30,7 @@ public class Player : MonoBehaviour
     Rigidbody2D myRigidbody;
     SpriteRenderer mySpriteRenderer;
     GameManager gameManager;
+    #endregion
 
     void Start()
     {
@@ -64,23 +66,34 @@ public class Player : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.Space) && !isShooting)
         {
-            StartCoroutine(ShootingDelay());
+            if (!hasPowerUp)
+            {
+                StartCoroutine(ShootNormal());
+            }
+            else
+            {
+                StartCoroutine(ShootPowerUp());
+            }
         }
     }
 
-    IEnumerator ShootingDelay()
+    IEnumerator ShootNormal()
     {
         isShooting = true;
 
-        if (!hasPowerUp)
-        {
-            Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
-        }
-        else if (hasPowerUp)
-        {
-            Instantiate(bulletPrefab, powerUpShootTransform1.position, transform.rotation);
-            Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
-        }
+        Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
+
+        yield return new WaitForSeconds(0.15f);
+
+        isShooting = false;
+    }
+
+    IEnumerator ShootPowerUp()
+    {
+        isShooting = true;
+
+        Instantiate(bulletPrefab, powerUpShootTransform1.position, transform.rotation);
+        Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
 
         yield return new WaitForSeconds(0.15f);
 
@@ -126,12 +139,10 @@ public class Player : MonoBehaviour
         isShielded = true;
 
         mySpriteRenderer.color = shieldColor;
-        mySpriteRenderer.sortingLayerName = "Player"; 
 
         yield return new WaitForSeconds(shieldDuration);
 
         mySpriteRenderer.color = Color.white;
-        mySpriteRenderer.sortingLayerName = "Player";
 
         isShielded = false;
     }

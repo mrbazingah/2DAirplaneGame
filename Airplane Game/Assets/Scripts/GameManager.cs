@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    #region Variables
     [Header("Lives")]
     [SerializeField] int lives;
     [SerializeField] TextMeshProUGUI livesText;
@@ -20,6 +21,7 @@ public class GameManager : MonoBehaviour
     int livesAtStart;
 
     TimerManager timerManager;
+    #endregion
 
     private void Awake()
     {
