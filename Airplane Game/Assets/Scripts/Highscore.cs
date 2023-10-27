@@ -12,7 +12,8 @@ public class Highscore : MonoBehaviour
     [SerializeField] List<TextMeshProUGUI> nameTexts;
 
     TimeSpan scoresToTime;
-    float elapsedTime;
+    float elapsedTime = 10;
+    bool stopHighscoreCheck;
 
     //PlayerPrefs reference strings
     List<string> scoreRef;
@@ -24,7 +25,7 @@ public class Highscore : MonoBehaviour
     {
         timerManager = FindObjectOfType<TimerManager>();
 
-        GetPreviousHighscores();
+        AddNewHighscore();
     }
 
     private void Update()
@@ -52,12 +53,31 @@ public class Highscore : MonoBehaviour
     void AddNewHighscore()
     {
         scores.Sort();
+        scores.Reverse();
 
         for (int i = 0; i < scores.Count;i++)
         {
-            if (elapsedTime < scores[i])
+            if (stopHighscoreCheck) { return; }
+
+            if (elapsedTime > scores[i])
             {
-                scores[i + 1] = elapsedTime;
+                if (i == 0)
+                {
+                    scores[i] = elapsedTime;
+                }
+                else if (i > 0)
+                {
+                    if (scores[i] < elapsedTime && scores[i + 1] > elapsedTime)
+                    {
+                        scores[i] = elapsedTime;
+                    }
+                    else if (scores[i] < elapsedTime && scores[i + 1] < elapsedTime)
+                    {
+                        scores[i + 1] = elapsedTime;
+                    }
+                }
+
+                stopHighscoreCheck = true;
             }
         }
     }
