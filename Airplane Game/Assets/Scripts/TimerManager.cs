@@ -14,7 +14,7 @@ public class TimerManager : MonoBehaviour
 
     void Start()
     {
-        timerText.text = "00:00.00";
+        timerText.text = "00:00:00";
         timerGoing = false;
     }
 
@@ -29,13 +29,13 @@ public class TimerManager : MonoBehaviour
     public void StopTimer()
     {
         timerGoing = false;
-        string timePlayingString = timePlaying.ToString("mm':'ss'.'ff");
+        string timePlayingString = timePlaying.ToString("mm':'ss':'ff");
         timerText.text = timePlayingString;
     }
 
     public void ResetTimer()
     {
-        timerText.text = "00:00.00";
+        timerText.text = "00:00:00";
     }
 
     IEnumerator UpdateTimer()
@@ -47,7 +47,7 @@ public class TimerManager : MonoBehaviour
             timePlaying = TimeSpan.FromSeconds(elapsedTime);
 
             //Specifing what the timer text should say
-            timePlayingString = timePlaying.ToString("mm':'ss'.'ff");
+            timePlayingString = timePlaying.ToString("mm':'ss':'ff");
             timerText.text = timePlayingString;
 
             yield return null;
