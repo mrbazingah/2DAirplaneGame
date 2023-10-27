@@ -6,8 +6,9 @@ public class Player : MonoBehaviour
 {
     #region Variables
     [Header("Movement")]
-    [SerializeField] float moveSpeed = 1f;
+    [SerializeField] float moveSpeed;
     [Header("Shooting")]
+    [SerializeField] float shootDelay;
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] Transform playerShootTransform;
     [Header("Explosion")]
@@ -21,7 +22,6 @@ public class Player : MonoBehaviour
     [SerializeField] Transform powerUpShootTransform2;
 
     Vector2 moveInput;
-    bool isDead = false;
     bool gameStarted;
     bool isShooting;
     bool isShielded;
@@ -44,8 +44,6 @@ public class Player : MonoBehaviour
         gameStarted = gameManager.ReturnGameStarted();
         if (!gameStarted) { return; }
 
-        if (isDead) { return; }
-
         myRigidbody.velocity = new Vector2(0, 10);
         myRigidbody.MovePosition(myRigidbody.position + moveInput * moveSpeed * Time.fixedDeltaTime);
 
@@ -55,7 +53,7 @@ public class Player : MonoBehaviour
     #region Movement
     void OnMove(InputValue value)
     {
-        if (isDead || !gameStarted) { return; }
+        if (!gameStarted) { return; }
 
         moveInput = value.Get<Vector2>();
     }
@@ -66,36 +64,25 @@ public class Player : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.Space) && !isShooting)
         {
-            if (!hasPowerUp)
-            {
-                StartCoroutine(ShootNormal());
-            }
-            else
-            {
-                StartCoroutine(ShootPowerUp());
-            }
+            StartCoroutine(Shoot());
         }
     }
 
-    IEnumerator ShootNormal()
+    IEnumerator Shoot()
     {
         isShooting = true;
 
-        Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
+        if (!hasPowerUp)
+        {
+            Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
+        }
+        else if (hasPowerUp)
+        {
+            Instantiate(bulletPrefab, powerUpShootTransform1.position, transform.rotation);
+            Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
+        }
 
-        yield return new WaitForSeconds(0.15f);
-
-        isShooting = false;
-    }
-
-    IEnumerator ShootPowerUp()
-    {
-        isShooting = true;
-
-        Instantiate(bulletPrefab, powerUpShootTransform1.position, transform.rotation);
-        Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
-
-        yield return new WaitForSeconds(0.15f);
+        yield return new WaitForSeconds(shootDelay);
 
         isShooting = false;
     }

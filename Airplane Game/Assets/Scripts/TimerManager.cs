@@ -8,6 +8,7 @@ public class TimerManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI timerText;
 
     TimeSpan timePlaying;
+    string timePlayingString;
     bool timerGoing;
     float elapsedTime;
 
@@ -46,7 +47,7 @@ public class TimerManager : MonoBehaviour
             timePlaying = TimeSpan.FromSeconds(elapsedTime);
 
             //Specifing what the timer text should say
-            string timePlayingString = timePlaying.ToString("mm':'ss'.'ff");
+            timePlayingString = timePlaying.ToString("mm':'ss'.'ff");
             timerText.text = timePlayingString;
 
             yield return null;
@@ -56,5 +57,10 @@ public class TimerManager : MonoBehaviour
     public float ReturnTime()
     {
         return elapsedTime;
+    }
+
+    public string ReturnTimePlayingString()
+    {
+        return timePlayingString;
     }
 }

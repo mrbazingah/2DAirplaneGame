@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefab: {fileID: 8680607564351085780, guid: 96614d1fd6caaa640ace013b3d260a97, type: 3}
-  spawnEnemy: 0
+  spawnEnemy: 1
   maxSpawnPosX: 7
   minSpawnPosX: 1
   spawnPosY: 25

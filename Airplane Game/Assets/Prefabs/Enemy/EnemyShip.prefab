@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8680607564351085777}
   - component: {fileID: 8680607564351085782}
   - component: {fileID: 8680607564351085783}
+  - component: {fileID: 5529671025880640930}
   m_Layer: 0
   m_Name: EnemyShip
   m_TagString: Enemy
@@ -94,7 +95,19 @@ MonoBehaviour:
   shieldPrefab: {fileID: 2079684111001275842, guid: 60f025ee8318cb444b5f6c361e030325, type: 3}
   powerUpPrefab: {fileID: 3357196112249332084, guid: 2914bfac576df3347afba15d3f5fde63, type: 3}
   dropChance: 7
-  timeToDrop: 45
+--- !u!114 &5529671025880640930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8680607564351085780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58343999de1a3c64ba8fed446670055c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 10
 --- !u!1 &8680607565221663082
 GameObject:
   m_ObjectHideFlags: 0

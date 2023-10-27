@@ -4,8 +4,6 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     #region Variables
-    [Header("Movement")]
-    [SerializeField] float enemySpeed;
     [Header("Shooting")]
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] Transform enemyShootTransform;
@@ -17,30 +15,18 @@ public class Enemy : MonoBehaviour
     [SerializeField] GameObject powerUpPrefab;
     [SerializeField] int dropChance;
 
-    bool gameStarted;
     bool isShooting;
     Quaternion rot;
-
-    Rigidbody2D myRigidbody;
-    GameManager gameManager;
     #endregion
 
     void Start()
     {
-        myRigidbody = GetComponent<Rigidbody2D>();
-        gameManager = FindObjectOfType<GameManager>();
-
         rot = Quaternion.Euler(0, 0, -180);
         transform.rotation = rot;
     }
 
     void FixedUpdate()
     {
-        gameStarted = gameManager.ReturnGameStarted();
-        if (!gameStarted ) { return; }
-
-        myRigidbody.velocity = new Vector2(myRigidbody.velocity.x, -enemySpeed);
-
         if (!isShooting)
         {
             StartCoroutine(Shooting());
