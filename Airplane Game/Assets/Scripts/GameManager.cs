@@ -79,6 +79,7 @@ public class GameManager : MonoBehaviour
 
         CountdownTillStart();
         StartBossSequence();
+        UpdateCursor();
 
         if (boss != null)
         {
@@ -87,6 +88,18 @@ public class GameManager : MonoBehaviour
             {
                 ProccessWin();
             }
+        }
+    }
+
+    void UpdateCursor()
+    {
+        if (SceneManager.GetActiveScene().name == "Game" || SceneManager.GetActiveScene().name == "BossFight")
+        {
+            Cursor.visible = false;
+        }
+        else
+        {
+            Cursor.visible = true;
         }
     }
 
