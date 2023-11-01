@@ -30,6 +30,29 @@ public class SceneLoader : MonoBehaviour
         SceneManager.LoadScene("Game");
     }
 
+    public void LoadBossBattleLoadingScene()
+    {
+        SceneManager.LoadScene("BossBattleLoading");
+    }
+
+    public void LoadBossBattle()
+    {
+        gameManager = FindObjectOfType<GameManager>();
+
+        if (gameManager != null)
+        {
+            gameManager.ResetLives();
+            gameManager.ResetCountdown();
+        }
+
+        SceneManager.LoadScene("BossBattle");
+    }
+
+    public void LoadWin()
+    {
+        SceneManager.LoadScene("Win");
+    }
+
     public void Quit()
     {
         Application.Quit();

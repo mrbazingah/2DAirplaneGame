@@ -52,3 +52,4 @@ MonoBehaviour:
   spawnDelay: 3
   timeIncrements: 10
   spawnIncrease: 0.5
+  explosioPrefab: {fileID: 8583753431666797738, guid: d81b86fcb42333a4cb8712341a868882, type: 3}

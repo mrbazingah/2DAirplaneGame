@@ -18,10 +18,14 @@ public class MoveDown : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (SceneManager.GetActiveScene().name == "Game")
+        if (SceneManager.GetActiveScene().name == "Game" || SceneManager.GetActiveScene().name == "BossBattle")
         {
             gameStarted = gameManager.ReturnGameStarted();
-            if (!gameStarted) { return; }
+            if (!gameStarted)
+            {
+                myRigidbody.velocity = Vector3.zero;
+                return;
+            }
         }
 
         myRigidbody.velocity = new Vector2(myRigidbody.velocity.x, -speed);

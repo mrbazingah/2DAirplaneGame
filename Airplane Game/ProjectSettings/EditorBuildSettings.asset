@@ -14,5 +14,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: 2e31a3d926c232c49b3390fc4612a0bd
+  - enabled: 1
+    path: Assets/Scenes/BossBattleLoading.unity
+    guid: e16e1c37d412589419dc90bb82a6ec46
+  - enabled: 1
+    path: Assets/Scenes/BossBattle.unity
+    guid: e59aeebcdfc9d7f4b8d9d7d205b4abb1
+  - enabled: 1
+    path: Assets/Scenes/Win.unity
+    guid: 4cd4bc3c28fc03448bd9e6692dd82328
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: f4d57725f333c55428ac392fb6596ba4, type: 2}

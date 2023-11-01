@@ -26,6 +26,7 @@ public class Player : MonoBehaviour
     bool isShooting;
     bool isShielded;
     bool hasPowerUp;
+    float powerUpDurationAtStart;
 
     Rigidbody2D myRigidbody;
     SpriteRenderer mySpriteRenderer;
@@ -34,6 +35,9 @@ public class Player : MonoBehaviour
 
     void Start()
     {
+        powerUpDurationAtStart = powerUpDuration;
+        powerUpDuration = 0;
+
         myRigidbody = GetComponent<Rigidbody2D>();
         mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         gameManager = FindObjectOfType<GameManager>();
@@ -42,12 +46,17 @@ public class Player : MonoBehaviour
     void FixedUpdate()
     {
         gameStarted = gameManager.ReturnGameStarted();
-        if (!gameStarted) { return; }
+        if (!gameStarted) 
+        { 
+            myRigidbody.velocity = Vector3.zero;
+            return; 
+        }
 
         myRigidbody.velocity = new Vector2(0, 10);
         myRigidbody.MovePosition(myRigidbody.position + moveInput * moveSpeed * Time.fixedDeltaTime);
 
         Shooting();
+        PowerUpEffect();
     }
 
     #region Movement
@@ -114,8 +123,7 @@ public class Player : MonoBehaviour
         }
         if (other.CompareTag("PowerUp"))
         {
-            StopCoroutine(PowerUpEffect());
-            StartCoroutine(PowerUpEffect());
+            powerUpDuration = powerUpDurationAtStart;
             Destroy(other.gameObject);
         }
     }
@@ -134,13 +142,18 @@ public class Player : MonoBehaviour
         isShielded = false;
     }
 
-    IEnumerator PowerUpEffect()
+   void PowerUpEffect()
     {
-        hasPowerUp = true;
+        powerUpDuration -= Time.deltaTime;
 
-        yield return new WaitForSeconds(powerUpDuration);
-
-        hasPowerUp = false;
+        if (powerUpDuration > 0)
+        {
+            hasPowerUp = true;
+        }
+        else if (powerUpDuration < 0)
+        {
+            hasPowerUp = false;
+        }
     }
     #endregion
 }

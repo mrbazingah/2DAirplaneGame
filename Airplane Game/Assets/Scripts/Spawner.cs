@@ -15,9 +15,12 @@ public class Spawner : MonoBehaviour
     [SerializeField] float spawnDelay;
     [SerializeField] float timeIncrements;
     [SerializeField] float spawnIncrease;
+    [SerializeField] GameObject explosioPrefab;
 
     bool isSpawningEnemy;
     bool gameStarted;
+    float elapsedTime;
+    GameObject spawned;
 
     GameManager gameManager;
     TimerManager timerManager;
@@ -39,12 +42,24 @@ public class Spawner : MonoBehaviour
             StartCoroutine(SpawnEnemy());
         }
 
+        if (elapsedTime >= 300)
+        {
+            spawnEnemy = false;
+
+            if (spawned != null)
+            {
+                Instantiate(explosioPrefab, spawned.transform.position, Quaternion.identity);
+                Destroy(spawned);
+
+            }
+        }
+
         IncreaseSpawing();
     }
 
     void IncreaseSpawing()
     {
-        float elapsedTime = timerManager.ReturnTime();
+        elapsedTime = timerManager.ReturnTime();
 
         if (elapsedTime >= timeIncrements)
         {
@@ -58,7 +73,7 @@ public class Spawner : MonoBehaviour
         isSpawningEnemy = true;
 
         Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX + 1), spawnPosY);
-        Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+        spawned = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
 
         yield return new WaitForSeconds(spawnDelay);
 

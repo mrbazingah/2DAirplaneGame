@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     [Header("Lives")]
     [SerializeField] int lives;
     [SerializeField] TextMeshProUGUI livesText;
+    [SerializeField] float deathDelay;
     [Header("Countdown")]
     [SerializeField] int gameCountdown;
     [SerializeField] TextMeshProUGUI gameCountdownText;
@@ -17,16 +18,19 @@ public class GameManager : MonoBehaviour
 
     bool gameStarted = false;
     bool countingDown = false;
+    bool bossIsDead;
+    bool bossSequenceStarted;
     int gameCountDownAtStart;
     int livesAtStart;
 
     TimerManager timerManager;
+    SceneLoader sceneLoader;
+    BossHealthBar bossHealthBar;
+    EnemyBoss boss;
     #endregion
 
-    private void Awake()
+    void Awake()
     {
-        timerManager = FindObjectOfType<TimerManager>();
-
         gameCountDownAtStart = gameCountdown;
         livesAtStart = lives;
 
@@ -45,12 +49,18 @@ public class GameManager : MonoBehaviour
         {
             DontDestroyOnLoad(gameObject);
         }
+
+        timerManager = FindObjectOfType<TimerManager>();
+        sceneLoader = FindObjectOfType<SceneLoader>();
+        bossHealthBar = FindObjectOfType<BossHealthBar>();
+        boss = FindObjectOfType<EnemyBoss>();
     }
 
     void Update()
     {
         if (SceneManager.GetActiveScene().name == "Start")
         {
+            gameObject.SetActive(false);
             Destroy(gameObject);
         }
         else if (SceneManager.GetActiveScene().name == "Game" && gameCountdown > 0)
@@ -68,6 +78,16 @@ public class GameManager : MonoBehaviour
         }
 
         CountdownTillStart();
+        StartBossSequence();
+
+        if (boss != null)
+        {
+            float bossHealth = bossHealthBar.GetHealth();
+            if (bossHealth <= 0 && !bossIsDead)
+            {
+                ProccessWin();
+            }
+        }
     }
 
     #region Countdown
@@ -103,13 +123,17 @@ public class GameManager : MonoBehaviour
     void OpenPauseMenu()
     {
         pauseCanvas.SetActive(true);
-        Time.timeScale = 0f;
+        Time.timeScale = 0;
+        gameStarted = false;
     }
 
     public void ClosePauseMenu()
     {
         pauseCanvas.SetActive(false);
-        Time.timeScale = 1f;
+        Time.timeScale = 1;
+
+        ResetCountdown();
+        timerManager.StopTimer();
     }
     #endregion
 
@@ -118,8 +142,6 @@ public class GameManager : MonoBehaviour
         lives--;
         livesText.text = lives.ToString();
 
-        Debug.Log("Life Lost");
-
         if (lives <= 0)
         {
             SceneManager.LoadScene("GameOver");
@@ -127,12 +149,46 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    #region Boss
+    void StartBossSequence()
+    {
+        float elpasedTime = timerManager.ReturnTime();
+
+        if (elpasedTime >= 300 && SceneManager.GetActiveScene().name != "BossBattle" && !bossSequenceStarted)
+        {
+            StartCoroutine(StartBossDelay());
+        }
+        else
+        {
+            bossSequenceStarted = false;
+        }
+    }
+
+    IEnumerator StartBossDelay()
+    {
+        timerManager.StopTimer();
+
+        bossSequenceStarted = true;
+
+        yield return new WaitForSeconds(3);
+
+        sceneLoader.LoadBossBattleLoadingScene();
+        gameObject.SetActive(false);
+        Destroy(gameObject);
+    }
+
+    void ProccessWin()
+    {
+        StartCoroutine(boss.ProccessDeath());
+        bossIsDead = true;
+    }
+    #endregion
+
     #region Reset
     public void ResetLives()
     {
         lives = livesAtStart;
         livesText.text = lives.ToString();
-        Debug.Log("Lives reset");
     }
 
     public void ResetCountdown()
