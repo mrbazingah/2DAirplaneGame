@@ -4,5 +4,5 @@ using UnityEngine;
 
 public class TODO : MonoBehaviour
 {
-    // Add random drops in boss battle
+    // Add pause before you die to boss
 }

@@ -20,6 +20,8 @@ public class GameManager : MonoBehaviour
     bool countingDown = false;
     bool bossIsDead;
     bool bossSequenceStarted;
+    bool pauseMenuIsActive;
+    bool playerIsDead;
     int gameCountDownAtStart;
     int livesAtStart;
 
@@ -68,18 +70,9 @@ public class GameManager : MonoBehaviour
             gameCountdownText.enabled = true;
         }
 
-        if (Input.GetKeyDown(KeyCode.Escape) && !pauseCanvas.activeInHierarchy && SceneManager.GetActiveScene().name != "GameOver")
-        {
-            OpenPauseMenu();
-        }
-        else if (Input.GetKeyDown(KeyCode.Escape) && pauseCanvas.activeInHierarchy)
-        {
-            ClosePauseMenu();
-        }
-
+        PauseMenuInputs();
         CountdownTillStart();
         StartBossSequence();
-        UpdateCursor();
 
         if (boss != null)
         {
@@ -88,18 +81,6 @@ public class GameManager : MonoBehaviour
             {
                 ProccessWin();
             }
-        }
-    }
-
-    void UpdateCursor()
-    {
-        if (SceneManager.GetActiveScene().name == "Game" || SceneManager.GetActiveScene().name == "BossFight")
-        {
-            Cursor.visible = false;
-        }
-        else
-        {
-            Cursor.visible = true;
         }
     }
 
@@ -133,24 +114,45 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Pause Menu
+    void PauseMenuInputs()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape) && !pauseCanvas.activeInHierarchy && SceneManager.GetActiveScene().name != "GameOver")
+        {
+            OpenPauseMenu();
+        }
+        else if (Input.GetKeyDown(KeyCode.Escape) && pauseCanvas.activeInHierarchy)
+        {
+            ClosePauseMenu();
+        }
+    }
+
     void OpenPauseMenu()
     {
         pauseCanvas.SetActive(true);
+        pauseMenuIsActive = true;
         Time.timeScale = 0;
+
         gameStarted = false;
     }
 
     public void ClosePauseMenu()
     {
         pauseCanvas.SetActive(false);
+        pauseMenuIsActive = false;
         Time.timeScale = 1;
 
         ResetCountdown();
         timerManager.StopTimer();
     }
+
+    public bool ReturnPauseMenuIsActive()
+    {
+        return pauseMenuIsActive;
+    }
     #endregion
 
-    public void LoseLife()
+    #region PlayerLives
+    public void PlayerLossLife()
     {
         lives--;
         livesText.text = lives.ToString();
@@ -159,8 +161,23 @@ public class GameManager : MonoBehaviour
         {
             SceneManager.LoadScene("GameOver");
             timerManager.StopTimer();
+
+            if (SceneManager.GetActiveScene().name != "BossBattle" && playerIsDead)
+            {
+                StartCoroutine(ProccesPlayerDeathInBossBattle());
+            }
         }
     }
+
+    IEnumerator ProccesPlayerDeathInBossBattle()
+    {
+        yield return new WaitForSeconds(1);
+
+        PlayerMovement player = FindObjectOfType<PlayerMovement>();
+        SpriteRenderer playerSpriteRenderer = player.GetComponentInChildren<SpriteRenderer>();
+        playerSpriteRenderer = null;
+    }
+    #endregion
 
     #region Boss
     void StartBossSequence()

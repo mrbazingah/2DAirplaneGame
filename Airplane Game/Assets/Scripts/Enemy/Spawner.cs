@@ -20,7 +20,6 @@ public class Spawner : MonoBehaviour
     bool isSpawningEnemy;
     bool gameStarted;
     float elapsedTime;
-    GameObject spawned;
 
     GameManager gameManager;
     TimerManager timerManager;
@@ -45,13 +44,6 @@ public class Spawner : MonoBehaviour
         if (elapsedTime >= 300)
         {
             spawnEnemy = false;
-
-            if (spawned != null)
-            {
-                Instantiate(explosioPrefab, spawned.transform.position, Quaternion.identity);
-                Destroy(spawned);
-
-            }
         }
 
         IncreaseSpawing();
@@ -73,7 +65,8 @@ public class Spawner : MonoBehaviour
         isSpawningEnemy = true;
 
         Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX + 1), spawnPosY);
-        spawned = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+
+        GameObject spawned = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
 
         yield return new WaitForSeconds(spawnDelay);
 

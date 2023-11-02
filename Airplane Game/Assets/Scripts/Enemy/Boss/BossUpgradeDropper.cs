@@ -8,13 +8,13 @@ public class BossUpgradeDropper : MonoBehaviour
 
     bool hasDropped;
 
-    Player player;
+    PlayerMovement player;
     BossHealthBar bossHealthBar;
 
     void Awake()
     {
         bossHealthBar = FindObjectOfType<BossHealthBar>();
-        player = FindObjectOfType<Player>();
+        player = FindObjectOfType<PlayerMovement>();
     }
 
     void Update()

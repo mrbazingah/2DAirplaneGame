@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class UIHandler : MonoBehaviour
+public class MessageManager : MonoBehaviour
 {
     int textLine = 0;
 
