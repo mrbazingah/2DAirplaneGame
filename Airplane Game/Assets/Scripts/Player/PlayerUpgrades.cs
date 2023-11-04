@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class PlayerUpgrades : MonoBehaviour
 {
-    [Header("Explosion")]
-    [SerializeField] GameObject explosionPrefab;
     [Header("Shield")]
     [SerializeField] float shieldDuration;
     [SerializeField] Color shieldColor;
@@ -19,6 +17,7 @@ public class PlayerUpgrades : MonoBehaviour
     TimerManager timerManager;
     SpriteRenderer mySpriteRenderer;
     GameManager gameManager;
+    EffectSpawner effectSpawner;
 
     void Awake()
     {
@@ -28,11 +27,12 @@ public class PlayerUpgrades : MonoBehaviour
         timerManager = FindObjectOfType<TimerManager>();
         mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         gameManager = FindObjectOfType<GameManager>();
+        effectSpawner = FindObjectOfType<EffectSpawner>();
     }
 
     void Update()
     {
-        float elapsedTime = timerManager.ReturnTime();
+        float elapsedTime = timerManager.GetTime();
         if (elapsedTime >= 300)
         {
             isShielded = true;
@@ -47,8 +47,8 @@ public class PlayerUpgrades : MonoBehaviour
         {
             if (!isShielded)
             {
-                gameManager.PlayerLossLife();
-                Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+                gameManager.PlayerLostLife();
+                effectSpawner.SpawnNonMovingExplosion(transform.position);
             }
 
             Destroy(other.gameObject);
@@ -99,7 +99,7 @@ public class PlayerUpgrades : MonoBehaviour
         }
     }
 
-    public bool ReturnHasPowerUp()
+    public bool GetPowerUp()
     {
         return hasPowerUp;
     }

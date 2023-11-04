@@ -39,7 +39,7 @@ public class CursorManager : MonoBehaviour
                 gameManager = FindObjectOfType<GameManager>();
             }
 
-            pauseMenuIsActive = gameManager.ReturnPauseMenuIsActive();
+            pauseMenuIsActive = gameManager.GetPauseMenuIsActive();
             if (pauseMenuIsActive) { Cursor.visible = true; return; }
 
             Cursor.visible = false;

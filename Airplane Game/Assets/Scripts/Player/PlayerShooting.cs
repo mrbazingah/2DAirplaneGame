@@ -26,10 +26,10 @@ public class PlayerShooting : MonoBehaviour
 
     void Update()
     {
-        gameStarted = gameManager.ReturnGameStarted();
+        gameStarted = gameManager.GetGameStarted();
         if (!gameStarted) { return; }
 
-        hasPowerUp = playerUpgrades.ReturnHasPowerUp();
+        hasPowerUp = playerUpgrades.GetPowerUp();
         Shooting();
     }
 

@@ -13,26 +13,26 @@ public class EnemyBoss : MonoBehaviour
     [Header("Shooting")]
     [SerializeField] float shootDelay = 2;
     [SerializeField] GameObject bulletPrefab;
-    [SerializeField] GameObject explosionPrefab;
-    [SerializeField] GameObject bigExplosionPrefab;
     [SerializeField] Transform enemyShootTransform1;
     [SerializeField] Transform enemyShootTransform2;
     [SerializeField] Transform enemyShootTransform3;
     [SerializeField] float damageFromPlayer;
 
-    bool towardsPointA;
     Vector2 localPointA;
     Vector2 localPointB;
+    bool towardsPointA;
     bool isShooting;
-    bool phaseTwoActive = false;
+    bool phaseTwoActive;
     bool gameStarted;
     bool isDead;
+    bool shootDelayAfterGameStarted = true;
     float health;
     float rotation;
 
     GameManager gameManager;
     BossHealthBar healthBar;
     SceneLoader sceneLoader;
+    EffectSpawner effectSpawner;
     #endregion
 
     void Start()
@@ -45,6 +45,7 @@ public class EnemyBoss : MonoBehaviour
         gameManager = FindObjectOfType<GameManager>();
         healthBar = FindObjectOfType<BossHealthBar>();
         sceneLoader = FindObjectOfType<SceneLoader>();
+        effectSpawner = FindObjectOfType<EffectSpawner>();
     }
 
     IEnumerator UpAndDownRoutine()
@@ -77,7 +78,7 @@ public class EnemyBoss : MonoBehaviour
 
     void FixedUpdate()
     {
-        gameStarted = gameManager.ReturnGameStarted();
+        gameStarted = gameManager.GetGameStarted();
         if (!gameStarted || isDead) { return; }
 
         if (!isShooting)
@@ -107,15 +108,15 @@ public class EnemyBoss : MonoBehaviour
         isDead = true;
         yield return new WaitForSeconds(1f);
 
-        Instantiate(bigExplosionPrefab, new Vector2(transform.position.x + 1.5f, transform.position.y), Quaternion.identity);
+        effectSpawner.SpawnBigExplosion(new Vector2(transform.position.x + 1.5f, transform.position.y));
 
         yield return new WaitForSeconds(1f);
 
-        Instantiate(bigExplosionPrefab, new Vector2(transform.position.x - 1.5f, transform.position.y), Quaternion.identity);
+        effectSpawner.SpawnBigExplosion(new Vector2(transform.position.x - 1.5f, transform.position.y));
 
         yield return new WaitForSeconds(1f);
 
-        Instantiate(bigExplosionPrefab, transform.position, Quaternion.identity);
+        effectSpawner.SpawnBigExplosion(transform.position);
 
         yield return new WaitForSeconds(0.2f);
 
@@ -130,6 +131,12 @@ public class EnemyBoss : MonoBehaviour
     IEnumerator Shooting()
     {
         isShooting = true;
+
+        if (shootDelayAfterGameStarted)
+        {
+            yield return new WaitForSeconds(0.5f);
+            shootDelayAfterGameStarted = false;
+        }
 
         if (phaseTwoActive)
         {
@@ -151,7 +158,7 @@ public class EnemyBoss : MonoBehaviour
         if (other.CompareTag("Bullet"))
         {
             Vector2 explosionPos = new Vector2(other.transform.position.x, other.transform.position.y + 1);
-            Instantiate(explosionPrefab, explosionPos, Quaternion.identity);
+            effectSpawner.SpawnNonMovingExplosion(explosionPos);
             Destroy(other.gameObject);
 
             healthBar.TakeDamage(damageFromPlayer);

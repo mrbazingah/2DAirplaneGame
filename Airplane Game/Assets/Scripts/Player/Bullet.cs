@@ -17,7 +17,7 @@ public class Bullet : MonoBehaviour
 
     void Update()
     {
-        gameStarted = gameManager.ReturnGameStarted();
+        gameStarted = gameManager.GetGameStarted();
         if (!gameStarted)
         {
             myRigidbody.velocity = Vector3.zero;

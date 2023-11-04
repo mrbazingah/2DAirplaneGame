@@ -20,7 +20,7 @@ public class MoveDown : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name == "Game" || SceneManager.GetActiveScene().name == "BossBattle")
         {
-            gameStarted = gameManager.ReturnGameStarted();
+            gameStarted = gameManager.GetGameStarted();
             if (!gameStarted)
             {
                 myRigidbody.velocity = Vector3.zero;

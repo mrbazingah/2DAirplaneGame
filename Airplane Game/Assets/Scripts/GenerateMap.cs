@@ -22,7 +22,7 @@ public class GenerateMap : MonoBehaviour
     {
         if (gameManager != null)
         {
-            gameStarted = gameManager.ReturnGameStarted();
+            gameStarted = gameManager.GetGameStarted();
             if (!gameStarted) { return; }
         }
 

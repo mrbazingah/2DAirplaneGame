@@ -69,7 +69,7 @@ public class TimerManager : MonoBehaviour
         }
     }
 
-    public float ReturnTime()
+    public float GetTime()
     {
         return elapsedTime;
     }

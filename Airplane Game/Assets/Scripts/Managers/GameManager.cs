@@ -145,14 +145,14 @@ public class GameManager : MonoBehaviour
         timerManager.StopTimer();
     }
 
-    public bool ReturnPauseMenuIsActive()
+    public bool GetPauseMenuIsActive()
     {
         return pauseMenuIsActive;
     }
     #endregion
 
-    #region PlayerLives
-    public void PlayerLossLife()
+    #region Player
+    public void PlayerLostLife()
     {
         lives--;
         livesText.text = lives.ToString();
@@ -171,18 +171,19 @@ public class GameManager : MonoBehaviour
 
     IEnumerator ProccesPlayerDeathInBossBattle()
     {
-        yield return new WaitForSeconds(1);
 
         PlayerMovement player = FindObjectOfType<PlayerMovement>();
         SpriteRenderer playerSpriteRenderer = player.GetComponentInChildren<SpriteRenderer>();
-        playerSpriteRenderer = null;
+        playerSpriteRenderer.enabled = false;
+
+        yield return new WaitForSeconds(1);
     }
     #endregion
 
     #region Boss
     void StartBossSequence()
     {
-        float elpasedTime = timerManager.ReturnTime();
+        float elpasedTime = timerManager.GetTime();
 
         if (elpasedTime >= 300 && SceneManager.GetActiveScene().name != "BossBattle" && !bossSequenceStarted)
         {
@@ -239,7 +240,7 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-    public bool ReturnGameStarted()
+    public bool GetGameStarted()
     {
         return gameStarted;
     }

@@ -22,6 +22,14 @@ public class MessageManager : MonoBehaviour
         OnButtonClick();
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            OnButtonClick();
+        }
+    }
+
     public void OnButtonClick()
     {
         if (textWriterSingle != null && textWriterSingle.IsActive())

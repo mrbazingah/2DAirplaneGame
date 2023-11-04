@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class Spawner : MonoBehaviour
+public class EnemySpawner : MonoBehaviour
 {
     #region Variables
     [Header("Enemy")]
@@ -15,7 +15,6 @@ public class Spawner : MonoBehaviour
     [SerializeField] float spawnDelay;
     [SerializeField] float timeIncrements;
     [SerializeField] float spawnIncrease;
-    [SerializeField] GameObject explosioPrefab;
 
     bool isSpawningEnemy;
     bool gameStarted;
@@ -23,17 +22,19 @@ public class Spawner : MonoBehaviour
 
     GameManager gameManager;
     TimerManager timerManager;
+    EffectSpawner effectSpawner;
     #endregion
 
     void Start()
     {
         gameManager = FindObjectOfType<GameManager>();
         timerManager = FindObjectOfType<TimerManager>();
+        effectSpawner = FindObjectOfType<EffectSpawner>();
     }
 
     void Update()
     {
-        gameStarted = gameManager.ReturnGameStarted();
+        gameStarted = gameManager.GetGameStarted();
         if (!gameStarted) { return; }
 
         if (!isSpawningEnemy && spawnEnemy)
@@ -41,17 +42,13 @@ public class Spawner : MonoBehaviour
             StartCoroutine(SpawnEnemy());
         }
 
-        if (elapsedTime >= 300)
-        {
-            spawnEnemy = false;
-        }
-
         IncreaseSpawing();
+        DestroyEnemies();
     }
 
     void IncreaseSpawing()
     {
-        elapsedTime = timerManager.ReturnTime();
+        elapsedTime = timerManager.GetTime();
 
         if (elapsedTime >= timeIncrements)
         {
@@ -64,12 +61,32 @@ public class Spawner : MonoBehaviour
     {
         isSpawningEnemy = true;
 
-        Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX + 1), spawnPosY);
-
-        GameObject spawned = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+        Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX), spawnPosY);
+        Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
 
         yield return new WaitForSeconds(spawnDelay);
 
         isSpawningEnemy = false;
+    }
+
+    void DestroyEnemies()
+    {
+        if (elapsedTime >= 300)
+        {
+            spawnEnemy = false;
+
+            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+            for (int i = 0; i < enemies.Length; i++)
+            {
+                effectSpawner.SpawnExplosion(enemies[i].transform.position);
+                Destroy(enemies[i]);
+            }
+
+            GameObject[] enemyBullets = GameObject.FindGameObjectsWithTag("EnemyBullet");
+            for (int i = 0; i < enemyBullets.Length; i++)
+            {
+                Destroy(enemyBullets[i]);
+            }
+        }
     }
 }

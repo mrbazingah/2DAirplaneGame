@@ -8,7 +8,6 @@ public class Enemy : MonoBehaviour
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] Transform enemyShootTransform;
     [SerializeField] float shootDelay = 2;
-    [SerializeField] GameObject explosionPrefab;
     [Header("Droping")]
     [SerializeField] GameObject[] upgradeArray;
     [SerializeField] int dropChance;
@@ -18,6 +17,7 @@ public class Enemy : MonoBehaviour
     Quaternion rot;
 
     GameManager gameManager;
+    EffectSpawner effectSpawner;
     #endregion
 
     void Start()
@@ -26,11 +26,12 @@ public class Enemy : MonoBehaviour
         transform.rotation = rot;
 
         gameManager = FindObjectOfType<GameManager>();
+        effectSpawner = FindObjectOfType<EffectSpawner>();
     }
 
     void FixedUpdate()
     {
-        gameStarted = gameManager.ReturnGameStarted();
+        gameStarted = gameManager.GetGameStarted();
         if (!gameStarted) { return; }
 
         if (!isShooting)
@@ -38,13 +39,23 @@ public class Enemy : MonoBehaviour
             StartCoroutine(Shooting());
         }
     }
-    
+
+    IEnumerator Shooting()
+    {
+        isShooting = true;
+
+        Instantiate(bulletPrefab, enemyShootTransform.position, Quaternion.identity);
+
+        yield return new WaitForSeconds(shootDelay);
+
+        isShooting = false;
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Bullet"))
         {
-            Instantiate(explosionPrefab, transform.position, rot);
+            effectSpawner.SpawnExplosion(transform.position);
             RandomDrop();
             Destroy(other.gameObject);
             Destroy(gameObject);
@@ -63,16 +74,5 @@ public class Enemy : MonoBehaviour
         {
             Instantiate(upgradeArray[Random.Range(0, upgradeArray.Length)], transform.position, Quaternion.identity);
         }
-    }
-
-    IEnumerator Shooting()
-    {
-        isShooting = true;
-
-        Instantiate(bulletPrefab, enemyShootTransform.position, Quaternion.identity);
-
-        yield return new WaitForSeconds(shootDelay);
-
-        isShooting = false;
     }
 }
