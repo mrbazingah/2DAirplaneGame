@@ -23,12 +23,17 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         gameStarted = gameManager.GetGameStarted();
-        if (!gameStarted) 
-        { 
+        if (!gameStarted)
+        {
             myRigidbody.velocity = Vector3.zero;
-            return; 
+            return;
         }
 
+        Movement();
+    }
+
+    void Movement()
+    {
         myRigidbody.velocity = new Vector2(0, 10);
         myRigidbody.MovePosition(myRigidbody.position + moveInput * moveSpeed * Time.fixedDeltaTime);
     }

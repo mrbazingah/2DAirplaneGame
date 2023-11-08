@@ -25,6 +25,7 @@ public class EnemyBoss : MonoBehaviour
     bool phaseTwoActive;
     bool gameStarted;
     bool isDead;
+    bool playerIsDead;
     bool shootDelayAfterGameStarted = true;
     float health;
     float rotation;
@@ -37,15 +38,15 @@ public class EnemyBoss : MonoBehaviour
 
     void Start()
     {
-        localPointA = (Vector2)transform.position + pointA;
-        localPointB = (Vector2)transform.position + pointB;
-
-        StartCoroutine(UpAndDownRoutine());
-
         gameManager = FindObjectOfType<GameManager>();
         healthBar = FindObjectOfType<BossHealthBar>();
         sceneLoader = FindObjectOfType<SceneLoader>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
+
+        localPointA = (Vector2)transform.position + pointA;
+        localPointB = (Vector2)transform.position + pointB;
+
+        StartCoroutine(UpAndDownRoutine());
     }
 
     IEnumerator UpAndDownRoutine()
@@ -55,7 +56,8 @@ public class EnemyBoss : MonoBehaviour
             towardsPointA = !towardsPointA;
             float progress = 0;
 
-            while (progress < 1 && !isDead)
+            playerIsDead = gameManager.GetPlayerIsDead();
+            while (progress < 1 && (!isDead || !playerIsDead))
             {
                 float smoothProgress = Mathf.Pow(progress, 2) * (3f - 2f * progress);
 

@@ -24945,6 +24945,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tilemap: {fileID: 1444262477903726675}
   yPos: 189
+  despawnDelay: 0
 --- !u!114 &8916528562728245116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24954,7 +24955,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1444262477903726675}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58343999de1a3c64ba8fed446670055c, type: 3}
+  m_Script: {fileID: 11500000, guid: 8b4855c8418d8fe48b4c59ded1ad454e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 7

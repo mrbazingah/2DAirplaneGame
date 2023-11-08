@@ -27,7 +27,7 @@ public class SceneLoader : MonoBehaviour
             gameManager.ResetCountdown();
         }
 
-        SceneManager.LoadScene("Game");
+        SceneManager.LoadScene("MainGame");
     }
 
     public void LoadBossBattleLoadingScene()
