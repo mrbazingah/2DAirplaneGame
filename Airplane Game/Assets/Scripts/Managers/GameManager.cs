@@ -15,8 +15,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI gameCountdownText;
     [Header("Pause Menu")]
     [SerializeField] GameObject pauseCanvas;
-
     [SerializeField] bool gameStarted = false;
+
     bool countingDown = false;
     bool bossIsDead;
     bool bossSequenceStarted;
