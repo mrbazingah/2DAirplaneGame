@@ -1350,7 +1350,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1460135590, guid: a6953af91647c1a46b4a1572d856a779, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 160
+      value: 159.99998
       objectReference: {fileID: 0}
     - target: {fileID: 1460135590, guid: a6953af91647c1a46b4a1572d856a779, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -1522,7 +1522,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8901195766097930801, guid: a6953af91647c1a46b4a1572d856a779, type: 3}
       propertyPath: deathDelay
+<<<<<<< Updated upstream
       value: 2
+=======
+      value: 5
+>>>>>>> Stashed changes
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a6953af91647c1a46b4a1572d856a779, type: 3}

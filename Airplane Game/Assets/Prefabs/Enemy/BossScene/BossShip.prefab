@@ -281,8 +281,8 @@ CapsuleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.0056778654, y: -0.045421686}
-  m_Size: {x: 1.8476236, y: 1.3406719}
+  m_Offset: {x: -0.0000000051022737, y: 0.049934473}
+  m_Size: {x: 1.9613376, y: 0.9178323}
   m_Direction: 1
 --- !u!114 &9135137890533022064
 MonoBehaviour:
@@ -302,8 +302,6 @@ MonoBehaviour:
   timeToPauseOnPoint: 0.2
   shootDelay: 0.55
   bulletPrefab: {fileID: 6292705557243492921, guid: 61db8821b037ecf40928f85efcc09720, type: 3}
-  explosionPrefab: {fileID: 8583753431666797738, guid: 5dd6a3ac6dbb9f54a85d209799e1a3d9, type: 3}
-  bigExplosionPrefab: {fileID: 3316368061292243164, guid: 4b03abd4628cfe344a417c1bd8527897, type: 3}
   enemyShootTransform1: {fileID: 9135137889564802262}
   enemyShootTransform2: {fileID: 482220597743635001}
   enemyShootTransform3: {fileID: 2352893543483945201}

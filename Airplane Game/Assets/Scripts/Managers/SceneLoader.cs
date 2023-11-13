@@ -48,6 +48,11 @@ public class SceneLoader : MonoBehaviour
         SceneManager.LoadScene("BossBattle");
     }
 
+    public void LoadGameOver()
+    {
+        SceneManager.LoadScene("GameOver");
+    }
+
     public void LoadWin()
     {
         SceneManager.LoadScene("Win");

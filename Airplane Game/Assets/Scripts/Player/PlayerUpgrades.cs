@@ -32,7 +32,7 @@ public class PlayerUpgrades : MonoBehaviour
 
     void Update()
     {
-        float elapsedTime = timerManager.GetTime();
+        float elapsedTime = timerManager.GetElapsedTime();
         if (elapsedTime >= 300)
         {
             isShielded = true;

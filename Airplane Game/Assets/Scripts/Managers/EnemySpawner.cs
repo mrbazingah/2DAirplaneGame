@@ -48,7 +48,7 @@ public class EnemySpawner : MonoBehaviour
 
     void IncreaseSpawing()
     {
-        elapsedTime = timerManager.GetTime();
+        elapsedTime = timerManager.GetElapsedTime();
 
         if (elapsedTime >= timeIncrements)
         {

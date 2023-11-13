@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
     bool bossIsDead;
     bool bossSequenceStarted;
     bool pauseMenuIsActive;
-    bool playerIsDead;
+    bool playerIsDead = false;
     int gameCountDownAtStart;
     int livesAtStart;
 
@@ -79,7 +79,7 @@ public class GameManager : MonoBehaviour
             float bossHealth = bossHealthBar.GetHealth();
             if (bossHealth <= 0 && !bossIsDead)
             {
-                ProccessWin();
+                ProcessWin();
             }
         }
     }
@@ -154,6 +154,7 @@ public class GameManager : MonoBehaviour
     #region Player
     public void PlayerLostLife()
     {
+<<<<<<< Updated upstream
         lives--;
         livesText.text = lives.ToString();
 
@@ -172,16 +173,35 @@ public class GameManager : MonoBehaviour
                 SceneManager.LoadScene("GameOver");
                 playerIsDead = false;
             }
+=======
+        if (lives <= 0 && !playerIsDead)
+        {
+            StartCoroutine(ProcessPlayerDeath());
+        }
+        else if (lives > 0)
+        {
+            lives--;
+            livesText.text = lives.ToString();
+>>>>>>> Stashed changes
         }
     }
 
-    IEnumerator ProccesPlayerDeathInBossBattle()
+    IEnumerator ProcessPlayerDeath()
     {
+<<<<<<< Updated upstream
+=======
+        playerIsDead = true;
+        gameStarted = false;
+
+        timerManager.StopTimer();
+
+>>>>>>> Stashed changes
         PlayerMovement player = FindObjectOfType<PlayerMovement>();
 
         SpriteRenderer playerSpriteRenderer = player.GetComponentInChildren<SpriteRenderer>();
         playerSpriteRenderer.enabled = false;
 
+<<<<<<< Updated upstream
         CapsuleCollider2D playerCapsuleCollider = player.GetComponent<CapsuleCollider2D>();
         playerCapsuleCollider.enabled = false;
 
@@ -189,6 +209,11 @@ public class GameManager : MonoBehaviour
 
         SceneManager.LoadScene("GameOver");
         playerIsDead = false;
+=======
+        yield return new WaitForSeconds(deathDelay);
+
+        sceneLoader.LoadGameOver();
+>>>>>>> Stashed changes
     }
 
     public bool GetPlayerIsDead()
@@ -200,7 +225,7 @@ public class GameManager : MonoBehaviour
     #region Boss
     void StartBossSequence()
     {
-        float elpasedTime = timerManager.GetTime();
+        float elpasedTime = timerManager.GetElapsedTime();
 
         if (elpasedTime >= 300 && SceneManager.GetActiveScene().name != "BossBattle" && !bossSequenceStarted)
         {
@@ -225,7 +250,7 @@ public class GameManager : MonoBehaviour
         Destroy(gameObject);
     }
 
-    void ProccessWin()
+    void ProcessWin()
     {
         StartCoroutine(boss.ProccessDeath());
         bossIsDead = true;
