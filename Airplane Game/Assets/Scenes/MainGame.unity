@@ -1061,6 +1061,18 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 519420031}
+    - target: {fileID: 7155648695734925486, guid: a6953af91647c1a46b4a1572d856a779, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155648695791425326, guid: a6953af91647c1a46b4a1572d856a779, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -102.10002
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155648695791425326, guid: a6953af91647c1a46b4a1572d856a779, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -211.2
+      objectReference: {fileID: 0}
     - target: {fileID: 7155648696442639960, guid: a6953af91647c1a46b4a1572d856a779, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -1108,6 +1120,10 @@ PrefabInstance:
     - target: {fileID: 7155648696442639961, guid: a6953af91647c1a46b4a1572d856a779, type: 3}
       propertyPath: m_Name
       value: GameManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 7155648696726717064, guid: a6953af91647c1a46b4a1572d856a779, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -215.88782
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a6953af91647c1a46b4a1572d856a779, type: 3}

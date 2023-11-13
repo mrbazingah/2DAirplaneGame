@@ -92,7 +92,7 @@ public class GameManager : MonoBehaviour
             gameStarted = false;
             StartCoroutine(BeginCountDown());
         }
-        else if (gameCountdown <= 0 && !gameStarted)
+        else if (gameCountdown <= 0 && !gameStarted && !playerIsDead)
         {
             gameStarted = true;
             gameCountdownText.enabled = false;
@@ -154,7 +154,6 @@ public class GameManager : MonoBehaviour
     #region Player
     public void PlayerLostLife()
     {
-<<<<<<< Updated upstream
         lives--;
         livesText.text = lives.ToString();
 
@@ -166,124 +165,118 @@ public class GameManager : MonoBehaviour
 
             if (SceneManager.GetActiveScene().name == "BossBattle")
             {
-                StartCoroutine(ProccesPlayerDeathInBossBattle());
+                StartCoroutine(ProcessPlayerDeath());
             }
             else if (SceneManager.GetActiveScene().name != "BossBattle")
             {
                 SceneManager.LoadScene("GameOver");
                 playerIsDead = false;
             }
-=======
-        if (lives <= 0 && !playerIsDead)
-        {
-            StartCoroutine(ProcessPlayerDeath());
+            if (lives <= 0 && !playerIsDead)
+            {
+                StartCoroutine(ProcessPlayerDeath());
+            }
+            else if (lives > 0)
+            {
+                lives--;
+                livesText.text = lives.ToString();
+            }
         }
-        else if (lives > 0)
+    }
+
+        IEnumerator ProcessPlayerDeath()
         {
-            lives--;
+            playerIsDead = true;
+            gameStarted = false;
+
+            timerManager.StopTimer();
+
+            PlayerMovement player = FindObjectOfType<PlayerMovement>();
+
+            SpriteRenderer playerSpriteRenderer = player.GetComponentInChildren<SpriteRenderer>();
+            playerSpriteRenderer.enabled = false;
+
+            CapsuleCollider2D playerCapsuleCollider = player.GetComponent<CapsuleCollider2D>();
+            playerCapsuleCollider.enabled = false;
+
+            yield return new WaitForSeconds(deathDelay);
+
+            SceneManager.LoadScene("GameOver");
+            playerIsDead = false;
+
+            yield return new WaitForSeconds(deathDelay);
+
+            sceneLoader.LoadGameOver();
+        }
+
+        public bool GetPlayerIsDead()
+        {
+            return playerIsDead;
+        }
+        #endregion
+
+        #region Boss
+        void StartBossSequence()
+        {
+            float elpasedTime = timerManager.GetElapsedTime();
+
+            if (elpasedTime >= 300 && SceneManager.GetActiveScene().name != "BossBattle" && !bossSequenceStarted)
+            {
+                StartCoroutine(StartBossDelay());
+            }
+            else
+            {
+                bossSequenceStarted = false;
+            }
+        }
+
+        IEnumerator StartBossDelay()
+        {
+            timerManager.StopTimer();
+
+            bossSequenceStarted = true;
+
+            yield return new WaitForSeconds(3);
+
+            sceneLoader.LoadBossBattleLoadingScene();
+            gameObject.SetActive(false);
+            Destroy(gameObject);
+        }
+
+        void ProcessWin()
+        {
+            StartCoroutine(boss.ProccessDeath());
+            bossIsDead = true;
+        }
+        #endregion
+
+        #region Reset
+        public void ResetLives()
+        {
+            lives = livesAtStart;
             livesText.text = lives.ToString();
->>>>>>> Stashed changes
         }
-    }
 
-    IEnumerator ProcessPlayerDeath()
-    {
-<<<<<<< Updated upstream
-=======
-        playerIsDead = true;
-        gameStarted = false;
-
-        timerManager.StopTimer();
-
->>>>>>> Stashed changes
-        PlayerMovement player = FindObjectOfType<PlayerMovement>();
-
-        SpriteRenderer playerSpriteRenderer = player.GetComponentInChildren<SpriteRenderer>();
-        playerSpriteRenderer.enabled = false;
-
-<<<<<<< Updated upstream
-        CapsuleCollider2D playerCapsuleCollider = player.GetComponent<CapsuleCollider2D>();
-        playerCapsuleCollider.enabled = false;
-
-        yield return new WaitForSeconds(deathDelay);
-
-        SceneManager.LoadScene("GameOver");
-        playerIsDead = false;
-=======
-        yield return new WaitForSeconds(deathDelay);
-
-        sceneLoader.LoadGameOver();
->>>>>>> Stashed changes
-    }
-
-    public bool GetPlayerIsDead()
-    {
-        return playerIsDead;
-    }
-    #endregion
-
-    #region Boss
-    void StartBossSequence()
-    {
-        float elpasedTime = timerManager.GetElapsedTime();
-
-        if (elpasedTime >= 300 && SceneManager.GetActiveScene().name != "BossBattle" && !bossSequenceStarted)
+        public void ResetCountdown()
         {
-            StartCoroutine(StartBossDelay());
+            gameCountdown = gameCountDownAtStart;
+            gameCountdownText.text = gameCountdown.ToString();
+            gameCountdownText.enabled = true;
         }
-        else
+
+        public void ResetGame()
         {
-            bossSequenceStarted = false;
+            gameCountdownText.text = gameCountdown.ToString();
+
+            timerManager = FindObjectOfType<TimerManager>();
+
+            timerManager.StopTimer();
+            timerManager.ResetTimer();
         }
-    }
+        #endregion
 
-    IEnumerator StartBossDelay()
-    {
-        timerManager.StopTimer();
-
-        bossSequenceStarted = true;
-
-        yield return new WaitForSeconds(3);
-
-        sceneLoader.LoadBossBattleLoadingScene();
-        gameObject.SetActive(false);
-        Destroy(gameObject);
-    }
-
-    void ProcessWin()
-    {
-        StartCoroutine(boss.ProccessDeath());
-        bossIsDead = true;
-    }
-    #endregion
-
-    #region Reset
-    public void ResetLives()
-    {
-        lives = livesAtStart;
-        livesText.text = lives.ToString();
-    }
-
-    public void ResetCountdown()
-    {
-        gameCountdown = gameCountDownAtStart;
-        gameCountdownText.text = gameCountdown.ToString();
-        gameCountdownText.enabled = true;
-    }
-
-    public void ResetGame()
-    {
-        gameCountdownText.text = gameCountdown.ToString();
-
-        timerManager = FindObjectOfType<TimerManager>();
-
-        timerManager.StopTimer();
-        timerManager.ResetTimer();
-    }
-    #endregion
-
-    public bool GetGameStarted()
-    {
-        return gameStarted;
-    }
+        public bool GetGameStarted()
+        {
+            return gameStarted;
+        }
 }
