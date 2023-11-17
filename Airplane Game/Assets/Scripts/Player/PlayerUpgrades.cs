@@ -12,6 +12,7 @@ public class PlayerUpgrades : MonoBehaviour
     [SerializeField] float powerUpDuration;
 
     float powerUpDurationAtStart;
+    float sheildDurationAtStart;
     bool hasPowerUp;
 
     TimerManager timerManager;
@@ -23,6 +24,8 @@ public class PlayerUpgrades : MonoBehaviour
     {
         powerUpDurationAtStart = powerUpDuration;
         powerUpDuration = 0;
+        sheildDurationAtStart = shieldDuration;
+        shieldDuration = 0;
 
         timerManager = FindObjectOfType<TimerManager>();
         mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -39,6 +42,7 @@ public class PlayerUpgrades : MonoBehaviour
         }
 
         PowerUpEffect();
+        ShieldEffect();
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -61,8 +65,7 @@ public class PlayerUpgrades : MonoBehaviour
         }
         if (other.CompareTag("Shield"))
         {
-            StopCoroutine(ShieldEffect());
-            StartCoroutine(ShieldEffect());
+            shieldDuration = sheildDurationAtStart;
             Destroy(other.gameObject);
         }
         if (other.CompareTag("PowerUp"))
@@ -72,19 +75,24 @@ public class PlayerUpgrades : MonoBehaviour
         }
     }
 
-    IEnumerator ShieldEffect()
+    void ShieldEffect()
     {
-        isShielded = true;
+        shieldDuration -= Time.deltaTime;
 
-        mySpriteRenderer.color = shieldColor;
+        if (shieldDuration > 0)
+        {
+            isShielded = true;
 
-        yield return new WaitForSeconds(shieldDuration);
+            mySpriteRenderer.color = shieldColor;
+        }
+        else if (shieldDuration < 0)
+        {
+            mySpriteRenderer.color = Color.white;
 
-        mySpriteRenderer.color = Color.white;
-
-        isShielded = false;
+            isShielded = false;
+        }
     }
-
+        
     void PowerUpEffect()
     {
         powerUpDuration -= Time.deltaTime;

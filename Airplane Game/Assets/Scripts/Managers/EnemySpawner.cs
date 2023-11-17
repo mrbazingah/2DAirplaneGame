@@ -12,13 +12,18 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] float minSpawnPosX;
     [SerializeField] float spawnPosY;
     [Header("Spawn")]
+    [SerializeField] float[] spawnDelays;
+    [SerializeField] float[] spawnIncreases;
+    [SerializeField] float timeIncrement;
+
     [SerializeField] float spawnDelay;
-    [SerializeField] float timeIncrements;
     [SerializeField] float spawnIncrease;
+    float timeIncrementAtStart;
 
     bool isSpawningEnemy;
     bool gameStarted;
     float elapsedTime;
+    int difficulty;
 
     GameManager gameManager;
     TimerManager timerManager;
@@ -27,9 +32,23 @@ public class EnemySpawner : MonoBehaviour
 
     void Start()
     {
+        ManageDifficulty();
+
+        timeIncrementAtStart = timeIncrement;
+
         gameManager = FindObjectOfType<GameManager>();
         timerManager = FindObjectOfType<TimerManager>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
+    }
+
+    void ManageDifficulty()
+    {
+        difficulty = PlayerPrefs.GetInt("Difficulty");
+
+        Debug.Log(difficulty.ToString());
+
+        spawnDelay = spawnDelays[difficulty];
+        spawnIncrease = spawnIncreases[difficulty];
     }
 
     void Update()
@@ -50,9 +69,9 @@ public class EnemySpawner : MonoBehaviour
     {
         elapsedTime = timerManager.GetElapsedTime();
 
-        if (elapsedTime >= timeIncrements)
+        if (elapsedTime >= timeIncrement)
         {
-            timeIncrements += timeIncrements;
+            timeIncrement += timeIncrement;
             spawnDelay -= spawnIncrease;
         }
     }

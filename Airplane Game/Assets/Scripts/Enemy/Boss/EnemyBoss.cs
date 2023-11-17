@@ -18,15 +18,20 @@ public class EnemyBoss : MonoBehaviour
     [SerializeField] Transform enemyShootTransform3;
     [SerializeField] float damageFromPlayer;
 
+    //Movement
     Vector2 localPointA;
     Vector2 localPointB;
     bool towardsPointA;
+    //Shooting
     bool isShooting;
-    bool phaseTwoActive;
-    bool gameStarted;
-    bool isDead;
-    bool playerIsDead;
     bool shootDelayAfterGameStarted = true;
+    bool phaseTwoActive;
+    //Game
+    bool gameStarted;
+    bool playerIsDead;
+    int difficulty;
+    //Other
+    bool isDead;
     float health;
     float rotation;
 
@@ -35,6 +40,20 @@ public class EnemyBoss : MonoBehaviour
     SceneLoader sceneLoader;
     EffectSpawner effectSpawner;
     #endregion
+
+    void Awake()
+    {
+        ManageDifficulty();
+    }
+
+    void ManageDifficulty()
+    {
+        difficulty = PlayerPrefs.GetInt("Difficulty");
+
+        Debug.Log(difficulty.ToString());
+
+
+    }
 
     void Start()
     {
@@ -48,6 +67,8 @@ public class EnemyBoss : MonoBehaviour
 
         StartCoroutine(UpAndDownRoutine());
     }
+
+
 
     IEnumerator UpAndDownRoutine()
     {

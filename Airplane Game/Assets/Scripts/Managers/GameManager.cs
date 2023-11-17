@@ -17,13 +17,17 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject pauseCanvas;
     [SerializeField] bool gameStarted = false;
 
+    //Game
     bool countingDown = false;
-    bool bossIsDead;
-    bool bossSequenceStarted;
     bool pauseMenuIsActive;
-    bool playerIsDead = false;
+    bool countDownIsDone;
     int gameCountDownAtStart;
     int livesAtStart;
+    //Boss
+    bool bossIsDead;
+    bool bossSequenceStarted;
+    //Player
+    bool playerIsDead = false;
 
     TimerManager timerManager;
     SceneLoader sceneLoader;
@@ -92,9 +96,10 @@ public class GameManager : MonoBehaviour
             gameStarted = false;
             StartCoroutine(BeginCountDown());
         }
-        else if (gameCountdown <= 0 && !gameStarted && !playerIsDead)
+        else if (gameCountdown <= 0 && !gameStarted && !playerIsDead && !countDownIsDone)
         {
             gameStarted = true;
+            countDownIsDone = true;
             gameCountdownText.enabled = false;
             timerManager.BeginTimer();
         }
@@ -111,6 +116,10 @@ public class GameManager : MonoBehaviour
 
         countingDown = false;
     }
+    #endregion
+
+    #region Difficulty
+    
     #endregion
 
     #region Pause Menu
@@ -213,70 +222,71 @@ public class GameManager : MonoBehaviour
         {
             return playerIsDead;
         }
-        #endregion
+    #endregion
 
-        #region Boss
-        void StartBossSequence()
+    #region Boss
+    void StartBossSequence()
+    {
+        float elpasedTime = timerManager.GetElapsedTime();
+
+        if (elpasedTime >= 300 && SceneManager.GetActiveScene().name != "BossBattle" && !bossSequenceStarted)
         {
-            float elpasedTime = timerManager.GetElapsedTime();
-
-            if (elpasedTime >= 300 && SceneManager.GetActiveScene().name != "BossBattle" && !bossSequenceStarted)
-            {
-                StartCoroutine(StartBossDelay());
-            }
-            else
-            {
-                bossSequenceStarted = false;
-            }
+            StartCoroutine(StartBossDelay());
         }
-
-        IEnumerator StartBossDelay()
+        else
         {
-            timerManager.StopTimer();
-
-            bossSequenceStarted = true;
-
-            yield return new WaitForSeconds(3);
-
-            sceneLoader.LoadBossBattleLoadingScene();
-            gameObject.SetActive(false);
-            Destroy(gameObject);
+            bossSequenceStarted = false;
         }
+    }
 
-        void ProcessWin()
-        {
-            StartCoroutine(boss.ProccessDeath());
-            bossIsDead = true;
-        }
-        #endregion
+    IEnumerator StartBossDelay()
+    {
+        timerManager.StopTimer();
 
-        #region Reset
-        public void ResetLives()
-        {
-            lives = livesAtStart;
-            livesText.text = lives.ToString();
-        }
+        bossSequenceStarted = true;
 
-        public void ResetCountdown()
-        {
-            gameCountdown = gameCountDownAtStart;
-            gameCountdownText.text = gameCountdown.ToString();
-            gameCountdownText.enabled = true;
-        }
+        yield return new WaitForSeconds(3);
 
-        public void ResetGame()
-        {
-            gameCountdownText.text = gameCountdown.ToString();
+        sceneLoader.LoadBossBattleLoadingScene();
+        gameObject.SetActive(false);
+        Destroy(gameObject);
+    }
 
-            timerManager = FindObjectOfType<TimerManager>();
+    void ProcessWin()
+    {
+        StartCoroutine(boss.ProccessDeath());
+        bossIsDead = true;
+    }
+    #endregion
 
-            timerManager.StopTimer();
-            timerManager.ResetTimer();
-        }
-        #endregion
+    #region Reset
+    public void ResetLives()
+    {
+        lives = livesAtStart;
+        livesText.text = lives.ToString();
+    }
 
-        public bool GetGameStarted()
-        {
-            return gameStarted;
-        }
+    public void ResetCountdown()
+    {
+        countDownIsDone = false;
+        gameCountdown = gameCountDownAtStart;
+        gameCountdownText.text = gameCountdown.ToString();
+        gameCountdownText.enabled = true;
+    }
+
+    public void ResetGame()
+    {
+        gameCountdownText.text = gameCountdown.ToString();
+
+        timerManager = FindObjectOfType<TimerManager>();
+
+        timerManager.StopTimer();
+        timerManager.ResetTimer();
+    }
+    #endregion
+
+    public bool GetGameStarted()
+    {
+        return gameStarted;
+    }
 }

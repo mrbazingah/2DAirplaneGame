@@ -20,7 +20,7 @@ public class MoveDown : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (SceneManager.GetActiveScene().name == "Game" || SceneManager.GetActiveScene().name == "BossBattle")
+        if (gameManager != null)
         {
             gameStarted = gameManager.GetGameStarted();
             if (!gameStarted)

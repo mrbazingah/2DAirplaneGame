@@ -17,6 +17,11 @@ public class SceneLoader : MonoBehaviour
         SceneManager.LoadScene("Start");
     }
 
+    public void LoadSettings()
+    {
+        SceneManager.LoadScene("Settings");
+    }
+
     public void LoadGame()
     {
         gameManager = FindObjectOfType<GameManager>();
