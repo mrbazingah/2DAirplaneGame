@@ -65,12 +65,6 @@ MonoBehaviour:
   maxSpawnPosX: 7
   minSpawnPosX: 1
   spawnPosY: 25
-  spawnDelays:
-  - 4
-  - 3
-  - 2
-  spawnIncreases:
-  - 0.3
-  - 0.5
-  - 0.6
+  spawnDelay: 3
+  spawnIncrease: 0.45
   timeIncrement: 10

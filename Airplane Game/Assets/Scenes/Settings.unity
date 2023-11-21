@@ -667,7 +667,7 @@ GameObject:
   - component: {fileID: 985804187}
   - component: {fileID: 985804186}
   m_Layer: 5
-  m_Name: DifficultyButtonText
+  m_Name: GamemodeButtonText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -804,7 +804,7 @@ GameObject:
   - component: {fileID: 1071034757}
   - component: {fileID: 1071034760}
   m_Layer: 5
-  m_Name: DifficultyButton
+  m_Name: GamemodeButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -876,8 +876,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1071034760}
-        m_TargetAssemblyTypeName: DifficultyManager, Assembly-CSharp
-        m_MethodName: ChangeDifficulty
+        m_TargetAssemblyTypeName: SettingsManager, Assembly-CSharp
+        m_MethodName: ChangeGamemode
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -937,11 +937,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 472ae43d9a66b79448800fea2ae58b79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  difficultyText: {fileID: 985804186}
-  difficulties:
-  - Easy
-  - Hard
-  - Extreme
+  gamemodeText: {fileID: 985804186}
+  gamemodes:
+  - Survival
+  - Endgame
 --- !u!1001 &1143498920
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1325,7 +1324,7 @@ GameObject:
   - component: {fileID: 1324355983}
   - component: {fileID: 1324355982}
   m_Layer: 5
-  m_Name: DifficultyTitleText
+  m_Name: GamemodeTitleText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1371,7 +1370,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Difficulty
+  m_text: 'gamemode
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9abef1721c5162441872a5008b1e0cba, type: 2}
   m_sharedMaterial: {fileID: -6790795158595561, guid: 9abef1721c5162441872a5008b1e0cba, type: 2}

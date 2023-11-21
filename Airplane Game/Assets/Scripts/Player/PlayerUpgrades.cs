@@ -7,13 +7,14 @@ public class PlayerUpgrades : MonoBehaviour
     [Header("Shield")]
     [SerializeField] float shieldDuration;
     [SerializeField] Color shieldColor;
-    [SerializeField] bool isShielded;
+    [SerializeField] bool isShieldedDebug;
     [Header("PowerUp")]
     [SerializeField] float powerUpDuration;
 
     float powerUpDurationAtStart;
     float sheildDurationAtStart;
     bool hasPowerUp;
+    bool isShielded;
 
     TimerManager timerManager;
     SpriteRenderer mySpriteRenderer;
@@ -79,13 +80,13 @@ public class PlayerUpgrades : MonoBehaviour
     {
         shieldDuration -= Time.deltaTime;
 
-        if (shieldDuration > 0)
+        if (shieldDuration > 0 || isShieldedDebug)
         {
             isShielded = true;
 
             mySpriteRenderer.color = shieldColor;
         }
-        else if (shieldDuration < 0)
+        else if (shieldDuration < 0 && !isShieldedDebug)
         {
             mySpriteRenderer.color = Color.white;
 

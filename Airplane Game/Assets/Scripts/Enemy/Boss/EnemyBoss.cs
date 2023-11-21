@@ -30,7 +30,6 @@ public class EnemyBoss : MonoBehaviour
     //Game
     bool gameStarted;
     bool playerIsDead;
-    int difficulty;
     //Other
     bool isDead;
     float health;
@@ -41,20 +40,6 @@ public class EnemyBoss : MonoBehaviour
     SceneLoader sceneLoader;
     EffectSpawner effectSpawner;
     #endregion
-
-    void Awake()
-    {
-        ManageDifficulty();
-    }
-
-    void ManageDifficulty()
-    {
-        difficulty = PlayerPrefs.GetInt("Difficulty");
-
-        Debug.Log(difficulty.ToString());
-
-        shootDelay = shootDelays[difficulty];
-    }
 
     void Start()
     {

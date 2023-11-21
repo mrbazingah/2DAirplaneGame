@@ -16,6 +16,8 @@ public class GameManager : MonoBehaviour
     [Header("Pause Menu")]
     [SerializeField] GameObject pauseCanvas;
     [SerializeField] bool gameStarted = false;
+    [Space]
+    [SerializeField] float timeScale;
 
     //Game
     bool countingDown = false;
@@ -23,6 +25,9 @@ public class GameManager : MonoBehaviour
     bool countDownIsDone;
     int gameCountDownAtStart;
     int livesAtStart;
+    //Gamemode
+    bool isSurvival;
+    bool isEndgame;
     //Boss
     bool bossIsDead;
     bool bossSequenceStarted;
@@ -56,6 +61,8 @@ public class GameManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }
 
+        GetCurrentGamemode();
+
         timerManager = FindObjectOfType<TimerManager>();
         sceneLoader = FindObjectOfType<SceneLoader>();
         bossHealthBar = FindObjectOfType<BossHealthBar>();
@@ -74,9 +81,15 @@ public class GameManager : MonoBehaviour
             gameCountdownText.enabled = true;
         }
 
+        Time.timeScale = timeScale;
+
         PauseMenuInputs();
         CountdownTillStart();
-        StartBossSequence();
+
+        if (isEndgame)
+        {
+            StartBossSequence();
+        }
 
         if (boss != null)
         {
@@ -118,8 +131,20 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-    #region Difficulty
-    
+    #region Gamemode
+    void GetCurrentGamemode()
+    {
+        int gamemode = PlayerPrefs.GetInt("Gamemode");
+
+        if (gamemode == 0)
+        {
+            isSurvival = true;
+        }
+        else if (gamemode == 1)
+        {
+            isSurvival = false;
+        }
+    }
     #endregion
 
     #region Pause Menu
@@ -192,36 +217,36 @@ public class GameManager : MonoBehaviour
             }
         }
     }
+    IEnumerator ProcessPlayerDeath()
+    {
+        playerIsDead = true;
+        gameStarted = false;
 
-        IEnumerator ProcessPlayerDeath()
-        {
-            playerIsDead = true;
-            gameStarted = false;
+        timerManager.StopTimer();
 
-            timerManager.StopTimer();
+        PlayerMovement player = FindObjectOfType<PlayerMovement>();
 
-            PlayerMovement player = FindObjectOfType<PlayerMovement>();
+        SpriteRenderer playerSpriteRenderer = player.GetComponentInChildren<SpriteRenderer>();
+        playerSpriteRenderer.enabled = false;
 
-            SpriteRenderer playerSpriteRenderer = player.GetComponentInChildren<SpriteRenderer>();
-            playerSpriteRenderer.enabled = false;
+        CapsuleCollider2D playerCapsuleCollider = player.GetComponent<CapsuleCollider2D>();
+        playerCapsuleCollider.enabled = false;
 
-            CapsuleCollider2D playerCapsuleCollider = player.GetComponent<CapsuleCollider2D>();
-            playerCapsuleCollider.enabled = false;
+        yield return new WaitForSeconds(deathDelay);
 
-            yield return new WaitForSeconds(deathDelay);
+        SceneManager.LoadScene("GameOver");
+        playerIsDead = false;
 
-            SceneManager.LoadScene("GameOver");
-            playerIsDead = false;
+        yield return new WaitForSeconds(deathDelay);
 
-            yield return new WaitForSeconds(deathDelay);
+        sceneLoader.LoadGameOver();
+    }
 
-            sceneLoader.LoadGameOver();
-        }
+    public bool GetPlayerIsDead()
+    {
+        return playerIsDead;
+    }
 
-        public bool GetPlayerIsDead()
-        {
-            return playerIsDead;
-        }
     #endregion
 
     #region Boss
