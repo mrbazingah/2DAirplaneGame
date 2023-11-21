@@ -11,7 +11,7 @@ public class EnemyBoss : MonoBehaviour
     [SerializeField] float timeFromAToB = 1f;
     [SerializeField] float timeToPauseOnPoint = 0.2f;
     [Header("Shooting")]
-    [SerializeField] float shootDelay = 2;
+    [SerializeField] float[] shootDelays;
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] Transform enemyShootTransform1;
     [SerializeField] Transform enemyShootTransform2;
@@ -26,6 +26,7 @@ public class EnemyBoss : MonoBehaviour
     bool isShooting;
     bool shootDelayAfterGameStarted = true;
     bool phaseTwoActive;
+    float shootDelay;
     //Game
     bool gameStarted;
     bool playerIsDead;
@@ -52,7 +53,7 @@ public class EnemyBoss : MonoBehaviour
 
         Debug.Log(difficulty.ToString());
 
-
+        shootDelay = shootDelays[difficulty];
     }
 
     void Start()
@@ -67,8 +68,6 @@ public class EnemyBoss : MonoBehaviour
 
         StartCoroutine(UpAndDownRoutine());
     }
-
-
 
     IEnumerator UpAndDownRoutine()
     {
@@ -118,8 +117,8 @@ public class EnemyBoss : MonoBehaviour
         if (health <= 50 && !phaseTwoActive)
         {
             phaseTwoActive = true;
-            shootDelay = 0.25f;
-        }
+            shootDelay/= 2;
+       }
         else
         {
             phaseTwoActive = false;
