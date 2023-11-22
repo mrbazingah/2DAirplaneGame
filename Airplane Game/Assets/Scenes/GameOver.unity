@@ -1416,11 +1416,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 888582734, guid: 6a1c22e551563c648b0abdc38fcbcf14, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 486.19995
       objectReference: {fileID: 0}
     - target: {fileID: 888582734, guid: 6a1c22e551563c648b0abdc38fcbcf14, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -154.69998
+      value: -66.30001
       objectReference: {fileID: 0}
     - target: {fileID: 1188960866, guid: 6a1c22e551563c648b0abdc38fcbcf14, type: 3}
       propertyPath: m_Camera
