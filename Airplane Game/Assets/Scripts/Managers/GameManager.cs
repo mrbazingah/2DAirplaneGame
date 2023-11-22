@@ -25,8 +25,8 @@ public class GameManager : MonoBehaviour
     bool countDownIsDone;
     int gameCountDownAtStart;
     int livesAtStart;
+    float elapsedTime;
     //Gamemode
-    bool isSurvival;
     bool isEndgame;
     //Boss
     bool bossIsDead;
@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
     SceneLoader sceneLoader;
     BossHealthBar bossHealthBar;
     EnemyBoss boss;
+    ScoreManager scoreManager;
     #endregion
 
     void Awake()
@@ -67,6 +68,7 @@ public class GameManager : MonoBehaviour
         sceneLoader = FindObjectOfType<SceneLoader>();
         bossHealthBar = FindObjectOfType<BossHealthBar>();
         boss = FindObjectOfType<EnemyBoss>();
+        scoreManager = FindObjectOfType<ScoreManager>();
     }
 
     void Update()
@@ -86,10 +88,7 @@ public class GameManager : MonoBehaviour
         PauseMenuInputs();
         CountdownTillStart();
 
-        if (isEndgame)
-        {
-            StartBossSequence();
-        }
+        StartBossSequence();
 
         if (boss != null)
         {
@@ -136,13 +135,13 @@ public class GameManager : MonoBehaviour
     {
         int gamemode = PlayerPrefs.GetInt("Gamemode");
 
-        if (gamemode == 0)
+        if (gamemode == 1)
         {
-            isSurvival = true;
+            isEndgame = true;
         }
-        else if (gamemode == 1)
+        else
         {
-            isSurvival = false;
+            isEndgame = false;
         }
     }
     #endregion
@@ -197,23 +196,14 @@ public class GameManager : MonoBehaviour
             gameStarted = false;
             playerIsDead = true;
 
-            if (SceneManager.GetActiveScene().name == "BossBattle")
-            {
-                StartCoroutine(ProcessPlayerDeath());
-            }
-            else if (SceneManager.GetActiveScene().name != "BossBattle")
+            scoreManager.SetNewScore(elapsedTime);
+
+            StartCoroutine(ProcessPlayerDeath());
+
+            if (SceneManager.GetActiveScene().name != "BossBattle")
             {
                 SceneManager.LoadScene("GameOver");
                 playerIsDead = false;
-            }
-            if (lives <= 0 && !playerIsDead)
-            {
-                StartCoroutine(ProcessPlayerDeath());
-            }
-            else if (lives > 0)
-            {
-                lives--;
-                livesText.text = lives.ToString();
             }
         }
     }
@@ -252,9 +242,9 @@ public class GameManager : MonoBehaviour
     #region Boss
     void StartBossSequence()
     {
-        float elpasedTime = timerManager.GetElapsedTime();
+        elapsedTime = timerManager.GetElapsedTime();
 
-        if (elpasedTime >= 300 && SceneManager.GetActiveScene().name != "BossBattle" && !bossSequenceStarted)
+        if (elapsedTime >= 300 && SceneManager.GetActiveScene().name != "BossBattle" && !bossSequenceStarted && isEndgame)
         {
             StartCoroutine(StartBossDelay());
         }

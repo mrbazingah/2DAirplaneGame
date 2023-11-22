@@ -71,7 +71,9 @@ public class EnemySpawner : MonoBehaviour
 
     void DestroyEnemies()
     {
-        if (elapsedTime >= 300)
+        int gamemode = PlayerPrefs.GetInt("Gamemode");
+
+        if (elapsedTime >= 300 && gamemode == 1)
         {
             spawnEnemy = false;
 

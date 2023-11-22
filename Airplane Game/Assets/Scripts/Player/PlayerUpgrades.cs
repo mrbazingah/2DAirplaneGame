@@ -36,10 +36,14 @@ public class PlayerUpgrades : MonoBehaviour
 
     void Update()
     {
-        float elapsedTime = timerManager.GetElapsedTime();
-        if (elapsedTime >= 300)
+        int gamemode = PlayerPrefs.GetInt("Gamemode");
+        if (gamemode == 1)
         {
-            isShielded = true;
+            float elapsedTime = timerManager.GetElapsedTime();
+            if (elapsedTime >= 300)
+            {
+                isShielded = true;
+            }
         }
 
         PowerUpEffect();
