@@ -196,8 +196,6 @@ public class GameManager : MonoBehaviour
             gameStarted = false;
             playerIsDead = true;
 
-            scoreManager.SetNewScore(elapsedTime);
-
             StartCoroutine(ProcessPlayerDeath());
 
             if (SceneManager.GetActiveScene().name != "BossBattle")
