@@ -14,6 +14,7 @@ public class ScoreManager : MonoBehaviour
 
     float elapsedTime;
     TimeSpan timePlaying;
+    bool HasloadedScores;
 
     TimerManager timerManager;
 
@@ -22,10 +23,10 @@ public class ScoreManager : MonoBehaviour
         timerManager = FindObjectOfType<TimerManager>();
 
         SetNewScore();
-        GetPreviousScores();
+        StartCoroutine(GetPreviousScores());
     }
 
-    void GetPreviousScores()
+    IEnumerator GetPreviousScores()
     {
         for (int i = 0; i < scores.Count; i++)
         {
@@ -34,11 +35,28 @@ public class ScoreManager : MonoBehaviour
             string timePlayingString = timePlaying.ToString("mm':'ss':'ff");
             scoreTexts[i].text = timePlayingString;
 
-            scores.Sort();
-            scores.Reverse();
+            if (i == scores.Count - 1)
+            {
+                HasloadedScores = true;
+            }
+            else
+            {
+                HasloadedScores = false;
+            }
 
-            PlayerPrefs.SetFloat("Score" + i.ToString(), scores[i]);
+            while (HasloadedScores)
+            {
+                for (int j = 0; j < scores.Count; j++)
+                {
+                    PlayerPrefs.SetFloat("Score" + i.ToString(), scores[i]);
+                }
+            }
         }
+
+        yield return new WaitForEndOfFrame();
+
+        scores.Sort();
+        scores.Reverse();
     }
 
     void SetNewScore()
