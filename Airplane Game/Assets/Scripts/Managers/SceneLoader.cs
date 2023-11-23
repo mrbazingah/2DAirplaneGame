@@ -22,6 +22,21 @@ public class SceneLoader : MonoBehaviour
         SceneManager.LoadScene("Settings");
     }
 
+    public void LoadHighscoreLoading()
+    {
+        SceneManager.LoadScene("HighscoreLoading");
+    }
+
+    public void LoadSurvivalHighscore()
+    {
+        SceneManager.LoadScene("SurvivalHighscore");
+    }
+
+    public void LoadHardcoreHighscore()
+    {
+        SceneManager.LoadScene("HardcoreHighscore");
+    }
+
     public void LoadGame()
     {
         gameManager = FindObjectOfType<GameManager>();
@@ -56,6 +71,16 @@ public class SceneLoader : MonoBehaviour
     public void LoadGameOver()
     {
         SceneManager.LoadScene("GameOver");
+    }
+
+    public void LoadHardcoreGameOver()
+    {
+        SceneManager.LoadScene("HardcoreGameOver");
+    }
+
+    public void LoadEndgameGameOver()
+    {
+        SceneManager.LoadScene("EndgameGameOver");
     }
 
     public void LoadWin()

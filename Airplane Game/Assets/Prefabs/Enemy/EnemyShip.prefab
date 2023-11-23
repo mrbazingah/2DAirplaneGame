@@ -90,9 +90,9 @@ MonoBehaviour:
   enemyShootTransform: {fileID: 8680607565788297599}
   shootDelay: 2
   upgradeArray:
-  - {fileID: 2429316979824023869, guid: 47b9de8b7512b9e4baf63266ae0b34cf, type: 3}
-  - {fileID: 3357196112249332084, guid: 2914bfac576df3347afba15d3f5fde63, type: 3}
   - {fileID: 2079684111001275842, guid: 60f025ee8318cb444b5f6c361e030325, type: 3}
+  - {fileID: 3357196112249332084, guid: 2914bfac576df3347afba15d3f5fde63, type: 3}
+  - {fileID: 2429316979824023869, guid: 47b9de8b7512b9e4baf63266ae0b34cf, type: 3}
   dropChance: 7
 --- !u!114 &5529671025880640930
 MonoBehaviour:

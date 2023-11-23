@@ -14,12 +14,18 @@ public class ScoreManager : MonoBehaviour
 
     float elapsedTime;
     TimeSpan timePlaying;
-    bool HasloadedScores;
 
     TimerManager timerManager;
 
     void Start()
     {
+        int gamemode = PlayerPrefs.GetInt("Gamemode");
+        if (gamemode == 2)
+        {
+            gameObject.SetActive(false);
+            Destroy(gameObject);
+        }
+
         timerManager = FindObjectOfType<TimerManager>();
 
         SetNewScore();

@@ -12,16 +12,28 @@ EditorBuildSettings:
     path: Assets/Scenes/MainGame.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
-    path: Assets/Scenes/GameOver.unity
+    path: Assets/Scenes/GameOver/GameOver.unity
     guid: 2e31a3d926c232c49b3390fc4612a0bd
   - enabled: 1
     path: Assets/Scenes/Endgame Gamemode/BossBattleLoading.unity
     guid: e16e1c37d412589419dc90bb82a6ec46
+  - enabled: 1
+    path: Assets/Scenes/GameOver/HardcoreGameOver.unity
+    guid: dbea6a3352a264141b903516530d121d
   - enabled: 1
     path: Assets/Scenes/Win.unity
     guid: 4cd4bc3c28fc03448bd9e6692dd82328
   - enabled: 1
     path: Assets/Scenes/Settings.unity
     guid: ec51e1077abdd4c4fb5e9545d4f923bc
+  - enabled: 1
+    path: Assets/Scenes/Highscore/HardcoreHighscore.unity
+    guid: 14b60b716eb265b49b19dc7886e66522
+  - enabled: 1
+    path: Assets/Scenes/Highscore/HighscoreLoading.unity
+    guid: 0fa65de34d832984d89000e13e9af026
+  - enabled: 1
+    path: Assets/Scenes/Highscore/SurvivalHighscore.unity
+    guid: 0948353add49f8a4f9575fb5ea3a1e36
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: f4d57725f333c55428ac392fb6596ba4, type: 2}

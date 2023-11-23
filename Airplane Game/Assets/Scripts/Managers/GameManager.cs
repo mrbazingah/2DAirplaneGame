@@ -27,10 +27,8 @@ public class GameManager : MonoBehaviour
     int livesAtStart;
     float elapsedTime;
     //Gamemode
-    bool isSurvival;
     bool isEndgame;
     bool isHardcore;
-    bool istanks;
     //Boss
     bool bossIsDead;
     bool bossSequenceStarted;
@@ -41,7 +39,6 @@ public class GameManager : MonoBehaviour
     SceneLoader sceneLoader;
     BossHealthBar bossHealthBar;
     EnemyBoss boss;
-    ScoreManager scoreManager;
     #endregion
 
     void Awake()
@@ -71,7 +68,6 @@ public class GameManager : MonoBehaviour
         sceneLoader = FindObjectOfType<SceneLoader>();
         bossHealthBar = FindObjectOfType<BossHealthBar>();
         boss = FindObjectOfType<EnemyBoss>();
-        scoreManager = FindObjectOfType<ScoreManager>();
     }
 
     void Update()
@@ -145,6 +141,9 @@ public class GameManager : MonoBehaviour
         else if (gamemode == 2)
         {
             lives = 1;
+            livesText.text = lives.ToString();
+
+            isHardcore = true;
             isEndgame = false;
         }
     }
@@ -219,7 +218,19 @@ public class GameManager : MonoBehaviour
 
         lives = livesAtStart;
         playerIsDead = false;
-        sceneLoader.LoadGameOver();
+        
+        if (isHardcore)
+        {
+            sceneLoader.LoadHardcoreGameOver();
+        }
+        else if (isEndgame)
+        {
+            sceneLoader.LoadEndgameGameOver();
+        }
+        else
+        {
+            sceneLoader.LoadGameOver();
+        }
     }
 
     public bool GetPlayerIsDead()

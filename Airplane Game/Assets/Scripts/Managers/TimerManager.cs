@@ -59,9 +59,9 @@ public class TimerManager : MonoBehaviour
         {
             //Counting the time
             elapsedTime += Time.deltaTime;
-            timePlaying = TimeSpan.FromSeconds(elapsedTime);
 
             //Specifing what the timer text should say
+            timePlaying = TimeSpan.FromSeconds(elapsedTime);
             timePlayingString = timePlaying.ToString("mm':'ss':'ff");
             timerText.text = timePlayingString;
 

@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Collections;
 using UnityEngine;
 
@@ -72,7 +73,15 @@ public class Enemy : MonoBehaviour
 
         if (dropChance == 1)
         {
-            Instantiate(upgradeArray[Random.Range(0, upgradeArray.Length)], transform.position, Quaternion.identity);
+            int gamemode = PlayerPrefs.GetInt("Gamemode");
+            if (gamemode == 2)
+            {
+                Instantiate(upgradeArray[Random.Range(0, upgradeArray.Length - 1)], transform.position, Quaternion.identity);
+            }
+            else
+            {
+                Instantiate(upgradeArray[Random.Range(0, upgradeArray.Length)], transform.position, Quaternion.identity);
+            }
         }
     }
 }

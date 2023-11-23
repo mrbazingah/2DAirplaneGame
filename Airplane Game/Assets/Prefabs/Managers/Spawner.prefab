@@ -67,8 +67,8 @@ MonoBehaviour:
   spawnPosY: 25
   enemyShipSpawnDelay: 3
   enemyShipSpawnIncrease: 0.5
-  spawnEnemyShip: 0
+  spawnEnemyShip: 1
   enemyTankSpawnDelay: 5
   enemyTankSpawnIncrease: 0.3
-  spawnEnemyTank: 1
+  spawnEnemyTank: 0
   timeIncreasement: 10
