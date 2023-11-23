@@ -27,7 +27,10 @@ public class GameManager : MonoBehaviour
     int livesAtStart;
     float elapsedTime;
     //Gamemode
+    bool isSurvival;
     bool isEndgame;
+    bool isHardcore;
+    bool istanks;
     //Boss
     bool bossIsDead;
     bool bossSequenceStarted;
@@ -134,13 +137,14 @@ public class GameManager : MonoBehaviour
     void GetCurrentGamemode()
     {
         int gamemode = PlayerPrefs.GetInt("Gamemode");
-
+        
         if (gamemode == 1)
         {
             isEndgame = true;
         }
-        else
+        else if (gamemode == 2)
         {
+            lives = 1;
             isEndgame = false;
         }
     }
@@ -166,6 +170,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0;
 
         gameStarted = false;
+        timerManager.StopTimer();
     }
 
     public void ClosePauseMenu()
@@ -192,17 +197,7 @@ public class GameManager : MonoBehaviour
 
         if (lives <= 0 && !playerIsDead)
         {
-            timerManager.StopTimer();
-            gameStarted = false;
-            playerIsDead = true;
-
             StartCoroutine(ProcessPlayerDeath());
-
-            if (SceneManager.GetActiveScene().name != "BossBattle")
-            {
-                SceneManager.LoadScene("GameOver");
-                playerIsDead = false;
-            }
         }
     }
     IEnumerator ProcessPlayerDeath()
@@ -222,11 +217,8 @@ public class GameManager : MonoBehaviour
 
         yield return new WaitForSeconds(deathDelay);
 
-        SceneManager.LoadScene("GameOver");
+        lives = livesAtStart;
         playerIsDead = false;
-
-        yield return new WaitForSeconds(deathDelay);
-
         sceneLoader.LoadGameOver();
     }
 

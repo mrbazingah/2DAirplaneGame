@@ -614,6 +614,8 @@ MonoBehaviour:
   gameCountdown: 3
   gameCountdownText: {fileID: 5327069682676935080}
   pauseCanvas: {fileID: 7155648695734925486}
+  gameStarted: 0
+  timeScale: 1
 --- !u!114 &637292323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -694,7 +696,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 00:00.00
+  m_text: 00:00:00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9abef1721c5162441872a5008b1e0cba, type: 2}
   m_sharedMaterial: {fileID: -6790795158595561, guid: 9abef1721c5162441872a5008b1e0cba, type: 2}
@@ -788,11 +790,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9056685409274683070, guid: 953d709fad7ff824f981180bb33a73dc, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -102.100006
+      value: -102.10004
       objectReference: {fileID: 0}
     - target: {fileID: 9056685409274683070, guid: 953d709fad7ff824f981180bb33a73dc, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -211.20001
+      value: -211.19995
       objectReference: {fileID: 0}
     - target: {fileID: 9056685409347645752, guid: 953d709fad7ff824f981180bb33a73dc, type: 3}
       propertyPath: m_ReferenceResolution.x
@@ -900,7 +902,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9056685409347645758, guid: 953d709fad7ff824f981180bb33a73dc, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9056685409675149504, guid: 953d709fad7ff824f981180bb33a73dc, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -920,7 +922,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9056685410470021912, guid: 953d709fad7ff824f981180bb33a73dc, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 26.948456
+      value: -215.88782
       objectReference: {fileID: 0}
     - target: {fileID: 9056685410470021915, guid: 953d709fad7ff824f981180bb33a73dc, type: 3}
       propertyPath: m_text

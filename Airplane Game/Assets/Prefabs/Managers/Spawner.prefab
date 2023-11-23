@@ -61,10 +61,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefab: {fileID: 8680607564351085780, guid: 96614d1fd6caaa640ace013b3d260a97, type: 3}
-  spawnEnemy: 1
+  tankPrefab: {fileID: 0}
   maxSpawnPosX: 7
   minSpawnPosX: 1
   spawnPosY: 25
-  spawnDelay: 3
-  spawnIncrease: 0.45
-  timeIncrement: 10
+  enemyShipSpawnDelay: 3
+  enemyShipSpawnIncrease: 0.5
+  spawnEnemyShip: 0
+  enemyTankSpawnDelay: 5
+  enemyTankSpawnIncrease: 0.3
+  spawnEnemyTank: 1
+  timeIncreasement: 10

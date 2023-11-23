@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5288923771947053240}
   - component: {fileID: 8965593667153355765}
   - component: {fileID: 631251689}
-  - component: {fileID: 213371973}
+  - component: {fileID: 6380309321899208018}
   m_Layer: 0
   m_Name: Tilemap Grid
   m_TagString: Untagged
@@ -112,7 +112,7 @@ MonoBehaviour:
   tilemap: {fileID: 5288923771947053236}
   yPos: 189
   despawnDelay: 32
---- !u!114 &213371973
+--- !u!114 &6380309321899208018
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

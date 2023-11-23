@@ -6,17 +6,25 @@ public class EnemySpawner : MonoBehaviour
     #region Variables
     [Header("Enemy")]
     [SerializeField] GameObject enemyPrefab;
-    [SerializeField] bool spawnEnemy;
+    [Space]
+    [SerializeField] GameObject tankPrefab;
     [Header("Position")]
     [SerializeField] float maxSpawnPosX;
     [SerializeField] float minSpawnPosX;
     [SerializeField] float spawnPosY;
     [Header("Spawn")]
-    [SerializeField] float spawnDelay;
-    [SerializeField] float spawnIncrease;
-    [SerializeField] float timeIncrement;
+    [SerializeField] float enemyShipSpawnDelay;
+    [SerializeField] float enemyShipSpawnIncrease;
+    [SerializeField] bool spawnEnemyShip;
+    [Space]
+    [SerializeField] float enemyTankSpawnDelay;
+    [SerializeField] float enemyTankSpawnIncrease;
+    [SerializeField] bool spawnEnemyTank;
+    [Space]
+    [SerializeField] float timeIncreasement;
 
-    bool isSpawningEnemy;
+    bool isSpawningEnemyShip;
+    bool isSpawningEnemyTank;
     bool gameStarted;
     float elapsedTime;
 
@@ -37,9 +45,13 @@ public class EnemySpawner : MonoBehaviour
         gameStarted = gameManager.GetGameStarted();
         if (!gameStarted) { return; }
 
-        if (!isSpawningEnemy && spawnEnemy)
+        if (!isSpawningEnemyShip && spawnEnemyShip)
         {
-            StartCoroutine(SpawnEnemy());
+            StartCoroutine(SpawnShip());
+        }
+        if (!isSpawningEnemyTank && spawnEnemyTank)
+        {
+            StartCoroutine(SpawnTank());
         }
 
         IncreaseSpawing();
@@ -50,23 +62,36 @@ public class EnemySpawner : MonoBehaviour
     {
         elapsedTime = timerManager.GetElapsedTime();
 
-        if (elapsedTime >= timeIncrement)
+        if (elapsedTime >= timeIncreasement)
         {
-            timeIncrement += timeIncrement;
-            spawnDelay -= spawnIncrease;
+            timeIncreasement += timeIncreasement;
+            enemyShipSpawnDelay -= enemyShipSpawnIncrease;
+            enemyTankSpawnDelay -= enemyTankSpawnIncrease;
         }
     }
 
-    IEnumerator SpawnEnemy()
+    IEnumerator SpawnShip()
     {
-        isSpawningEnemy = true;
+        isSpawningEnemyShip = true;
 
         Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX), spawnPosY);
         Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
 
-        yield return new WaitForSeconds(spawnDelay);
+        yield return new WaitForSeconds(enemyShipSpawnDelay);
 
-        isSpawningEnemy = false;
+        isSpawningEnemyShip = false;
+    }
+
+    IEnumerator SpawnTank()
+    {
+        isSpawningEnemyTank = true;
+
+        Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX), spawnPosY);
+        Instantiate(tankPrefab, spawnPos, Quaternion.identity);
+
+        yield return new WaitForSeconds(enemyTankSpawnDelay);
+
+        isSpawningEnemyTank = false;
     }
 
     void DestroyEnemies()
@@ -75,7 +100,7 @@ public class EnemySpawner : MonoBehaviour
 
         if (elapsedTime >= 300 && gamemode == 1)
         {
-            spawnEnemy = false;
+            spawnEnemyShip = false;
 
             GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
             for (int i = 0; i < enemies.Length; i++)
@@ -88,6 +113,13 @@ public class EnemySpawner : MonoBehaviour
             for (int i = 0; i < enemyBullets.Length; i++)
             {
                 Destroy(enemyBullets[i]);
+            }
+
+            GameObject[] enemyTanks = GameObject.FindGameObjectsWithTag("Tank");
+            for (int i = 0;i < enemyTanks.Length; i++)
+            {
+                effectSpawner.SpawnExplosion(enemies[i].transform.position);
+                Destroy(enemyTanks[i]);
             }
         }
     }

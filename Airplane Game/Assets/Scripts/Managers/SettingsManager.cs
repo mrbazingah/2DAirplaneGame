@@ -7,6 +7,8 @@ public class SettingsManager : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI gamemodeText;
     [SerializeField] string[] gamemodes;
+    [SerializeField] TextMeshProUGUI gamemodeUnderText;
+    [SerializeField] string[] gamemodeUndertextStrings;
 
     int gamemode;
 
@@ -19,6 +21,7 @@ public class SettingsManager : MonoBehaviour
     {
         gamemode = PlayerPrefs.GetInt("Gamemode");
         gamemodeText.text = gamemodes[gamemode];
+        gamemodeUnderText.text = gamemodeUndertextStrings[gamemode];
     }
 
     public void ChangeGamemode()
@@ -33,6 +36,8 @@ public class SettingsManager : MonoBehaviour
         }
 
         gamemodeText.text = gamemodes[gamemode];
+        gamemodeUnderText.text = gamemodeUndertextStrings[gamemode];
+
         PlayerPrefs.SetInt("Gamemode", gamemode);
     }
 }
