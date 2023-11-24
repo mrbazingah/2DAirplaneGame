@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 2050494423191938402}
   m_Layer: 0
   m_Name: Tank
-  m_TagString: Enemy
+  m_TagString: Tank
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -201,6 +201,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbf4c925a15705e4598e87df7c081165, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  rotationSpeed: 5
+  rotationModifier: 0
+  shootingDelay: 3
+  shootForce: 0
+  bulletPrefab: {fileID: 0}
 --- !u!114 &2050494423191938402
 MonoBehaviour:
   m_ObjectHideFlags: 0
