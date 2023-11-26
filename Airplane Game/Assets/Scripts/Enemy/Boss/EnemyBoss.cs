@@ -11,7 +11,7 @@ public class EnemyBoss : MonoBehaviour
     [SerializeField] float timeFromAToB = 1f;
     [SerializeField] float timeToPauseOnPoint = 0.2f;
     [Header("Shooting")]
-    [SerializeField] float[] shootDelays;
+    [SerializeField] float shootDelay;
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] Transform enemyShootTransform1;
     [SerializeField] Transform enemyShootTransform2;
@@ -26,8 +26,7 @@ public class EnemyBoss : MonoBehaviour
     bool isShooting;
     bool shootDelayAfterGameStarted = true;
     bool phaseTwoActive;
-    float shootDelay;
-    //Game
+    //Game  
     bool gameStarted;
     bool playerIsDead;
     //Other
@@ -39,6 +38,7 @@ public class EnemyBoss : MonoBehaviour
     BossHealthBar healthBar;
     SceneLoader sceneLoader;
     EffectSpawner effectSpawner;
+    AudioSource myAudioSource;
     #endregion
 
     void Start()
@@ -47,6 +47,7 @@ public class EnemyBoss : MonoBehaviour
         healthBar = FindObjectOfType<BossHealthBar>();
         sceneLoader = FindObjectOfType<SceneLoader>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
+        myAudioSource = GetComponent<AudioSource>();
 
         localPointA = (Vector2)transform.position + pointA;
         localPointB = (Vector2)transform.position + pointB;
@@ -102,39 +103,14 @@ public class EnemyBoss : MonoBehaviour
         if (health <= 50 && !phaseTwoActive)
         {
             phaseTwoActive = true;
-            shootDelay/= 2;
+            shootDelay = 0.25f;
        }
-        else
+        else if (health > 50 && !phaseTwoActive)
         {
             phaseTwoActive = false;
         }
     }
-
-    public IEnumerator ProccessDeath()
-    {
-        isDead = true;
-        yield return new WaitForSeconds(1f);
-
-        effectSpawner.SpawnBigExplosion(new Vector2(transform.position.x + 1.5f, transform.position.y));
-
-        yield return new WaitForSeconds(1f);
-
-        effectSpawner.SpawnBigExplosion(new Vector2(transform.position.x - 1.5f, transform.position.y));
-
-        yield return new WaitForSeconds(1f);
-
-        effectSpawner.SpawnBigExplosion(transform.position);
-
-        yield return new WaitForSeconds(0.2f);
-
-        SpriteRenderer mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        mySpriteRenderer.enabled = false;
-
-        yield return new WaitForSeconds(1.5f);
-
-        sceneLoader.LoadWin();
-    }
-
+   
     IEnumerator Shooting()
     {
         isShooting = true;
@@ -165,10 +141,36 @@ public class EnemyBoss : MonoBehaviour
         if (other.CompareTag("Bullet"))
         {
             Vector2 explosionPos = new Vector2(other.transform.position.x, other.transform.position.y + 1);
-            effectSpawner.SpawnNonMovingExplosion(explosionPos);
+            effectSpawner.SpawnNonMovingExplosion(explosionPos, myAudioSource);
             Destroy(other.gameObject);
 
             healthBar.TakeDamage(damageFromPlayer);
         }
     }
+
+    public IEnumerator ProccessDeath()
+    {
+        isDead = true;
+        yield return new WaitForSeconds(1f);
+
+        effectSpawner.SpawnBigExplosion(new Vector2(transform.position.x + 1.5f, transform.position.y), myAudioSource);
+
+        yield return new WaitForSeconds(1f);
+
+        effectSpawner.SpawnBigExplosion(new Vector2(transform.position.x - 1.5f, transform.position.y), myAudioSource);
+
+        yield return new WaitForSeconds(1f);
+
+        effectSpawner.SpawnBigExplosion(transform.position, myAudioSource);
+
+        yield return new WaitForSeconds(0.2f);
+
+        SpriteRenderer mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        mySpriteRenderer.enabled = false;
+
+        yield return new WaitForSeconds(1.5f);
+
+        sceneLoader.LoadWin();
+    }
+
 }

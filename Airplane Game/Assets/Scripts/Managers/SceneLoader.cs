@@ -83,6 +83,11 @@ public class SceneLoader : MonoBehaviour
         SceneManager.LoadScene("EndgameGameOver");
     }
 
+    public void LoadBossBattleGameOver()
+    {
+        SceneManager.LoadScene("BossBattleGameOver");
+    }
+
     public void LoadWin()
     {
         SceneManager.LoadScene("Win");

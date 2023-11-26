@@ -4,5 +4,11 @@ using UnityEngine;
 
 public class TODO : MonoBehaviour
 {
-    // Add pause before you die to boss
+    //Sound Effects Needed
+    //Shooting
+    //Explosion
+    //Boss
+    //Upgrade
+    //BackgroundMusic
+    //Button Click
 }

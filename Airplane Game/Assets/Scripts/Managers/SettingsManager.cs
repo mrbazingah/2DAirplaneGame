@@ -2,19 +2,25 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SettingsManager : MonoBehaviour
 {
+    [Header("Gamemode")]
     [SerializeField] TextMeshProUGUI gamemodeText;
     [SerializeField] string[] gamemodes;
     [SerializeField] TextMeshProUGUI gamemodeUnderText;
     [SerializeField] string[] gamemodeUndertextStrings;
+    [Header("Sound")]
+    [SerializeField] float mainVolume;
+    [SerializeField] Slider volumeSlider;
 
     int gamemode;
 
     void Awake()
     {
         GetSavedGameMode();
+        GetSavedVolume();
     }
 
     void GetSavedGameMode()
@@ -22,6 +28,23 @@ public class SettingsManager : MonoBehaviour
         gamemode = PlayerPrefs.GetInt("Gamemode");
         gamemodeText.text = gamemodes[gamemode];
         gamemodeUnderText.text = gamemodeUndertextStrings[gamemode];
+    }
+
+    void GetSavedVolume()
+    {
+        mainVolume = PlayerPrefs.GetFloat("Volume");
+        volumeSlider.value = mainVolume;
+    }
+
+    void Update()
+    {
+        mainVolume = volumeSlider.value;
+    }
+
+    public void SaveVolume()
+    {
+        PlayerPrefs.SetFloat("Volume", mainVolume);
+        Debug.Log(mainVolume.ToString());
     }
 
     public void ChangeGamemode()

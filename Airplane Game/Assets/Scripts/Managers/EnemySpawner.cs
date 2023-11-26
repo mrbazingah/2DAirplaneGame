@@ -6,31 +6,24 @@ public class EnemySpawner : MonoBehaviour
     #region Variables
     [Header("Enemy")]
     [SerializeField] GameObject enemyPrefab;
-    [Space]
-    [SerializeField] GameObject tankPrefab;
     [Header("Position")]
     [SerializeField] float maxSpawnPosX;
     [SerializeField] float minSpawnPosX;
     [SerializeField] float spawnPosY;
     [Header("Spawn")]
-    [SerializeField] float enemyShipSpawnDelay;
-    [SerializeField] float enemyShipSpawnIncrease;
-    [SerializeField] bool spawnEnemyShip;
-    [Space]
-    [SerializeField] float enemyTankSpawnDelay;
-    [SerializeField] float enemyTankSpawnIncrease;
-    [SerializeField] bool spawnEnemyTank;
-    [Space]
+    [SerializeField] float enemySpawnDelay;
+    [SerializeField] float enemySpawnIncrease;
+    [SerializeField] bool spawnEnemy;
     [SerializeField] float timeIncreasement;
 
-    bool isSpawningEnemyShip;
-    bool isSpawningEnemyTank;
+    bool isSpawningEnemy;
     bool gameStarted;
     float elapsedTime;
 
     GameManager gameManager;
     TimerManager timerManager;
     EffectSpawner effectSpawner;
+    AudioSource myAudioSource;
     #endregion
 
     void Start()
@@ -38,6 +31,7 @@ public class EnemySpawner : MonoBehaviour
         gameManager = FindObjectOfType<GameManager>();
         timerManager = FindObjectOfType<TimerManager>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
+        myAudioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -45,13 +39,9 @@ public class EnemySpawner : MonoBehaviour
         gameStarted = gameManager.GetGameStarted();
         if (!gameStarted) { return; }
 
-        if (!isSpawningEnemyShip && spawnEnemyShip)
+        if (!isSpawningEnemy && spawnEnemy)
         {
             StartCoroutine(SpawnShip());
-        }
-        if (!isSpawningEnemyTank && spawnEnemyTank)
-        {
-            StartCoroutine(SpawnTank());
         }
 
         IncreaseSpawing();
@@ -65,33 +55,20 @@ public class EnemySpawner : MonoBehaviour
         if (elapsedTime >= timeIncreasement)
         {
             timeIncreasement += timeIncreasement;
-            enemyShipSpawnDelay -= enemyShipSpawnIncrease;
-            enemyTankSpawnDelay -= enemyTankSpawnIncrease;
+            enemySpawnDelay -= enemySpawnIncrease;
         }
     }
 
     IEnumerator SpawnShip()
     {
-        isSpawningEnemyShip = true;
+        isSpawningEnemy = true;
 
         Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX), spawnPosY);
         Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
 
-        yield return new WaitForSeconds(enemyShipSpawnDelay);
+        yield return new WaitForSeconds(enemySpawnDelay);
 
-        isSpawningEnemyShip = false;
-    }
-
-    IEnumerator SpawnTank()
-    {
-        isSpawningEnemyTank = true;
-
-        Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX), spawnPosY);
-        Instantiate(tankPrefab, spawnPos, Quaternion.identity);
-
-        yield return new WaitForSeconds(enemyTankSpawnDelay);
-
-        isSpawningEnemyTank = false;
+        isSpawningEnemy = false;
     }
 
     void DestroyEnemies()
@@ -100,12 +77,12 @@ public class EnemySpawner : MonoBehaviour
 
         if (elapsedTime >= 300 && gamemode == 1)
         {
-            spawnEnemyShip = false;
+            spawnEnemy = false;
 
             GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
             for (int i = 0; i < enemies.Length; i++)
             {
-                effectSpawner.SpawnExplosion(enemies[i].transform.position);
+                effectSpawner.SpawnExplosion(enemies[i].transform.position, myAudioSource);
                 Destroy(enemies[i]);
             }
 
@@ -113,13 +90,6 @@ public class EnemySpawner : MonoBehaviour
             for (int i = 0; i < enemyBullets.Length; i++)
             {
                 Destroy(enemyBullets[i]);
-            }
-
-            GameObject[] enemyTanks = GameObject.FindGameObjectsWithTag("Tank");
-            for (int i = 0;i < enemyTanks.Length; i++)
-            {
-                effectSpawner.SpawnExplosion(enemies[i].transform.position);
-                Destroy(enemyTanks[i]);
             }
         }
     }

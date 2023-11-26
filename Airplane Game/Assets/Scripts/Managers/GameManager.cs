@@ -43,6 +43,11 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
+        timerManager = FindObjectOfType<TimerManager>();
+        sceneLoader = FindObjectOfType<SceneLoader>();
+        bossHealthBar = FindObjectOfType<BossHealthBar>();
+        boss = FindObjectOfType<EnemyBoss>();
+
         gameCountDownAtStart = gameCountdown;
         livesAtStart = lives;
 
@@ -63,11 +68,6 @@ public class GameManager : MonoBehaviour
         }
 
         GetCurrentGamemode();
-
-        timerManager = FindObjectOfType<TimerManager>();
-        sceneLoader = FindObjectOfType<SceneLoader>();
-        bossHealthBar = FindObjectOfType<BossHealthBar>();
-        boss = FindObjectOfType<EnemyBoss>();
     }
 
     void Update()
@@ -152,7 +152,7 @@ public class GameManager : MonoBehaviour
     #region Pause Menu
     void PauseMenuInputs()
     {
-        if (Input.GetKeyDown(KeyCode.Escape) && !pauseCanvas.activeInHierarchy && SceneManager.GetActiveScene().name != "GameOver")
+        if (Input.GetKeyDown(KeyCode.Escape) && !pauseCanvas.activeInHierarchy && SceneManager.GetActiveScene().name != "GameOver" && countDownIsDone)
         {
             OpenPauseMenu();
         }
@@ -199,6 +199,7 @@ public class GameManager : MonoBehaviour
             StartCoroutine(ProcessPlayerDeath());
         }
     }
+
     IEnumerator ProcessPlayerDeath()
     {
         playerIsDead = true;
@@ -218,7 +219,14 @@ public class GameManager : MonoBehaviour
 
         lives = livesAtStart;
         playerIsDead = false;
-        
+
+        CheckGamemodeSatus();
+
+        gameStarted = true;
+    }
+
+    void CheckGamemodeSatus()
+    {
         if (isHardcore)
         {
             sceneLoader.LoadHardcoreGameOver();
@@ -226,6 +234,10 @@ public class GameManager : MonoBehaviour
         else if (isEndgame)
         {
             sceneLoader.LoadEndgameGameOver();
+        }
+        else if (isEndgame && SceneManager.GetActiveScene().name == "BossBattle")
+        {
+            sceneLoader.LoadBossBattleGameOver();
         }
         else
         {
@@ -237,7 +249,6 @@ public class GameManager : MonoBehaviour
     {
         return playerIsDead;
     }
-
     #endregion
 
     #region Boss

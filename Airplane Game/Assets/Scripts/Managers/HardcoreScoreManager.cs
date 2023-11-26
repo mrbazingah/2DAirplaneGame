@@ -19,13 +19,6 @@ public class HardcoreScoreManager : MonoBehaviour
 
     void Start()
     {
-        int gamemode = PlayerPrefs.GetInt("Gamemode");
-        if (gamemode == 0)
-        {
-            gameObject.SetActive(false);
-            Destroy(gameObject);
-        }
-
         timerManager = FindObjectOfType<TimerManager>();
 
         SetNewScore();
