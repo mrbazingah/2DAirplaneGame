@@ -82,7 +82,7 @@ public class EnemySpawner : MonoBehaviour
             GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
             for (int i = 0; i < enemies.Length; i++)
             {
-                effectSpawner.SpawnExplosion(enemies[i].transform.position, myAudioSource);
+                effectSpawner.SpawnExplosion(enemies[i].transform.position);
                 Destroy(enemies[i]);
             }
 

@@ -8,13 +8,29 @@ public class SFXPlayer : MonoBehaviour
     [SerializeField] AudioClip explosionSFX;
 
     float mainVolume;
+    bool gameStarted;
+
+    GameManager gameManager;
+    AudioSource myAudioSource;
 
     void Awake()
     {
+        gameManager = FindObjectOfType<GameManager>();
+        myAudioSource = GetComponent<AudioSource>();
+
         mainVolume = PlayerPrefs.GetFloat("Volume");
     }
 
-    public void PlayPlaneSFX(AudioSource myAudioSource)
+    void Update()
+    {
+        gameStarted = gameManager.GetGameStarted();
+        if (!gameStarted)
+        {
+            myAudioSource.Stop();
+        }
+    }
+
+    public void PlayPlaneSFX()
     {
         if (!myAudioSource.isPlaying)
         {
@@ -22,7 +38,7 @@ public class SFXPlayer : MonoBehaviour
         }
     }
 
-    public void PLayExplosionSFX(AudioSource myAudioSource)
+    public void PLayExplosionSFX()
     {
         myAudioSource.PlayOneShot(explosionSFX, mainVolume);
     }

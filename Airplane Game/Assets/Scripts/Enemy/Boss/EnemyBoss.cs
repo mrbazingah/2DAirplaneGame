@@ -38,7 +38,6 @@ public class EnemyBoss : MonoBehaviour
     BossHealthBar healthBar;
     SceneLoader sceneLoader;
     EffectSpawner effectSpawner;
-    AudioSource myAudioSource;
     #endregion
 
     void Start()
@@ -47,7 +46,6 @@ public class EnemyBoss : MonoBehaviour
         healthBar = FindObjectOfType<BossHealthBar>();
         sceneLoader = FindObjectOfType<SceneLoader>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
-        myAudioSource = GetComponent<AudioSource>();
 
         localPointA = (Vector2)transform.position + pointA;
         localPointB = (Vector2)transform.position + pointB;
@@ -87,7 +85,10 @@ public class EnemyBoss : MonoBehaviour
     void FixedUpdate()
     {
         gameStarted = gameManager.GetGameStarted();
-        if (!gameStarted || isDead) { return; }
+        if (!gameStarted || isDead) 
+        {
+            return; 
+        }
 
         if (!isShooting)
         {
@@ -141,7 +142,7 @@ public class EnemyBoss : MonoBehaviour
         if (other.CompareTag("Bullet"))
         {
             Vector2 explosionPos = new Vector2(other.transform.position.x, other.transform.position.y + 1);
-            effectSpawner.SpawnNonMovingExplosion(explosionPos, myAudioSource);
+            effectSpawner.SpawnNonMovingExplosion(explosionPos);
             Destroy(other.gameObject);
 
             healthBar.TakeDamage(damageFromPlayer);
@@ -153,15 +154,15 @@ public class EnemyBoss : MonoBehaviour
         isDead = true;
         yield return new WaitForSeconds(1f);
 
-        effectSpawner.SpawnBigExplosion(new Vector2(transform.position.x + 1.5f, transform.position.y), myAudioSource);
+        effectSpawner.SpawnBigExplosion(new Vector2(transform.position.x + 1.5f, transform.position.y));
 
         yield return new WaitForSeconds(1f);
 
-        effectSpawner.SpawnBigExplosion(new Vector2(transform.position.x - 1.5f, transform.position.y), myAudioSource);
+        effectSpawner.SpawnBigExplosion(new Vector2(transform.position.x - 1.5f, transform.position.y));
 
         yield return new WaitForSeconds(1f);
 
-        effectSpawner.SpawnBigExplosion(transform.position, myAudioSource);
+        effectSpawner.SpawnBigExplosion(transform.position);
 
         yield return new WaitForSeconds(0.2f);
 

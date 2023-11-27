@@ -231,13 +231,13 @@ public class GameManager : MonoBehaviour
         {
             sceneLoader.LoadHardcoreGameOver();
         }
-        else if (isEndgame)
-        {
-            sceneLoader.LoadEndgameGameOver();
-        }
         else if (isEndgame && SceneManager.GetActiveScene().name == "BossBattle")
         {
             sceneLoader.LoadBossBattleGameOver();
+        }
+        else if (isEndgame)
+        {
+            sceneLoader.LoadEndgameGameOver();
         }
         else
         {

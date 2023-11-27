@@ -13,7 +13,6 @@ public class PlayerMovement : MonoBehaviour
     Rigidbody2D myRigidbody;
     GameManager gameManager;
     SFXPlayer sfx;
-    AudioSource myAudioSource;
     #endregion
 
     void Start()
@@ -21,7 +20,6 @@ public class PlayerMovement : MonoBehaviour
         myRigidbody = GetComponent<Rigidbody2D>();
         gameManager = FindObjectOfType<GameManager>();
         sfx = FindObjectOfType<SFXPlayer>();
-        myAudioSource = GetComponent<AudioSource>();
     }
 
     void FixedUpdate()
@@ -33,7 +31,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        sfx.PlayPlaneSFX(myAudioSource);
+        sfx.PlayPlaneSFX();
 
         Movement();
     }

@@ -20,7 +20,6 @@ public class PlayerUpgrades : MonoBehaviour
     SpriteRenderer mySpriteRenderer;
     GameManager gameManager;
     EffectSpawner effectSpawner;
-    AudioSource myAudioSource;
 
     void Awake()
     {
@@ -28,7 +27,6 @@ public class PlayerUpgrades : MonoBehaviour
         mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         gameManager = FindObjectOfType<GameManager>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
-        myAudioSource = GetComponent<AudioSource>();
 
         powerUpDurationAtStart = powerUpDuration;
         powerUpDuration = 0;
@@ -59,7 +57,7 @@ public class PlayerUpgrades : MonoBehaviour
             if (!isShielded)
             {
                 gameManager.PlayerLostLife();
-                effectSpawner.SpawnNonMovingExplosion(transform.position, myAudioSource);
+                effectSpawner.SpawnNonMovingExplosion(transform.position);
             }
 
             Destroy(other.gameObject);

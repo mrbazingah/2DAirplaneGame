@@ -19,14 +19,12 @@ public class Enemy : MonoBehaviour
 
     GameManager gameManager;
     EffectSpawner effectSpawner;
-    AudioSource myAudioSource;
     #endregion
 
     void Start()
     {
         gameManager = FindObjectOfType<GameManager>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
-        myAudioSource = GetComponent<AudioSource>();
 
         rot = Quaternion.Euler(0, 0, -180);
         transform.rotation = rot;
@@ -35,7 +33,10 @@ public class Enemy : MonoBehaviour
     void FixedUpdate()
     {
         gameStarted = gameManager.GetGameStarted();
-        if (!gameStarted) { return; }
+        if (!gameStarted) 
+        {
+            return; 
+        }
 
         if (!isShooting)
         {
@@ -58,7 +59,7 @@ public class Enemy : MonoBehaviour
     {
         if (other.CompareTag("Bullet"))
         {
-            effectSpawner.SpawnExplosion(transform.position, myAudioSource);
+            effectSpawner.SpawnExplosion(transform.position);
             RandomDrop();
             Destroy(other.gameObject);
             Destroy(gameObject);
