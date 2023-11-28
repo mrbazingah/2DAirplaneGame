@@ -11,12 +11,12 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] float minSpawnPosX;
     [SerializeField] float spawnPosY;
     [Header("Spawn")]
-    [SerializeField] float enemySpawnDelay;
+    [SerializeField] float spawnDelay;
     [SerializeField] float enemySpawnIncrease;
     [SerializeField] bool spawnEnemy;
     [SerializeField] float timeIncreasement;
 
-    bool isSpawningEnemy;
+    float spawnDelayAtStart;
     bool gameStarted;
     float elapsedTime;
 
@@ -39,9 +39,9 @@ public class EnemySpawner : MonoBehaviour
         gameStarted = gameManager.GetGameStarted();
         if (!gameStarted) { return; }
 
-        if (!isSpawningEnemy && spawnEnemy)
+        if (spawnEnemy)
         {
-            StartCoroutine(SpawnShip());
+            SpawnShip();
         }
 
         IncreaseSpawing();
@@ -55,20 +55,22 @@ public class EnemySpawner : MonoBehaviour
         if (elapsedTime >= timeIncreasement)
         {
             timeIncreasement += timeIncreasement;
-            enemySpawnDelay -= enemySpawnIncrease;
+            spawnDelay -= enemySpawnIncrease;
         }
     }
 
-    IEnumerator SpawnShip()
+    void SpawnShip()
     {
-        isSpawningEnemy = true;
-
-        Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX), spawnPosY);
-        Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
-
-        yield return new WaitForSeconds(enemySpawnDelay);
-
-        isSpawningEnemy = false;
+        if (spawnDelay <= 0)
+        {
+            Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX), spawnPosY);
+            Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+            spawnDelay = spawnDelayAtStart;
+        }
+        else if (spawnDelay > 0)
+        {
+            spawnDelay -= Time.deltaTime;
+        }
     }
 
     void DestroyEnemies()

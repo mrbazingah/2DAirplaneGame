@@ -8,7 +8,7 @@ public class Enemy : MonoBehaviour
     [Header("Shooting")]
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] Transform enemyShootTransform;
-    [SerializeField] float shootDelay = 2;
+    [SerializeField] float shootDelay;
     [Header("Droping")]
     [SerializeField] GameObject[] upgradeArray;
     [SerializeField] int dropChance;
@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour
     bool isShooting;
     bool gameStarted;
     bool hasDropped;
+    float shootDelayAtStart;
     Quaternion rot;
 
     GameManager gameManager;
@@ -26,6 +27,8 @@ public class Enemy : MonoBehaviour
     {
         gameManager = FindObjectOfType<GameManager>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
+
+        shootDelayAtStart = shootDelay;
 
         rot = Quaternion.Euler(0, 0, -180);
         transform.rotation = rot;
@@ -39,21 +42,20 @@ public class Enemy : MonoBehaviour
             return; 
         }
 
-        if (!isShooting)
-        {
-            StartCoroutine(Shooting());
-        }
+        Shooting();
     }
 
-    IEnumerator Shooting()
+    void Shooting()
     {
-        isShooting = true;
-
-        Instantiate(bulletPrefab, enemyShootTransform.position, Quaternion.identity);
-
-        yield return new WaitForSeconds(shootDelay);
-
-        isShooting = false;
+        if (shootDelay <= 0)
+        {
+            Instantiate(bulletPrefab, enemyShootTransform.position, Quaternion.identity);
+            shootDelay = shootDelayAtStart;
+        }
+        else if (shootDelay > 0)
+        {
+            shootDelay -= Time.deltaTime;
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)

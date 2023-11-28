@@ -23,9 +23,9 @@ public class EnemyBoss : MonoBehaviour
     Vector2 localPointB;
     bool towardsPointA;
     //Shooting
-    bool isShooting;
     bool shootDelayAfterGameStarted = true;
     bool phaseTwoActive;
+    float shootDelayAtStart;
     //Game  
     bool gameStarted;
     bool playerIsDead;
@@ -46,6 +46,8 @@ public class EnemyBoss : MonoBehaviour
         healthBar = FindObjectOfType<BossHealthBar>();
         sceneLoader = FindObjectOfType<SceneLoader>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
+
+        shootDelayAtStart = shootDelay;
 
         localPointA = (Vector2)transform.position + pointA;
         localPointB = (Vector2)transform.position + pointB;
@@ -90,11 +92,7 @@ public class EnemyBoss : MonoBehaviour
             return; 
         }
 
-        if (!isShooting)
-        {
-            StartCoroutine(Shooting());
-        }
-
+        Shooting();
         PhaseTwo();
     }
 
@@ -112,29 +110,26 @@ public class EnemyBoss : MonoBehaviour
         }
     }
    
-    IEnumerator Shooting()
+    void Shooting()
     {
-        isShooting = true;
-
-        if (shootDelayAfterGameStarted)
+        if (shootDelay <= 0)
         {
-            yield return new WaitForSeconds(0.5f);
-            shootDelayAfterGameStarted = false;
-        }
+            if (phaseTwoActive)
+            {
+                Instantiate(bulletPrefab, enemyShootTransform3.position, Quaternion.Euler(0, 0, rotation));
+                Instantiate(bulletPrefab, enemyShootTransform2.position, Quaternion.Euler(0, 0, rotation));
+            }
+            else
+            {
+                Instantiate(bulletPrefab, enemyShootTransform1.position, Quaternion.Euler(0, 0, rotation));
+            }
 
-        if (phaseTwoActive)
+            shootDelay = shootDelayAtStart;
+        }
+        else if (shootDelay > 0)
         {
-            Instantiate(bulletPrefab, enemyShootTransform3.position, Quaternion.Euler(0, 0, rotation));
-            Instantiate(bulletPrefab, enemyShootTransform2.position, Quaternion.Euler(0, 0, rotation));
+            shootDelay -= Time.deltaTime;
         }
-        else
-        {
-            Instantiate(bulletPrefab, enemyShootTransform1.position, Quaternion.Euler(0, 0, rotation));
-        }
-
-        yield return new WaitForSeconds(shootDelay);
-
-        isShooting = false;
     }
 
     void OnTriggerEnter2D(Collider2D other)
