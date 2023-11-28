@@ -173,5 +173,4 @@ public class EnemyBoss : MonoBehaviour
 
         sceneLoader.LoadWin();
     }
-
 }

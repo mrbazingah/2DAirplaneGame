@@ -6,7 +6,6 @@ public class TODO : MonoBehaviour
 {
     //Sound Effects Needed
     //Shooting
-    //Explosion
     //Boss
     //Upgrade
     //BackgroundMusic

@@ -15,6 +15,7 @@ public class Enemy : MonoBehaviour
 
     bool isShooting;
     bool gameStarted;
+    bool hasDropped;
     Quaternion rot;
 
     GameManager gameManager;
@@ -74,7 +75,7 @@ public class Enemy : MonoBehaviour
     {
         dropChance = Random.Range(1, dropChance + 1);
 
-        if (dropChance == 1)
+        if (dropChance == 1 && !hasDropped)
         {
             int gamemode = PlayerPrefs.GetInt("Gamemode");
             if (gamemode == 2)
@@ -85,6 +86,8 @@ public class Enemy : MonoBehaviour
             {
                 Instantiate(upgradeArray[Random.Range(0, upgradeArray.Length)], transform.position, Quaternion.identity);
             }
+
+            hasDropped = true;
         }
     }
 }

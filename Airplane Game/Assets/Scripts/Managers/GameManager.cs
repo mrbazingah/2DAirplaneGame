@@ -166,7 +166,7 @@ public class GameManager : MonoBehaviour
     {
         pauseCanvas.SetActive(true);
         pauseMenuIsActive = true;
-        Time.timeScale = 0;
+        timeScale = 0;
 
         gameStarted = false;
         timerManager.StopTimer();
@@ -176,7 +176,7 @@ public class GameManager : MonoBehaviour
     {
         pauseCanvas.SetActive(false);
         pauseMenuIsActive = false;
-        Time.timeScale = 1;
+        timeScale = 1;
 
         ResetCountdown();
         timerManager.StopTimer();

@@ -12,14 +12,14 @@ public class PlayerMovement : MonoBehaviour
 
     Rigidbody2D myRigidbody;
     GameManager gameManager;
-    SFXPlayer sfx;
+    EffectSpawner effectSpawner;
     #endregion
 
     void Start()
     {
         myRigidbody = GetComponent<Rigidbody2D>();
         gameManager = FindObjectOfType<GameManager>();
-        sfx = FindObjectOfType<SFXPlayer>();
+        effectSpawner = FindObjectOfType<EffectSpawner>();
     }
 
     void FixedUpdate()
@@ -31,7 +31,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        sfx.PlayPlaneSFX();
+        effectSpawner.PlayPlaneSFX();
 
         Movement();
     }

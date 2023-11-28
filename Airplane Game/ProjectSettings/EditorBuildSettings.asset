@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Endgame Gamemode/BossBattleLoading.unity
     guid: e16e1c37d412589419dc90bb82a6ec46
   - enabled: 1
+    path: Assets/Scenes/Endgame Gamemode/BossBattle.unity
+    guid: e052658619200984c9f5198c0f25af24
+  - enabled: 1
     path: Assets/Scenes/GameOver/HardcoreGameOver.unity
     guid: dbea6a3352a264141b903516530d121d
   - enabled: 1
@@ -35,6 +38,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Highscore/HighscoreLoading.unity
     guid: 0fa65de34d832984d89000e13e9af026
+  - enabled: 1
+    path: Assets/Scenes/Highscore/HardcoreHighscore.unity
+    guid: 4b324e67685a1884abb6bf89e6e97e72
   - enabled: 1
     path: Assets/Scenes/Highscore/SurvivalHighscore.unity
     guid: 0948353add49f8a4f9575fb5ea3a1e36
