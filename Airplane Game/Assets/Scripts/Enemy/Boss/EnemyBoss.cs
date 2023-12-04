@@ -23,7 +23,6 @@ public class EnemyBoss : MonoBehaviour
     Vector2 localPointB;
     bool towardsPointA;
     //Shooting
-    bool shootDelayAfterGameStarted = true;
     bool phaseTwoActive;
     float shootDelayAtStart;
     //Game  

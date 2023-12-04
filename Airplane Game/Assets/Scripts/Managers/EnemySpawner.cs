@@ -16,7 +16,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] bool spawnEnemy;
     [SerializeField] float timeIncreasement;
 
-    float spawnDelayAtStart;
+    float resetSpawnDelay;
     bool gameStarted;
     float elapsedTime;
 
@@ -32,6 +32,9 @@ public class EnemySpawner : MonoBehaviour
         timerManager = FindObjectOfType<TimerManager>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
         myAudioSource = GetComponent<AudioSource>();
+
+        resetSpawnDelay = spawnDelay;
+        spawnDelay = 0f;
     }
 
     void Update()
@@ -55,7 +58,7 @@ public class EnemySpawner : MonoBehaviour
         if (elapsedTime >= timeIncreasement)
         {
             timeIncreasement += timeIncreasement;
-            spawnDelay -= enemySpawnIncrease;
+            resetSpawnDelay -= enemySpawnIncrease;
         }
     }
 
@@ -65,7 +68,7 @@ public class EnemySpawner : MonoBehaviour
         {
             Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX), spawnPosY);
             Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
-            spawnDelay = spawnDelayAtStart;
+            spawnDelay = resetSpawnDelay;
         }
         else if (spawnDelay > 0)
         {

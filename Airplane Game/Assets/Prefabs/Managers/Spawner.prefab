@@ -67,7 +67,7 @@ MonoBehaviour:
   maxSpawnPosX: 3
   minSpawnPosX: -3
   spawnPosY: 25
-  enemySpawnDelay: 3
+  spawnDelay: 3
   enemySpawnIncrease: 0.5
   spawnEnemy: 1
   timeIncreasement: 10

@@ -13,7 +13,6 @@ public class Enemy : MonoBehaviour
     [SerializeField] GameObject[] upgradeArray;
     [SerializeField] int dropChance;
 
-    bool isShooting;
     bool gameStarted;
     bool hasDropped;
     float shootDelayAtStart;
@@ -45,6 +44,7 @@ public class Enemy : MonoBehaviour
         Shooting();
     }
 
+    //Would use IEnumerators but they still run even if game is paused
     void Shooting()
     {
         if (shootDelay <= 0)
@@ -79,6 +79,7 @@ public class Enemy : MonoBehaviour
 
         if (dropChance == 1 && !hasDropped)
         {
+            //Gets current Gamemode and removes medkits if it is hardcore
             int gamemode = PlayerPrefs.GetInt("Gamemode");
             if (gamemode == 2)
             {
