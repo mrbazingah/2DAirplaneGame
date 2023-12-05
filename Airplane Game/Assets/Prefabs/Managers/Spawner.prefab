@@ -68,9 +68,9 @@ MonoBehaviour:
   minSpawnPosX: -3
   spawnPosY: 25
   spawnDelay: 3
-  enemySpawnIncrease: 0.5
+  spawnIncreaseProcent: 17.5
   spawnEnemy: 1
-  timeIncreasement: 10
+  timeIncreasement: 30
 --- !u!82 &-6668974936187998883
 AudioSource:
   m_ObjectHideFlags: 0
