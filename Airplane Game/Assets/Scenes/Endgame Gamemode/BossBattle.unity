@@ -388,10 +388,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9135137890533022064, guid: 3a81082b16ca595489eaaab520ef5731, type: 3}
-      propertyPath: shootDelay
-      value: 0.7
-      objectReference: {fileID: 0}
     - target: {fileID: 9135137890533022077, guid: 3a81082b16ca595489eaaab520ef5731, type: 3}
       propertyPath: m_Name
       value: BossShip

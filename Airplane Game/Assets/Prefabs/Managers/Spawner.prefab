@@ -68,7 +68,7 @@ MonoBehaviour:
   minSpawnPosX: -3
   spawnPosY: 25
   spawnDelay: 3
-  spawnIncreaseProcent: 17.5
+  spawnIncreaseProcent: 20
   spawnEnemy: 1
   timeIncreasement: 30
 --- !u!82 &-6668974936187998883

@@ -301,7 +301,7 @@ MonoBehaviour:
   pointB: {x: 2, y: 0}
   timeFromAToB: 1
   timeToPauseOnPoint: 0.2
-  shootDelay: 0
+  shootDelay: 0.7
   bulletPrefab: {fileID: 6292705557243492921, guid: 61db8821b037ecf40928f85efcc09720, type: 3}
   enemyShootTransform1: {fileID: 9135137889564802262}
   enemyShootTransform2: {fileID: 482220597743635001}
