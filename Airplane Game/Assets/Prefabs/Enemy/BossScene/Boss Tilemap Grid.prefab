@@ -24848,6 +24848,7 @@ GameObject:
   - component: {fileID: 2378229099963325202}
   - component: {fileID: 6732042741020449294}
   - component: {fileID: 8916528562728245116}
+  - component: {fileID: 8138247283715927718}
   m_Layer: 0
   m_Name: Boss Tilemap Grid
   m_TagString: Untagged
@@ -24945,7 +24946,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tilemap: {fileID: 1444262477903726675}
   yPos: 189
-  despawnDelay: 32
 --- !u!114 &8916528562728245116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24959,3 +24959,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 7
+--- !u!114 &8138247283715927718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1444262477903726675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 774e0c40d7810304e91bf327f433269c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  despawnDelay: 40

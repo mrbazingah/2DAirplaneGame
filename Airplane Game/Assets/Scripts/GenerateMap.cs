@@ -5,7 +5,6 @@ public class GenerateMap : MonoBehaviour
 {
     [SerializeField] GameObject tilemap;
     [SerializeField] int yPos;
-    [SerializeField] float despawnDelay;
 
     bool gameStarted;
 
@@ -14,8 +13,6 @@ public class GenerateMap : MonoBehaviour
     void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
-
-        despawnDelay = 32;
     }
 
     void Update()
@@ -24,15 +21,6 @@ public class GenerateMap : MonoBehaviour
         {
             gameStarted = gameManager.GetGameStarted();
             if (!gameStarted) { return; }
-        }
-
-        if (despawnDelay > 0)
-        {
-            despawnDelay -= Time.deltaTime;
-        }
-        else if (despawnDelay <= 0)
-        {
-            Destroy(gameObject);
         }
     }
 

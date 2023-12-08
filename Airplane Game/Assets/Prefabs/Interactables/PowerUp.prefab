@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3357196112249332087}
   - component: {fileID: 6484120240511142112}
   - component: {fileID: 43573572721752194}
+  - component: {fileID: -7181020103746190850}
   m_Layer: 0
   m_Name: PowerUp
   m_TagString: PowerUp
@@ -147,3 +148,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 7
+--- !u!114 &-7181020103746190850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3357196112249332084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 774e0c40d7810304e91bf327f433269c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  despawnDelay: 15

@@ -34,6 +34,7 @@ public class EnemySpawner : MonoBehaviour
         effectSpawner = FindObjectOfType<EffectSpawner>();
 
         resetSpawnDelay = spawnDelay;
+        spawnDelay = 0;
 
         spawnIncreaseProcent /= 100;
 
