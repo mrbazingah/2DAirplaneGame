@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] bool gameStarted = false;
     [Space]
     [SerializeField] float timeScale;
+    [Header("Boss Delay")]
+    [SerializeField] int bossSequenceDelay = 300;
+    [SerializeField] float bossStartDelay = 3f;
 
     //Game
     bool countingDown = false;
@@ -91,7 +94,7 @@ public class GameManager : MonoBehaviour
 
         if (boss != null)
         {
-            float bossHealth = bossHealthBar.GetHealth();
+            float bossHealth = bossHealthBar?.GetHealth() ?? 0;
             if (bossHealth <= 0 && !bossIsDead)
             {
                 ProcessWin();
@@ -169,8 +172,7 @@ public class GameManager : MonoBehaviour
         timeScale = 0;
         gameStarted = false;
 
-        gameStarted = false;
-        timerManager.StopTimer();
+        timerManager?.StopTimer();
     }
 
     public void ClosePauseMenu()
@@ -180,7 +182,7 @@ public class GameManager : MonoBehaviour
         timeScale = 1;
 
         ResetCountdown();
-        timerManager.StopTimer();
+        timerManager?.StopTimer();
     }
 
     public bool GetPauseMenuIsActive()
@@ -221,12 +223,12 @@ public class GameManager : MonoBehaviour
         lives = livesAtStart;
         playerIsDead = false;
 
-        CheckGamemodeSatus();
+        CheckGamemodeStatus();
 
         gameStarted = true;
     }
 
-    void CheckGamemodeSatus()
+    void CheckGamemodeStatus()
     {
         if (isHardcore)
         {
@@ -255,9 +257,9 @@ public class GameManager : MonoBehaviour
     #region Boss
     void StartBossSequence()
     {
-        elapsedTime = timerManager.GetElapsedTime();
+        elapsedTime = timerManager?.GetElapsedTime() ?? 0;
 
-        if (elapsedTime >= 300 && SceneManager.GetActiveScene().name != "BossBattle" && !bossSequenceStarted && isEndgame)
+        if (elapsedTime >= bossSequenceDelay && SceneManager.GetActiveScene().name != "BossBattle" && !bossSequenceStarted && isEndgame)
         {
             StartCoroutine(StartBossDelay());
         }
@@ -267,22 +269,23 @@ public class GameManager : MonoBehaviour
         }
     }
 
+
     IEnumerator StartBossDelay()
     {
-        timerManager.StopTimer();
+        timerManager?.StopTimer();
 
         bossSequenceStarted = true;
 
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(bossStartDelay);
 
-        sceneLoader.LoadBossBattleLoadingScene();
+        sceneLoader?.LoadBossBattleLoadingScene();
         gameObject.SetActive(false);
         Destroy(gameObject);
     }
 
     void ProcessWin()
     {
-        StartCoroutine(boss.ProccessDeath());
+        StartCoroutine(boss?.ProccessDeath());
         bossIsDead = true;
     }
     #endregion

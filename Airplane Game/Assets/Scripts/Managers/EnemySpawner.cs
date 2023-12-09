@@ -13,8 +13,11 @@ public class EnemySpawner : MonoBehaviour
     [Header("Spawn")]
     [SerializeField] float spawnDelay;
     [SerializeField] float spawnIncreaseProcent;
-    [SerializeField] bool spawnEnemy; 
-    [SerializeField] float timeIncreasement;
+    [SerializeField] bool spawnEnemy;
+    [Space]
+    [SerializeField] float timeIncreaments;
+    [SerializeField] float increaseInTimeIncreaments;
+    [SerializeField] float minutesIncreasingTimeIncreament;
 
     float resetSpawnDelay;
     float spawnIncrease;
@@ -38,7 +41,8 @@ public class EnemySpawner : MonoBehaviour
 
         spawnIncreaseProcent /= 100;
 
-        timeCheck = timeIncreasement;
+        timeCheck = timeIncreaments;
+        minutesIncreasingTimeIncreament *= 60;
     }
 
     void Update()
@@ -61,12 +65,12 @@ public class EnemySpawner : MonoBehaviour
 
         if (elapsedTime >= timeCheck)
         {
-            if (elapsedTime >= 240)
+            if (elapsedTime >= minutesIncreasingTimeIncreament)
             {
-                timeIncreasement = 60;
+                timeIncreaments = increaseInTimeIncreaments;
             }
 
-            timeCheck += timeIncreasement;
+            timeCheck += timeIncreaments;
 
             spawnIncrease = resetSpawnDelay;
             spawnIncrease *= spawnIncreaseProcent;
