@@ -167,6 +167,7 @@ public class GameManager : MonoBehaviour
         pauseCanvas.SetActive(true);
         pauseMenuIsActive = true;
         timeScale = 0;
+        gameStarted = false;
 
         gameStarted = false;
         timerManager.StopTimer();
@@ -309,6 +310,11 @@ public class GameManager : MonoBehaviour
 
         timerManager.StopTimer();
         timerManager.ResetTimer();
+    }
+
+    public void ResetGameStartedOnLoad()
+    {
+        gameStarted = true;
     }
     #endregion
 

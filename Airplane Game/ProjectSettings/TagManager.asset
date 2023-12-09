@@ -9,11 +9,8 @@ TagManager:
   - Enemy
   - Medkit
   - Shield
-  - ResetColliderBottom
-  - ResetColliderTop
-  - ResetCollider
   - PowerUp
-  - Tank
+  - ResetBulletCollider
   layers:
   - Default
   - TransparentFX

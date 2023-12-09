@@ -32,10 +32,6 @@ public class EnemyBullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("ResetColliderBottom"))
-        {
-            Destroy(gameObject);
-        }
         if (other.CompareTag("Bullet"))
         {
             Destroy(gameObject);

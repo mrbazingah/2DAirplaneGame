@@ -67,10 +67,6 @@ public class Enemy : MonoBehaviour
             Destroy(other.gameObject);
             Destroy(gameObject);
         }
-        if (other.CompareTag("ResetColliderBottom"))
-        {
-            Destroy(gameObject);
-        }
     }
 
     void RandomDrop()

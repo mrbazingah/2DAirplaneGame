@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3551773981924346212}
   - component: {fileID: 4658884220032159836}
   - component: {fileID: 1095129241413953345}
+  - component: {fileID: -5831272872970539036}
   m_Layer: 6
   m_Name: EnemyBullet
   m_TagString: EnemyBullet
@@ -137,3 +138,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bulletSpeed: 15
+--- !u!114 &-5831272872970539036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6292705557243492921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 774e0c40d7810304e91bf327f433269c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  despawnDelay: 5

@@ -6,8 +6,7 @@ using UnityEngine.SceneManagement;
 public class MoveDown : MonoBehaviour
 {
     [SerializeField] float speed;
-
-    bool gameStarted;
+    [SerializeField] bool gameStarted = true;
 
     Rigidbody2D myRigidbody;
     GameManager gameManager;
