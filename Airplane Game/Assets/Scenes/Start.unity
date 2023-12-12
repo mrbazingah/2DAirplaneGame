@@ -329,7 +329,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5288923771947053242, guid: 58be894f529629a40b5ad8aa7f1a0a1b, type: 3}
       propertyPath: m_RootOrder
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5288923771947053242, guid: 58be894f529629a40b5ad8aa7f1a0a1b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -402,7 +402,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &443055427
 GameObject:
@@ -416,6 +416,7 @@ GameObject:
   - component: {fileID: 443055431}
   - component: {fileID: 443055430}
   - component: {fileID: 443055429}
+  - component: {fileID: 443055432}
   m_Layer: 5
   m_Name: HighscoreButton
   m_TagString: Untagged
@@ -437,7 +438,7 @@ RectTransform:
   m_Children:
   - {fileID: 1103872667}
   m_Father: {fileID: 1160322086}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -488,16 +489,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7995642468692546226, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
+      - m_Target: {fileID: 443055432}
         m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
-        m_MethodName: LoadHighscoreLoading
-        m_Mode: 1
+        m_MethodName: LoadDynaimcScene
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: HighscoreLoading
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &443055430
@@ -538,6 +539,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 443055427}
   m_CullTransparentMesh: 1
+--- !u!114 &443055432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 443055427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fe479d3d8c05e041bddf232cba6aacb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &446493359
 GameObject:
   m_ObjectHideFlags: 0
@@ -793,6 +806,7 @@ GameObject:
   - component: {fileID: 691257174}
   - component: {fileID: 691257173}
   - component: {fileID: 691257172}
+  - component: {fileID: 691257175}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -814,7 +828,7 @@ RectTransform:
   m_Children:
   - {fileID: 1186920326}
   m_Father: {fileID: 1160322086}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -865,16 +879,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7995642468692546226, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
+      - m_Target: {fileID: 691257175}
         m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
-        m_MethodName: LoadSettings
-        m_Mode: 1
+        m_MethodName: LoadDynaimcScene
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: Settings
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &691257173
@@ -915,6 +929,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 691257170}
   m_CullTransparentMesh: 1
+--- !u!114 &691257175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 691257170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fe479d3d8c05e041bddf232cba6aacb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &839824247
 GameObject:
   m_ObjectHideFlags: 0
@@ -1121,7 +1147,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6854729246138319302, guid: 22df4091d2723c0458485a3439844d19, type: 3}
       propertyPath: m_RootOrder
-      value: 7
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6854729246138319302, guid: 22df4091d2723c0458485a3439844d19, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1165,63 +1191,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 22df4091d2723c0458485a3439844d19, type: 3}
---- !u!1001 &1143498920
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2982187232619181420, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_RootOrder
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982187232619181420, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982187232619181420, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982187232619181420, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982187232619181420, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982187232619181420, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982187232619181420, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982187232619181420, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982187232619181420, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982187232619181420, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982187232619181420, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7092990686543826007, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
-      propertyPath: m_Name
-      value: SceneLoader
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
 --- !u!1 &1160322082
 GameObject:
   m_ObjectHideFlags: 0
@@ -1316,8 +1285,8 @@ RectTransform:
   m_Children:
   - {fileID: 1918461091}
   - {fileID: 2012659433}
-  - {fileID: 691257171}
   - {fileID: 443055428}
+  - {fileID: 691257171}
   - {fileID: 446493360}
   m_Father: {fileID: 0}
   m_RootOrder: 1
@@ -1530,7 +1499,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1275010793 stripped
 Transform:
@@ -1684,6 +1653,7 @@ GameObject:
   - component: {fileID: 2012659436}
   - component: {fileID: 2012659435}
   - component: {fileID: 2012659434}
+  - component: {fileID: 2012659437}
   m_Layer: 5
   m_Name: StartButton
   m_TagString: Untagged
@@ -1756,16 +1726,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7995642468692546226, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
+      - m_Target: {fileID: 2012659437}
         m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
-        m_MethodName: LoadGame
-        m_Mode: 1
+        m_MethodName: LoadDynaimcScene
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: MainGame
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &2012659435
@@ -1806,6 +1776,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2012659432}
   m_CullTransparentMesh: 1
+--- !u!114 &2012659437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2012659432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fe479d3d8c05e041bddf232cba6aacb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2024012794
 GameObject:
   m_ObjectHideFlags: 0
@@ -1954,7 +1936,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5967576362451650359, guid: 1e4a642777bba724c893a6ce96e93dc9, type: 3}
       propertyPath: m_RootOrder
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5967576362451650359, guid: 1e4a642777bba724c893a6ce96e93dc9, type: 3}
       propertyPath: m_LocalPosition.x

@@ -165,6 +165,6 @@ public class EnemyBoss : MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
 
-        sceneLoader.LoadWin();
+        sceneLoader.LoadDynaimcScene("Win");
     }
 }

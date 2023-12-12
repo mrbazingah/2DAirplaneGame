@@ -89,17 +89,8 @@ public class GameManager : MonoBehaviour
 
         PauseMenuInputs();
         CountdownTillStart();
-
         StartBossSequence();
-
-        if (boss != null)
-        {
-            float bossHealth = bossHealthBar?.GetHealth() ?? 0;
-            if (bossHealth <= 0 && !bossIsDead)
-            {
-                ProcessWin();
-            }
-        }
+        ProcessWin();
     }
 
     #region Countdown
@@ -115,7 +106,7 @@ public class GameManager : MonoBehaviour
             gameStarted = true;
             countDownIsDone = true;
             gameCountdownText.enabled = false;
-            timerManager.BeginTimer();
+            timerManager?.BeginTimer();
         }
     }
 
@@ -232,19 +223,19 @@ public class GameManager : MonoBehaviour
     {
         if (isHardcore)
         {
-            sceneLoader.LoadHardcoreGameOver();
+            sceneLoader.LoadDynaimcScene("HardcoreGameOver");
         }
         else if (isEndgame && SceneManager.GetActiveScene().name == "BossBattle")
         {
-            sceneLoader.LoadBossBattleGameOver();
+            sceneLoader.LoadDynaimcScene("BossBattleLoading");
         }
         else if (isEndgame)
         {
-            sceneLoader.LoadEndgameGameOver();
+            sceneLoader.LoadDynaimcScene("EndgameGameOver");
         }
         else
         {
-            sceneLoader.LoadGameOver();
+            sceneLoader.LoadDynaimcScene("GameOver");
         }
     }
 
@@ -278,15 +269,22 @@ public class GameManager : MonoBehaviour
 
         yield return new WaitForSeconds(bossStartDelay);
 
-        sceneLoader?.LoadBossBattleLoadingScene();
+        sceneLoader?.LoadDynaimcScene("BossBattleLoading");
         gameObject.SetActive(false);
         Destroy(gameObject);
     }
 
     void ProcessWin()
     {
-        StartCoroutine(boss?.ProccessDeath());
-        bossIsDead = true;
+        if (boss != null)
+        {
+            float bossHealth = bossHealthBar?.GetHealth() ?? 0;
+            if (bossHealth <= 0 && !bossIsDead)
+            {
+                StartCoroutine(boss?.ProccessDeath());
+                bossIsDead = true;
+            }
+        }
     }
     #endregion
 
@@ -313,11 +311,6 @@ public class GameManager : MonoBehaviour
 
         timerManager.StopTimer();
         timerManager.ResetTimer();
-    }
-
-    public void ResetGameStartedOnLoad()
-    {
-        gameStarted = true;
     }
     #endregion
 

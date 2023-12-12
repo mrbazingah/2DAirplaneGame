@@ -47,7 +47,7 @@ public class MessageManager : MonoBehaviour
 
             if (textLine >= messageArray.Length)
             {
-                sceneLoader.LoadBossBattle();
+                sceneLoader?.LoadDynaimcScene("BossBattle");
                 return;
             }
 
