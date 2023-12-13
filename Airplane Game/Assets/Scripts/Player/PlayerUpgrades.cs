@@ -37,7 +37,7 @@ public class PlayerUpgrades : MonoBehaviour
     void Update()
     {
         int gamemode = PlayerPrefs.GetInt("Gamemode");
-        if (gamemode == 1)
+        if (gamemode == 1 && timerManager != null)
         {
             float elapsedTime = timerManager.GetElapsedTime();
             if (elapsedTime >= 300)
