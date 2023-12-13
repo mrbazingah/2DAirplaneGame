@@ -59,6 +59,12 @@ public class GameManager : MonoBehaviour
 
         pauseCanvas.SetActive(false);
 
+        MakeSingleton();
+        GetCurrentGamemode();
+    }
+
+    void MakeSingleton()
+    {
         int numberOfGameManagers = FindObjectsOfType<GameManager>().Length;
         if (numberOfGameManagers > 1)
         {
@@ -69,8 +75,6 @@ public class GameManager : MonoBehaviour
         {
             DontDestroyOnLoad(gameObject);
         }
-
-        GetCurrentGamemode();
     }
 
     void Update()

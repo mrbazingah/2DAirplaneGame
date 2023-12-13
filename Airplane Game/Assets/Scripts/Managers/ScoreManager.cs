@@ -10,7 +10,6 @@ public class ScoreManager : MonoBehaviour
 {
     [SerializeField] List<float> scores;
     [SerializeField] List<TextMeshProUGUI> scoreTexts;
-    [SerializeField] GameObject canvas;
 
     float elapsedTime;
     TimeSpan timePlaying;

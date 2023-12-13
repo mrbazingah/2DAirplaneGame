@@ -63,13 +63,13 @@ public class Enemy : MonoBehaviour
         if (other.CompareTag("Bullet"))
         {
             effectSpawner.SpawnExplosion(transform.position);
-            RandomDrop();
+            HandleRandomDrop();
             Destroy(other.gameObject);
             Destroy(gameObject);
         }
     }
 
-    void RandomDrop()
+    void HandleRandomDrop()
     {
         dropChance = Random.Range(1, dropChance + 1);
 
