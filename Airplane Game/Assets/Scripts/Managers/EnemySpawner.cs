@@ -19,7 +19,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] float increaseInTimeIncreaments;
     [SerializeField] float minutesIncreasingTimeIncreament;
 
-    float resetSpawnDelay;
+    float currentSpawnDelay;
     float spawnIncrease;
     float timeCheck;
     bool gameStarted;
@@ -35,9 +35,6 @@ public class EnemySpawner : MonoBehaviour
         gameManager = FindObjectOfType<GameManager>();
         timerManager = FindObjectOfType<TimerManager>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
-
-        resetSpawnDelay = spawnDelay;
-        spawnDelay = 0;
 
         spawnIncreaseProcent /= 100;
 
@@ -75,23 +72,23 @@ public class EnemySpawner : MonoBehaviour
 
             timeCheck += timeIncreaments;
 
-            spawnIncrease = resetSpawnDelay;
+            spawnIncrease = spawnDelay;
             spawnIncrease *= spawnIncreaseProcent;
-            resetSpawnDelay -= spawnIncrease;
+            spawnDelay -= spawnIncrease;
         }
     }
 
     void SpawnShip()
     {
-        if (spawnDelay <= 0)
+        if (currentSpawnDelay <= 0)
         {
             Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX), spawnPosY);
             Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
-            spawnDelay = resetSpawnDelay;
+            currentSpawnDelay = spawnDelay;
         }
-        else if (spawnDelay > 0)
+        else if (currentSpawnDelay > 0)
         {
-            spawnDelay -= Time.deltaTime;
+            currentSpawnDelay -= Time.deltaTime;
         }
     }
 
