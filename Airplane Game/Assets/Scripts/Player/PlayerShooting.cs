@@ -15,13 +15,16 @@ public class PlayerShooting : MonoBehaviour
     bool isShooting;
     bool hasPowerUp;
     bool gameStarted;
+    bool isPlayingShootingSFX;
 
     GameManager gameManager;
     PlayerUpgrades playerUpgrades;
+    EffectSpawner effectSpawner;
     void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
         playerUpgrades = FindObjectOfType<PlayerUpgrades>();
+        effectSpawner = FindObjectOfType<EffectSpawner>();
     }
 
     void Update()
@@ -38,6 +41,17 @@ public class PlayerShooting : MonoBehaviour
         if (Input.GetKey(KeyCode.Space) && !isShooting)
         {
             StartCoroutine(Shoot());
+            
+            if (!isPlayingShootingSFX)
+            {
+                effectSpawner.PlayPlayerShootingSFX();
+                isPlayingShootingSFX = true;
+            }
+        }
+        else if (!Input.GetKey(KeyCode.Space))
+        {
+            isPlayingShootingSFX = false;
+            effectSpawner.StopAudioSource();
         }
     }
 
@@ -58,5 +72,10 @@ public class PlayerShooting : MonoBehaviour
         yield return new WaitForSeconds(shootDelay);
 
         isShooting = false;
+    }
+
+    public bool GetIsPlayingShootingSFX()
+    {
+        return isPlayingShootingSFX;
     }
 }

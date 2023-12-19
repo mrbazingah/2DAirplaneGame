@@ -738,6 +738,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5726048613276975384, guid: 79cdd218fdf424940becb8eb09dc460c, type: 3}
+      propertyPath: playerShootingSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 625d177a808b3be48bc517c46f3246d5, type: 3}
     - target: {fileID: 5726048613276975385, guid: 79cdd218fdf424940becb8eb09dc460c, type: 3}
       propertyPath: m_RootOrder
       value: 2

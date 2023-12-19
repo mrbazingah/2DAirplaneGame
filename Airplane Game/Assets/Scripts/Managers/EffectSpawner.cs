@@ -9,11 +9,17 @@ public class EffectSpawner : MonoBehaviour
     [SerializeField] GameObject nonMovingExplosionPrefab;
     [SerializeField] GameObject bigExplosionPrefab;
     [Header("SFX")]
-    [SerializeField] AudioClip PlaneSFX;
+    [SerializeField] AudioClip countdownSFX;
     [SerializeField] AudioClip explosionSFX;
+    [SerializeField] AudioClip PlaneSFX;
+    [SerializeField] AudioClip playerShootingSFX;
+    [SerializeField] AudioClip enemyShootingSFX;
+    [Space]
+    [SerializeField] float countdownSFXDelay;
 
     float mainVolume;
     bool gameStarted;
+    bool isPlayingCountdown;
 
     GameManager gameManager;
     AudioSource myAudioSource;
@@ -24,12 +30,15 @@ public class EffectSpawner : MonoBehaviour
         myAudioSource = GetComponent<AudioSource>();
 
         mainVolume = PlayerPrefs.GetFloat("Volume");
+        myAudioSource.volume = mainVolume;
+
+        StartCoroutine(PlayCountdownSFX());
     }
 
     void Update()
     {
         gameStarted = gameManager.GetGameStarted();
-        if (!gameStarted)
+        if (!gameStarted && !isPlayingCountdown)
         {
             myAudioSource.Stop();
         }
@@ -56,16 +65,45 @@ public class EffectSpawner : MonoBehaviour
     #endregion
 
     #region SFX
+    IEnumerator PlayCountdownSFX()
+    {
+        isPlayingCountdown = true;
+
+        yield return new WaitForSeconds(countdownSFXDelay);
+
+        myAudioSource.PlayOneShot(countdownSFX);
+
+        yield return new WaitForSeconds(4.5f);
+
+        isPlayingCountdown = false;
+    }
+
     void PLayExplosionSFX()
     {
-        myAudioSource.PlayOneShot(explosionSFX, mainVolume);
+        myAudioSource.PlayOneShot(explosionSFX);
+    }
+
+    public void PlayPlayerShootingSFX()
+    {
+        myAudioSource.clip = playerShootingSFX;
+        myAudioSource.Play();
+    }
+
+    public void StopAudioSource()
+    {
+        myAudioSource.Stop();
+    }
+
+    public void PlayEnemyShootingSFX()
+    {
+
     }
 
     public void PlayPlaneSFX()
     {
         if (!myAudioSource.isPlaying)
         {
-            myAudioSource.PlayOneShot(PlaneSFX, mainVolume);
+            myAudioSource.PlayOneShot(PlaneSFX);
         }
     }
     #endregion
