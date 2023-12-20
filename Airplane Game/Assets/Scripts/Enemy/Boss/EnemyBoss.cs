@@ -62,8 +62,13 @@ public class EnemyBoss : MonoBehaviour
             float progress = 0;
 
             playerIsDead = gameManager.GetPlayerIsDead();
-            while (progress < 1 && (!isDead || !playerIsDead))
+            while (progress < 1)
             {
+                if (isDead || playerIsDead)
+                {
+                    break;
+                }
+
                 float smoothProgress = Mathf.Pow(progress, 2) * (3f - 2f * progress);
 
                 if (towardsPointA)
