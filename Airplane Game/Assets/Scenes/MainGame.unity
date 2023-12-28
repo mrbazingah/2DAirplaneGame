@@ -677,10 +677,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2145258325, guid: 58be894f529629a40b5ad8aa7f1a0a1b, type: 3}
-      propertyPath: despawnDelay
-      value: 40
-      objectReference: {fileID: 0}
     - target: {fileID: 5288923771947053236, guid: 58be894f529629a40b5ad8aa7f1a0a1b, type: 3}
       propertyPath: m_Name
       value: Tilemap Grid
@@ -738,10 +734,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5726048613276975384, guid: 79cdd218fdf424940becb8eb09dc460c, type: 3}
-      propertyPath: playerShootingSFX
-      value: 
-      objectReference: {fileID: 8300000, guid: 625d177a808b3be48bc517c46f3246d5, type: 3}
     - target: {fileID: 5726048613276975385, guid: 79cdd218fdf424940becb8eb09dc460c, type: 3}
       propertyPath: m_RootOrder
       value: 2

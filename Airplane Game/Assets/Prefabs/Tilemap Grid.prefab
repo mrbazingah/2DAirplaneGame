@@ -125,6 +125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 7
+  gameStarted: 1
 --- !u!114 &2145258325
 MonoBehaviour:
   m_ObjectHideFlags: 0

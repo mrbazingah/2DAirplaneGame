@@ -50,6 +50,7 @@ public class Enemy : MonoBehaviour
         if (shootDelay <= 0)
         {
             Instantiate(bulletPrefab, enemyShootTransform.position, Quaternion.identity);
+            effectSpawner?.PlayEnemyShootingSFX();
             shootDelay = shootDelayAtStart;
         }
         else if (shootDelay > 0)

@@ -6,7 +6,8 @@ using UnityEngine.SceneManagement;
 public class MoveDown : MonoBehaviour
 {
     [SerializeField] float speed;
-    [SerializeField] bool gameStarted = true;
+
+    bool gameStarted = true;
 
     Rigidbody2D myRigidbody;
     GameManager gameManager;
@@ -27,6 +28,10 @@ public class MoveDown : MonoBehaviour
                 myRigidbody.velocity = Vector3.zero;
                 return;
             }
+        }
+        else if (gameManager == null)
+        {
+            gameStarted = true;
         }
 
         myRigidbody.velocity = new Vector2(myRigidbody.velocity.x, -speed);

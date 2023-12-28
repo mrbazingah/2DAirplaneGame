@@ -13,13 +13,15 @@ public class PlayerMovement : MonoBehaviour
     Rigidbody2D myRigidbody;
     GameManager gameManager;
     EffectSpawner effectSpawner;
+    AudioSource myAudioSource;
     #endregion
 
-    void Start()
+    void Awake()
     {
         myRigidbody = GetComponent<Rigidbody2D>();
         gameManager = FindObjectOfType<GameManager>();
         effectSpawner = FindObjectOfType<EffectSpawner>();
+        myAudioSource = GetComponent<AudioSource>();
     }
 
     void FixedUpdate()
@@ -28,10 +30,15 @@ public class PlayerMovement : MonoBehaviour
         if (!gameStarted)
         {
             myRigidbody.velocity = Vector3.zero;
+            myAudioSource.enabled = false;
             return;
         }
+        else
+        {
+            myAudioSource.enabled = true;
+        }
 
-        effectSpawner.PlayPlaneSFX();
+        effectSpawner.PlayPlaneSFX(myAudioSource);
 
         Movement();
     }

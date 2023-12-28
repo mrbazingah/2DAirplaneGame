@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class EffectSpawner : MonoBehaviour
 {
+    #region Variables
     [Header("VFX")]
     [SerializeField] GameObject explosionPrefab;
     [SerializeField] GameObject nonMovingExplosionPrefab;
@@ -23,6 +24,7 @@ public class EffectSpawner : MonoBehaviour
 
     GameManager gameManager;
     AudioSource myAudioSource;
+    #endregion
 
     void Awake()
     {
@@ -85,25 +87,20 @@ public class EffectSpawner : MonoBehaviour
 
     public void PlayPlayerShootingSFX()
     {
-        myAudioSource.clip = playerShootingSFX;
-        myAudioSource.Play();
-    }
-
-    public void StopAudioSource()
-    {
-        myAudioSource.Stop();
+        myAudioSource.PlayOneShot(playerShootingSFX);
     }
 
     public void PlayEnemyShootingSFX()
     {
-
+        myAudioSource.PlayOneShot(enemyShootingSFX);
     }
 
-    public void PlayPlaneSFX()
+    public void PlayPlaneSFX(AudioSource playerAudioSource)
     {
-        if (!myAudioSource.isPlaying)
+        if (!playerAudioSource.isPlaying)
         {
-            myAudioSource.PlayOneShot(PlaneSFX);
+            playerAudioSource.clip = PlaneSFX;
+            playerAudioSource.Play();
         }
     }
     #endregion

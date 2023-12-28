@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerShooting : MonoBehaviour
 {
+    #region Variables
     [Header("Shooting")]
     [SerializeField] float shootDelay;
     [SerializeField] GameObject bulletPrefab;
@@ -15,11 +16,12 @@ public class PlayerShooting : MonoBehaviour
     bool isShooting;
     bool hasPowerUp;
     bool gameStarted;
-    bool isPlayingShootingSFX;
 
     GameManager gameManager;
     PlayerUpgrades playerUpgrades;
     EffectSpawner effectSpawner;
+    #endregion
+
     void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
@@ -41,17 +43,8 @@ public class PlayerShooting : MonoBehaviour
         if (Input.GetKey(KeyCode.Space) && !isShooting)
         {
             StartCoroutine(Shoot());
-            
-            if (!isPlayingShootingSFX)
-            {
-                effectSpawner.PlayPlayerShootingSFX();
-                isPlayingShootingSFX = true;
-            }
-        }
-        else if (!Input.GetKey(KeyCode.Space))
-        {
-            isPlayingShootingSFX = false;
-            effectSpawner.StopAudioSource();
+
+            effectSpawner.PlayPlayerShootingSFX();
         }
     }
 
@@ -72,10 +65,5 @@ public class PlayerShooting : MonoBehaviour
         yield return new WaitForSeconds(shootDelay);
 
         isShooting = false;
-    }
-
-    public bool GetIsPlayingShootingSFX()
-    {
-        return isPlayingShootingSFX;
     }
 }
