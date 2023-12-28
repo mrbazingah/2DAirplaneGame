@@ -13,7 +13,7 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] string[] gamemodeUndertextStrings;
     [Header("Sound")]
     [SerializeField] float mainVolume;
-    [SerializeField] Slider volumeSlider;
+    [SerializeField] Slider mainVolumeSlider;
 
     int gamemode;
 
@@ -33,12 +33,12 @@ public class SettingsManager : MonoBehaviour
     void GetSavedVolume()
     {
         mainVolume = PlayerPrefs.GetFloat("Volume");
-        volumeSlider.value = mainVolume;
+        mainVolumeSlider.value = mainVolume;
     }
 
     void Update()
     {
-        mainVolume = volumeSlider.value;
+        mainVolume = mainVolumeSlider.value;
     }
 
     public void SaveVolume()
