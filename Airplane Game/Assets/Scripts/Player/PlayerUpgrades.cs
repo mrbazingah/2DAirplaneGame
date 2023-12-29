@@ -19,14 +19,14 @@ public class PlayerUpgrades : MonoBehaviour
     TimerManager timerManager;
     SpriteRenderer mySpriteRenderer;
     GameManager gameManager;
-    EffectSpawner effectSpawner;
+    VFXManager effectSpawner;
 
     void Awake()
     {
         timerManager = FindObjectOfType<TimerManager>();
         mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         gameManager = FindObjectOfType<GameManager>();
-        effectSpawner = FindObjectOfType<EffectSpawner>();
+        effectSpawner = FindObjectOfType<VFXManager>();
 
         powerUpDurationAtStart = powerUpDuration;
         powerUpDuration = 0;

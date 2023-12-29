@@ -19,13 +19,15 @@ public class Enemy : MonoBehaviour
     Quaternion rot;
 
     GameManager gameManager;
-    EffectSpawner effectSpawner;
+    AudioManager audioManager;
+    VFXManager vFXManager;
     #endregion
 
     void Start()
     {
         gameManager = FindObjectOfType<GameManager>();
-        effectSpawner = FindObjectOfType<EffectSpawner>();
+        vFXManager = FindObjectOfType<VFXManager>();
+        audioManager = FindObjectOfType<AudioManager>();
 
         shootDelayAtStart = shootDelay;
 
@@ -50,7 +52,7 @@ public class Enemy : MonoBehaviour
         if (shootDelay <= 0)
         {
             Instantiate(bulletPrefab, enemyShootTransform.position, Quaternion.identity);
-            effectSpawner?.PlayEnemyShootingSFX();
+            audioManager?.PlayEnemyShootingSFX();
             shootDelay = shootDelayAtStart;
         }
         else if (shootDelay > 0)
@@ -63,7 +65,7 @@ public class Enemy : MonoBehaviour
     {
         if (other.CompareTag("Bullet"))
         {
-            effectSpawner.SpawnExplosion(transform.position);
+            vFXManager?.SpawnExplosion(transform.position);
             HandleRandomDrop();
             Destroy(other.gameObject);
             Destroy(gameObject);

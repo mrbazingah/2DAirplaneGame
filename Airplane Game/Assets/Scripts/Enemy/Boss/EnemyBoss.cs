@@ -36,7 +36,7 @@ public class EnemyBoss : MonoBehaviour
     GameManager gameManager;
     BossHealthBar healthBar;
     SceneLoader sceneLoader;
-    EffectSpawner effectSpawner;
+    VFXManager effectSpawner;
     #endregion
 
     void Start()
@@ -44,7 +44,7 @@ public class EnemyBoss : MonoBehaviour
         gameManager = FindObjectOfType<GameManager>();
         healthBar = FindObjectOfType<BossHealthBar>();
         sceneLoader = FindObjectOfType<SceneLoader>();
-        effectSpawner = FindObjectOfType<EffectSpawner>();
+        effectSpawner = FindObjectOfType<VFXManager>();
 
         shootDelayAtStart = shootDelay;
 

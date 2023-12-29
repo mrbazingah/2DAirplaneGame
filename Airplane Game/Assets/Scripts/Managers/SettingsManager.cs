@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 
 public class SettingsManager : MonoBehaviour
@@ -14,37 +15,70 @@ public class SettingsManager : MonoBehaviour
     [Header("Sound")]
     [SerializeField] float mainVolume;
     [SerializeField] Slider mainVolumeSlider;
+    [Space]
+    [SerializeField] float musicVolume;
+    [SerializeField] Slider musicVolumeSlider;
+    [Space]
+    [SerializeField] float SFXVolume;
+    [SerializeField] Slider SFXVolumeSlider;
+    [Space]
+    [SerializeField] AudioMixer myMixer;
 
     int gamemode;
 
     void Awake()
     {
-        GetSavedGameMode();
-        GetSavedVolume();
+        LoadSavedGamemode();
+        
+        if (PlayerPrefs.HasKey("Main") && PlayerPrefs.HasKey("Music") && PlayerPrefs.HasKey("SFX"))
+        {
+            LoadSavedVolumes();
+        }
+        else
+        {
+            SetMainVolume();
+            SetMusicVolume();
+            SetSFXVolume();
+        }
     }
 
-    void GetSavedGameMode()
+    void LoadSavedGamemode()
     {
         gamemode = PlayerPrefs.GetInt("Gamemode");
         gamemodeText.text = gamemodes[gamemode];
         gamemodeUnderText.text = gamemodeUndertextStrings[gamemode];
     }
 
-    void GetSavedVolume()
+    void LoadSavedVolumes()
     {
-        mainVolume = PlayerPrefs.GetFloat("Volume");
-        mainVolumeSlider.value = mainVolume;
+        mainVolumeSlider.value = PlayerPrefs.GetFloat("Main");
+        musicVolumeSlider.value = PlayerPrefs.GetFloat("Music");
+        SFXVolumeSlider.value = PlayerPrefs.GetFloat("SFX");
+
+        SetMainVolume();
+        SetMusicVolume();
+        SetSFXVolume();
     }
 
-    void Update()
+    public void SetMainVolume()
     {
         mainVolume = mainVolumeSlider.value;
+        myMixer.SetFloat("Master", Mathf.Log10(mainVolume)*20);
+        PlayerPrefs.SetFloat("Main", mainVolume);
     }
 
-    public void SaveVolume()
+    public void SetMusicVolume()
     {
-        PlayerPrefs.SetFloat("Volume", mainVolume);
-        Debug.Log(mainVolume.ToString());
+        musicVolume = musicVolumeSlider.value;
+        myMixer.SetFloat("Music", Mathf.Log10(musicVolume) * 20);
+        PlayerPrefs.SetFloat("Music", musicVolume);
+    }
+
+    public void SetSFXVolume()
+    {
+        SFXVolume = SFXVolumeSlider.value;
+        myMixer.SetFloat("SFX", Mathf.Log10(SFXVolume) * 20);
+        PlayerPrefs.SetFloat("SFX", SFXVolume);
     }
 
     public void ChangeGamemode()

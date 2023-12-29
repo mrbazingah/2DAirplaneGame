@@ -12,7 +12,7 @@ public class PlayerMovement : MonoBehaviour
 
     Rigidbody2D myRigidbody;
     GameManager gameManager;
-    EffectSpawner effectSpawner;
+    AudioManager audioManager;
     AudioSource myAudioSource;
     #endregion
 
@@ -20,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
     {
         myRigidbody = GetComponent<Rigidbody2D>();
         gameManager = FindObjectOfType<GameManager>();
-        effectSpawner = FindObjectOfType<EffectSpawner>();
+        audioManager = FindObjectOfType<AudioManager>();
         myAudioSource = GetComponent<AudioSource>();
     }
 
@@ -38,7 +38,7 @@ public class PlayerMovement : MonoBehaviour
             myAudioSource.enabled = true;
         }
 
-        effectSpawner.PlayPlaneSFX(myAudioSource);
+        audioManager?.PlayPlaneSFX(myAudioSource);
 
         Movement();
     }

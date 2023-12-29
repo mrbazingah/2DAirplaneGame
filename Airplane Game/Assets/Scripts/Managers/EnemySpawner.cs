@@ -27,14 +27,14 @@ public class EnemySpawner : MonoBehaviour
 
     GameManager gameManager;
     TimerManager timerManager;
-    EffectSpawner effectSpawner;
+    VFXManager effectSpawner;
     #endregion
 
     void Start()
     {
         gameManager = FindObjectOfType<GameManager>();
         timerManager = FindObjectOfType<TimerManager>();
-        effectSpawner = FindObjectOfType<EffectSpawner>();
+        effectSpawner = FindObjectOfType<VFXManager>();
 
         spawnIncreaseProcent /= 100;
 

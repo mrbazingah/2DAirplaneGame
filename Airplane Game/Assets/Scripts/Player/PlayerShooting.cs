@@ -19,14 +19,14 @@ public class PlayerShooting : MonoBehaviour
 
     GameManager gameManager;
     PlayerUpgrades playerUpgrades;
-    EffectSpawner effectSpawner;
+    AudioManager audioManager;
     #endregion
 
     void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
         playerUpgrades = FindObjectOfType<PlayerUpgrades>();
-        effectSpawner = FindObjectOfType<EffectSpawner>();
+        audioManager = FindObjectOfType<AudioManager>();
     }
 
     void Update()
@@ -44,7 +44,7 @@ public class PlayerShooting : MonoBehaviour
         {
             StartCoroutine(Shoot());
 
-            effectSpawner.PlayPlayerShootingSFX();
+            audioManager.PlayPlayerShootingSFX();
         }
     }
 
