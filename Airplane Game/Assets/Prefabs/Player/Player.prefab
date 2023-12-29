@@ -192,10 +192,10 @@ GameObject:
   - component: {fileID: 6619427140544348739}
   - component: {fileID: 6619427140544348738}
   - component: {fileID: 6619427139961920455}
+  - component: {fileID: 8425513756587751612}
   - component: {fileID: 297407678}
   - component: {fileID: 8948125984842157145}
   - component: {fileID: 5027861603869881745}
-  - component: {fileID: 8425513756587751612}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -287,52 +287,6 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &297407678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6619427140544348742}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb35d044f7ae8ca4595f62c72c669c90, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 10
---- !u!114 &8948125984842157145
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6619427140544348742}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5dc9cf3bbb228124a8dcb3bf538952c6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shieldDuration: 5
-  shieldColor: {r: 0, g: 1, b: 0.06666667, a: 1}
-  isShieldedDebug: 0
-  powerUpDuration: 7
---- !u!114 &5027861603869881745
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6619427140544348742}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec3c795f1e6dd03438f4fbb4f2088f28, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shootDelay: 0.15
-  bulletPrefab: {fileID: 5208025757117672753, guid: 7ed5080d18c036147b83b2cdfc4cf47f, type: 3}
-  playerShootTransform: {fileID: 920798054}
-  powerUpShootTransform1: {fileID: 2924682891387318283}
-  powerUpShootTransform2: {fileID: 733937060}
 --- !u!82 &8425513756587751612
 AudioSource:
   m_ObjectHideFlags: 0
@@ -342,7 +296,7 @@ AudioSource:
   m_GameObject: {fileID: 6619427140544348742}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 731003778062511790, guid: 678cc658676edff42b873b98a5d1788e, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -429,6 +383,52 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &297407678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6619427140544348742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb35d044f7ae8ca4595f62c72c669c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 10
+--- !u!114 &8948125984842157145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6619427140544348742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dc9cf3bbb228124a8dcb3bf538952c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shieldDuration: 5
+  shieldColor: {r: 0, g: 1, b: 0.06666667, a: 1}
+  isShieldedDebug: 0
+  powerUpDuration: 7
+--- !u!114 &5027861603869881745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6619427140544348742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec3c795f1e6dd03438f4fbb4f2088f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shootDelay: 0.15
+  bulletPrefab: {fileID: 5208025757117672753, guid: 7ed5080d18c036147b83b2cdfc4cf47f, type: 3}
+  playerShootTransform: {fileID: 920798054}
+  powerUpShootTransform1: {fileID: 2924682891387318283}
+  powerUpShootTransform2: {fileID: 733937060}
 --- !u!1 &8917312165034359249
 GameObject:
   m_ObjectHideFlags: 0

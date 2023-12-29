@@ -44,7 +44,7 @@ public class PlayerShooting : MonoBehaviour
         {
             StartCoroutine(Shoot());
 
-            audioManager.PlayPlayerShootingSFX();
+            audioManager?.PlayPlayerShootingSFX();
         }
     }
 

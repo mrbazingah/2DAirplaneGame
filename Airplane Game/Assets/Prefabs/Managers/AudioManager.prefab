@@ -272,7 +272,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8843491829731658526
 Transform:
   m_ObjectHideFlags: 0
@@ -304,6 +304,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicAudioSource: {fileID: 7600548153409643432}
   SFXAudioSource: {fileID: 150286808760013952}
+  myMixer: {fileID: 24100000, guid: 678cc658676edff42b873b98a5d1788e, type: 2}
   mainMusic: {fileID: 8300000, guid: f2a9d0f312c0f8f4ea0fd57260da0939, type: 3}
   bossMusic: {fileID: 8300000, guid: 9c3a7c6b7f58feb45bacdd0c16c99ab8, type: 3}
   countdownSFX: {fileID: 8300000, guid: 5c5dfb6bf6325334191788231b6baf9d, type: 3}

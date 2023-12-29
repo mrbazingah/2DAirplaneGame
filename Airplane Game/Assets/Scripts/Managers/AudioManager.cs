@@ -1,5 +1,7 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
@@ -7,6 +9,8 @@ public class AudioManager : MonoBehaviour
     [Header("Audio Sources")]
     [SerializeField] AudioSource musicAudioSource;
     [SerializeField] AudioSource SFXAudioSource;
+    [Space]
+    [SerializeField] AudioMixer myMixer;
     [Header("Audio")]
     [SerializeField] AudioClip mainMusic;
     [SerializeField] AudioClip bossMusic;
@@ -19,17 +23,16 @@ public class AudioManager : MonoBehaviour
     [Space]
     [SerializeField] float countdownSFXDelay;
 
-    float mainVolume;
     bool gameStarted;
-    
+    float mainVolume;
+    float musicVolume;
+    float SFXVolume;
+
     GameManager gameManager;
 
     void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
-
-        mainVolume = PlayerPrefs.GetFloat("Volume");
-        musicAudioSource.volume = mainVolume;
 
         int numbersOfMusicPlayers = FindObjectsOfType<AudioManager>().Length;
         if (numbersOfMusicPlayers > 1)
@@ -45,6 +48,7 @@ public class AudioManager : MonoBehaviour
         {
             StartCoroutine(PlayCountdownSFX());
         }
+
     }
 
     void Update()
@@ -58,7 +62,7 @@ public class AudioManager : MonoBehaviour
                 musicAudioSource.enabled = false;
                 return;
             }
-            else 
+            else
             {
                 musicAudioSource.enabled = true;
             }

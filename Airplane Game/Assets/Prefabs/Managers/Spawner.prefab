@@ -49,12 +49,6 @@ MonoBehaviour:
   explosionPrefab: {fileID: 8583753431666797738, guid: d81b86fcb42333a4cb8712341a868882, type: 3}
   nonMovingExplosionPrefab: {fileID: 8583753431666797738, guid: 5dd6a3ac6dbb9f54a85d209799e1a3d9, type: 3}
   bigExplosionPrefab: {fileID: 3316368061292243164, guid: 4b03abd4628cfe344a417c1bd8527897, type: 3}
-  countdownSFX: {fileID: 8300000, guid: 5c5dfb6bf6325334191788231b6baf9d, type: 3}
-  explosionSFX: {fileID: 8300000, guid: 8b425a1ce4dd14f4080ed00bd21d6f90, type: 3}
-  PlaneSFX: {fileID: 8300000, guid: 7ca9d1d9dcfb85e4c90e9957c2fb0ece, type: 3}
-  playerShootingSFX: {fileID: 8300000, guid: 1b145bcffd767854fb0c71c37678ebaa, type: 3}
-  enemyShootingSFX: {fileID: 8300000, guid: f19e3fdb9c8082647a2c32beca28ba84, type: 3}
-  countdownSFXDelay: 0.45
 --- !u!114 &5726048613276975390
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71,7 +65,7 @@ MonoBehaviour:
   maxSpawnPosX: 3
   minSpawnPosX: -3
   spawnPosY: 25
-  spawnDelay: 3
+  spawnDelay: 2.88
   spawnIncreaseProcent: 21.5
   spawnEnemy: 1
   timeIncreaments: 30
