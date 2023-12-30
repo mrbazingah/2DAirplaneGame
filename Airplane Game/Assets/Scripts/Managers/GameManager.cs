@@ -42,6 +42,7 @@ public class GameManager : MonoBehaviour
     SceneLoader sceneLoader;
     BossHealthBar bossHealthBar;
     EnemyBoss boss;
+    AudioManager audioManager;
     #endregion
 
     void Awake()
@@ -50,6 +51,7 @@ public class GameManager : MonoBehaviour
         sceneLoader = FindObjectOfType<SceneLoader>();
         bossHealthBar = FindObjectOfType<BossHealthBar>();
         boss = FindObjectOfType<EnemyBoss>();
+        audioManager = FindObjectOfType<AudioManager>();
 
         gameCountDownAtStart = gameCountdown;
         livesAtStart = lives;
@@ -203,7 +205,7 @@ public class GameManager : MonoBehaviour
         playerIsDead = true;
         gameStarted = false;
 
-        timerManager.StopTimer();
+        timerManager?.StopTimer();
 
         PlayerMovement player = FindObjectOfType<PlayerMovement>();
 
@@ -217,6 +219,7 @@ public class GameManager : MonoBehaviour
 
         lives = livesAtStart;
         playerIsDead = false;
+        audioManager?.DestroyOnLoad();
 
         CheckGamemodeStatus();
 
@@ -227,19 +230,19 @@ public class GameManager : MonoBehaviour
     {
         if (isHardcore)
         {
-            sceneLoader.LoadDynaimcScene("HardcoreGameOver");
+            sceneLoader?.LoadDynaimcScene("HardcoreGameOver");
         }
         else if (isEndgame && SceneManager.GetActiveScene().name == "BossBattle")
         {
-            sceneLoader.LoadDynaimcScene("BossBattleLoading");
+            sceneLoader?.LoadDynaimcScene("BossBattleLoading");
         }
         else if (isEndgame)
         {
-            sceneLoader.LoadDynaimcScene("EndgameGameOver");
+            sceneLoader?.LoadDynaimcScene("EndgameGameOver");
         }
         else
         {
-            sceneLoader.LoadDynaimcScene("GameOver");
+            sceneLoader?.LoadDynaimcScene("GameOver");
         }
     }
 
@@ -285,6 +288,7 @@ public class GameManager : MonoBehaviour
             float bossHealth = bossHealthBar?.GetHealth() ?? 0;
             if (bossHealth <= 0 && !bossIsDead)
             {
+                audioManager?.DestroyOnLoad();
                 StartCoroutine(boss?.ProccessDeath());
                 bossIsDead = true;
             }
@@ -313,8 +317,8 @@ public class GameManager : MonoBehaviour
 
         timerManager = FindObjectOfType<TimerManager>();
 
-        timerManager.StopTimer();
-        timerManager.ResetTimer();
+        timerManager?.StopTimer();
+        timerManager?.ResetTimer();
     }
     #endregion
 

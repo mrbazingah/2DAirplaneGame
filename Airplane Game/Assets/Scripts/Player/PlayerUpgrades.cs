@@ -20,6 +20,7 @@ public class PlayerUpgrades : MonoBehaviour
     SpriteRenderer mySpriteRenderer;
     GameManager gameManager;
     VFXManager effectSpawner;
+    AudioManager audioManager;
 
     void Awake()
     {
@@ -27,6 +28,7 @@ public class PlayerUpgrades : MonoBehaviour
         mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         gameManager = FindObjectOfType<GameManager>();
         effectSpawner = FindObjectOfType<VFXManager>();
+        audioManager = FindObjectOfType<AudioManager>();
 
         powerUpDurationAtStart = powerUpDuration;
         powerUpDuration = 0;
@@ -56,7 +58,7 @@ public class PlayerUpgrades : MonoBehaviour
         {
             if (!isShielded)
             {
-                gameManager.PlayerLostLife();
+                gameManager?.PlayerLostLife();
                 effectSpawner.SpawnNonMovingExplosion(transform.position);
             }
 
@@ -66,16 +68,19 @@ public class PlayerUpgrades : MonoBehaviour
         if (other.CompareTag("Medkit"))
         {
             gameManager.ResetLives();
+            audioManager?.PLayItemPickupSFX();
             Destroy(other.gameObject);
         }
         if (other.CompareTag("Shield"))
         {
             shieldDuration = sheildDurationAtStart;
+            audioManager?.PLayItemPickupSFX();
             Destroy(other.gameObject);
         }
         if (other.CompareTag("PowerUp"))
         {
             powerUpDuration = powerUpDurationAtStart;
+            audioManager?.PLayItemPickupSFX();
             Destroy(other.gameObject);
         }
     }

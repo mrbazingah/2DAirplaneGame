@@ -30,7 +30,7 @@ public class PlayerMovement : MonoBehaviour
         if (!gameStarted)
         {
             myRigidbody.velocity = Vector3.zero;
-            myAudioSource.enabled = false;
+            myAudioSource.Pause();
             return;
         }
         else

@@ -13,21 +13,20 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI gamemodeUnderText;
     [SerializeField] string[] gamemodeUndertextStrings;
     [Header("Sound")]
-    [SerializeField] float mainVolume;
-    [SerializeField] Slider mainVolumeSlider;
-    [Space]
     [SerializeField] float musicVolume;
     [SerializeField] Slider musicVolumeSlider;
     [Space]
     [SerializeField] float SFXVolume;
     [SerializeField] Slider SFXVolumeSlider;
-    [Space]
-    [SerializeField] AudioMixer myMixer;
 
     int gamemode;
 
+    AudioManager audioManager;
+
     void Awake()
     {
+        audioManager = FindObjectOfType<AudioManager>();
+
         LoadSavedGamemode();
         
         if (PlayerPrefs.HasKey("Main") && PlayerPrefs.HasKey("Music") && PlayerPrefs.HasKey("SFX"))
@@ -36,7 +35,6 @@ public class SettingsManager : MonoBehaviour
         }
         else
         {
-            SetMainVolume();
             SetMusicVolume();
             SetSFXVolume();
         }
@@ -51,34 +49,27 @@ public class SettingsManager : MonoBehaviour
 
     void LoadSavedVolumes()
     {
-        mainVolumeSlider.value = PlayerPrefs.GetFloat("Main");
         musicVolumeSlider.value = PlayerPrefs.GetFloat("Music");
         SFXVolumeSlider.value = PlayerPrefs.GetFloat("SFX");
 
-        SetMainVolume();
         SetMusicVolume();
         SetSFXVolume();
-    }
-
-    public void SetMainVolume()
-    {
-        mainVolume = mainVolumeSlider.value;
-        myMixer.SetFloat("Master", Mathf.Log10(mainVolume)*20);
-        PlayerPrefs.SetFloat("Main", mainVolume);
     }
 
     public void SetMusicVolume()
     {
         musicVolume = musicVolumeSlider.value;
-        myMixer.SetFloat("Music", Mathf.Log10(musicVolume) * 20);
         PlayerPrefs.SetFloat("Music", musicVolume);
+
+        audioManager.VolumeOnChange();
     }
 
     public void SetSFXVolume()
     {
         SFXVolume = SFXVolumeSlider.value;
-        myMixer.SetFloat("SFX", Mathf.Log10(SFXVolume) * 20);
         PlayerPrefs.SetFloat("SFX", SFXVolume);
+
+        audioManager.VolumeOnChange();
     }
 
     public void ChangeGamemode()

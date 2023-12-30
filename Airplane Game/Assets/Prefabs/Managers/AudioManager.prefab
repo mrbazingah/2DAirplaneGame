@@ -304,9 +304,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicAudioSource: {fileID: 7600548153409643432}
   SFXAudioSource: {fileID: 150286808760013952}
-  myMixer: {fileID: 24100000, guid: 678cc658676edff42b873b98a5d1788e, type: 2}
   mainMusic: {fileID: 8300000, guid: f2a9d0f312c0f8f4ea0fd57260da0939, type: 3}
   bossMusic: {fileID: 8300000, guid: 9c3a7c6b7f58feb45bacdd0c16c99ab8, type: 3}
+  menuMusic: {fileID: 8300000, guid: bdf0ee10a4beb56458e34c1f1a22461c, type: 3}
   countdownSFX: {fileID: 8300000, guid: 5c5dfb6bf6325334191788231b6baf9d, type: 3}
   explosionSFX: {fileID: 8300000, guid: 8b425a1ce4dd14f4080ed00bd21d6f90, type: 3}
   PlaneSFX: {fileID: 8300000, guid: 7ca9d1d9dcfb85e4c90e9957c2fb0ece, type: 3}

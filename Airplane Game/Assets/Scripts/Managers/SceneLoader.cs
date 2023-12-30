@@ -15,7 +15,6 @@ public class SceneLoader : MonoBehaviour
     public void DestroyAudioManager()
     {
         audioManager = FindObjectOfType<AudioManager>();
-
         audioManager?.DestroyOnLoad();
     }
 

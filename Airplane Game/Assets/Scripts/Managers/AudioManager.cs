@@ -10,21 +10,24 @@ public class AudioManager : MonoBehaviour
     [Header("Audio Sources")]
     [SerializeField] AudioSource musicAudioSource;
     [SerializeField] AudioSource SFXAudioSource;
-    [Space]
-    [SerializeField] AudioMixer myMixer;
     [Header("Audio")]
     [SerializeField] AudioClip mainMusic;
     [SerializeField] AudioClip bossMusic;
+    [SerializeField] AudioClip menuMusic;
     [Space]
     [SerializeField] AudioClip countdownSFX;
     [SerializeField] AudioClip explosionSFX;
     [SerializeField] AudioClip PlaneSFX;
     [SerializeField] AudioClip playerShootingSFX;
     [SerializeField] AudioClip enemyShootingSFX;
+    [SerializeField] AudioClip buttonClickSFX;
+    [SerializeField] AudioClip itemPickupSFX;
     [Space]
     [SerializeField] float countdownSFXDelay;
 
     bool gameStarted;
+    float musicVolume;
+    float SFXVolume;
 
     GameManager gameManager;
     #endregion
@@ -48,6 +51,16 @@ public class AudioManager : MonoBehaviour
             StartCoroutine(PlayCountdownSFX());
         }
 
+        VolumeOnChange();
+    }
+
+    public void VolumeOnChange()
+    {
+        musicVolume = PlayerPrefs.GetFloat("Music");
+        musicAudioSource.volume = musicVolume;
+
+        SFXVolume = PlayerPrefs.GetFloat("SFX");
+        SFXAudioSource.volume = SFXVolume;
     }
 
     void Update()
@@ -55,7 +68,7 @@ public class AudioManager : MonoBehaviour
         if (gameManager != null)
         {
             gameStarted = gameManager.GetGameStarted();
-            if (!gameStarted)
+            if (!gameStarted && gameManager != null)
             {
                 musicAudioSource.Stop();
                 musicAudioSource.enabled = false;
@@ -78,9 +91,13 @@ public class AudioManager : MonoBehaviour
             {
                 PlayBossMusic();
             }
-            else
+            else if (SceneManager.GetActiveScene().name == "MainGame")
             {
                 PlayMainMusic();
+            }
+            else
+            {
+                PlayMenuMusic();
             }
         }
     }
@@ -95,6 +112,12 @@ public class AudioManager : MonoBehaviour
     void PlayBossMusic()
     {
         musicAudioSource.clip = bossMusic;
+        musicAudioSource.Play();
+    }
+
+    void PlayMenuMusic()
+    {
+        musicAudioSource.clip = menuMusic;
         musicAudioSource.Play();
     }
     #endregion
@@ -129,6 +152,16 @@ public class AudioManager : MonoBehaviour
             playerAudioSource.clip = PlaneSFX;
             playerAudioSource.Play();
         }
+    }
+
+    public void PlayButtonClickSFX()
+    {
+        SFXAudioSource.PlayOneShot(buttonClickSFX);
+    }
+
+    public void PLayItemPickupSFX()
+    {
+        SFXAudioSource.PlayOneShot(itemPickupSFX);
     }
     #endregion
 
