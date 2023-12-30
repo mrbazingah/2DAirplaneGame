@@ -5,10 +5,8 @@ using UnityEngine;
 public class TODO : MonoBehaviour
 {
     //Sound Effects Needed
-    //Shooting
     //Boss
     //Upgrade
-    //BackgroundMusic
     //Button Click
 
     //Edit the sounds

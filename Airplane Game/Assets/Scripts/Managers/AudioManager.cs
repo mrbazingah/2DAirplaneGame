@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
+    #region Variables
     [Header("Audio Sources")]
     [SerializeField] AudioSource musicAudioSource;
     [SerializeField] AudioSource SFXAudioSource;
@@ -24,11 +25,9 @@ public class AudioManager : MonoBehaviour
     [SerializeField] float countdownSFXDelay;
 
     bool gameStarted;
-    float mainVolume;
-    float musicVolume;
-    float SFXVolume;
 
     GameManager gameManager;
+    #endregion
 
     void Awake()
     {
@@ -68,6 +67,11 @@ public class AudioManager : MonoBehaviour
             }
         }
 
+        PlayMusic();
+    }
+    
+    void PlayMusic()
+    {
         if (musicAudioSource != null && !musicAudioSource.isPlaying)
         {
             if (SceneManager.GetActiveScene().name == "BossBattle")
@@ -81,6 +85,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    #region Music
     void PlayMainMusic()
     {
         musicAudioSource.clip = mainMusic;
@@ -92,6 +97,7 @@ public class AudioManager : MonoBehaviour
         musicAudioSource.clip = bossMusic;
         musicAudioSource.Play();
     }
+    #endregion
 
     #region SFX
     IEnumerator PlayCountdownSFX()
