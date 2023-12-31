@@ -68,19 +68,19 @@ public class PlayerUpgrades : MonoBehaviour
         if (other.CompareTag("Medkit"))
         {
             gameManager.ResetLives();
-            audioManager?.PLayItemPickupSFX();
+            audioManager?.PlayItemPickupSFX();
             Destroy(other.gameObject);
         }
         if (other.CompareTag("Shield"))
         {
             shieldDuration = sheildDurationAtStart;
-            audioManager?.PLayItemPickupSFX();
+            audioManager?.PlayItemPickupSFX();
             Destroy(other.gameObject);
         }
         if (other.CompareTag("PowerUp"))
         {
             powerUpDuration = powerUpDurationAtStart;
-            audioManager?.PLayItemPickupSFX();
+            audioManager?.PlayItemPickupSFX();
             Destroy(other.gameObject);
         }
     }

@@ -105,6 +105,7 @@ public class GameManager : MonoBehaviour
         if (gameCountdown > 0 && !countingDown)
         {
             gameStarted = false;
+            audioManager.PlayCountdownSFX();
             StartCoroutine(BeginCountDown());
         }
         else if (gameCountdown <= 0 && !gameStarted && !playerIsDead && !countDownIsDone)
@@ -125,7 +126,14 @@ public class GameManager : MonoBehaviour
         gameCountdown--;
         gameCountdownText.text = gameCountdown.ToString();
 
-        countingDown = false;
+        if (gameCountdown <= 0)
+        {
+            countingDown = false;
+        }
+        else
+        {
+            StartCoroutine(BeginCountDown());
+        }
     }
     #endregion
 
@@ -276,9 +284,11 @@ public class GameManager : MonoBehaviour
 
         yield return new WaitForSeconds(bossStartDelay);
 
-        sceneLoader?.LoadDynaimcScene("BossBattleLoading");
         gameObject.SetActive(false);
         Destroy(gameObject);
+
+        sceneLoader.DestroyAudioManager();
+        sceneLoader?.LoadDynaimcScene("BossBattleLoading");
     }
 
     void ProcessWin()
@@ -319,6 +329,8 @@ public class GameManager : MonoBehaviour
 
         timerManager?.StopTimer();
         timerManager?.ResetTimer();
+
+        gameStarted = true;
     }
     #endregion
 

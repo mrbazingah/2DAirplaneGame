@@ -20,18 +20,18 @@ public class VFXManager : MonoBehaviour
     public void SpawnExplosion(Vector2 spawnPos)
     {
         Instantiate(explosionPrefab, spawnPos, Quaternion.identity);
-        audioManager?.PLayExplosionSFX();
+        audioManager?.PlayExplosionSFX();
     }
 
     public void SpawnNonMovingExplosion(Vector2 spawnPos)
     {
         Instantiate(nonMovingExplosionPrefab, spawnPos, Quaternion.identity);
-        audioManager?.PLayExplosionSFX();
+        audioManager?.PlayExplosionSFX();
     }
 
     public void SpawnBigExplosion(Vector2 spawnPos)
     {
         Instantiate(bigExplosionPrefab, spawnPos, Quaternion.identity);
-        audioManager?.PLayExplosionSFX();
+        audioManager?.PlayExplosionSFX();
     }
 }

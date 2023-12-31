@@ -10,6 +10,7 @@ public class AudioManager : MonoBehaviour
     [Header("Audio Sources")]
     [SerializeField] AudioSource musicAudioSource;
     [SerializeField] AudioSource SFXAudioSource;
+    [SerializeField] AudioSource countdownAudioSource;
     [Header("Audio")]
     [SerializeField] AudioClip mainMusic;
     [SerializeField] AudioClip bossMusic;
@@ -24,6 +25,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] AudioClip itemPickupSFX;
     [Space]
     [SerializeField] float countdownSFXDelay;
+    [SerializeField] float countdownSFXDuration;
 
     bool gameStarted;
     float musicVolume;
@@ -36,19 +38,15 @@ public class AudioManager : MonoBehaviour
     {
         gameManager = FindObjectOfType<GameManager>();
 
-        int numbersOfMusicPlayers = FindObjectsOfType<AudioManager>().Length;
-        if (numbersOfMusicPlayers > 1)
+        int numberOfAudioManagers = FindObjectsOfType<AudioManager>().Length;
+        if (numberOfAudioManagers > 1)
         {
+            gameObject.SetActive(false);
             Destroy(gameObject);
         }
         else
         {
             DontDestroyOnLoad(gameObject);
-        }
-
-        if (SceneManager.GetActiveScene().name == "MainGame" || SceneManager.GetActiveScene().name == "BossBattle")
-        {
-            StartCoroutine(PlayCountdownSFX());
         }
 
         VolumeOnChange();
@@ -61,6 +59,7 @@ public class AudioManager : MonoBehaviour
 
         SFXVolume = PlayerPrefs.GetFloat("SFX");
         SFXAudioSource.volume = SFXVolume;
+        countdownAudioSource.volume = SFXVolume;
     }
 
     void Update()
@@ -68,16 +67,29 @@ public class AudioManager : MonoBehaviour
         if (gameManager != null)
         {
             gameStarted = gameManager.GetGameStarted();
-            if (!gameStarted && gameManager != null)
+            if (!gameStarted)
             {
                 musicAudioSource.Stop();
                 musicAudioSource.enabled = false;
+
+                SFXAudioSource.Stop();
+                SFXAudioSource.enabled = false;
+
+                countdownAudioSource.Stop();
+                countdownAudioSource.enabled = false;
                 return;
             }
-            else
+            else if (gameStarted)
             {
                 musicAudioSource.enabled = true;
+                SFXAudioSource.enabled = true;
+                countdownAudioSource.enabled = true;
             }
+        }
+        else
+        {
+            musicAudioSource.enabled = true;
+            SFXAudioSource.enabled = true;
         }
 
         PlayMusic();
@@ -123,14 +135,23 @@ public class AudioManager : MonoBehaviour
     #endregion
 
     #region SFX
-    IEnumerator PlayCountdownSFX()
+    public IEnumerator PlayCountdownSFX()
     {
         yield return new WaitForSeconds(countdownSFXDelay);
 
-        SFXAudioSource.PlayOneShot(countdownSFX);
+        countdownAudioSource.enabled = true;
+        countdownAudioSource.clip = countdownSFX;
+        countdownAudioSource.Play();
+
+        Debug.Log("Countdown Played");
+
+        yield return new WaitForSeconds(countdownSFXDuration);
+
+        countdownAudioSource.enabled = false;
+        countdownAudioSource.Stop();
     }
 
-    public void PLayExplosionSFX()
+    public void PlayExplosionSFX()
     {
         SFXAudioSource.PlayOneShot(explosionSFX);
     }
@@ -153,13 +174,12 @@ public class AudioManager : MonoBehaviour
             playerAudioSource.Play();
         }
     }
-
     public void PlayButtonClickSFX()
     {
         SFXAudioSource.PlayOneShot(buttonClickSFX);
     }
 
-    public void PLayItemPickupSFX()
+    public void PlayItemPickupSFX()
     {
         SFXAudioSource.PlayOneShot(itemPickupSFX);
     }

@@ -4,15 +4,10 @@ using UnityEngine;
 
 public class ButtonClick : MonoBehaviour
 {
-    AudioManager audioManager;
-
-    void Awake()
-    {
-        audioManager = FindObjectOfType<AudioManager>();
-    }
-
     public void PlaySound()
     {
+        AudioManager audioManager;
+        audioManager = FindObjectOfType<AudioManager>();
         audioManager?.PlayButtonClickSFX();
     }
 }

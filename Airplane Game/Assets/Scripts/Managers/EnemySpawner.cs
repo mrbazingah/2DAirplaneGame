@@ -30,7 +30,7 @@ public class EnemySpawner : MonoBehaviour
     VFXManager effectSpawner;
     #endregion
 
-    void Start()
+    void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
         timerManager = FindObjectOfType<TimerManager>();
