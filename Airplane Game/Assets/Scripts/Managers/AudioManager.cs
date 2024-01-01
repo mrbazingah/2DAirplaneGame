@@ -97,12 +97,13 @@ public class AudioManager : MonoBehaviour
 
         PlayMusic();
     }
-    
+
+    #region Music
     void PlayMusic()
     {
-        if (musicAudioSource != null && !musicAudioSource.isPlaying)
+        if (!musicAudioSource.isPlaying)
         {
-            if (SceneManager.GetActiveScene().name == "BossBattle")
+            if (SceneManager.GetActiveScene().name == "BossBattle" || SceneManager.GetActiveScene().name == "EasterEgg")
             {
                 PlayBossMusic();
             }
@@ -117,7 +118,6 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    #region Music
     void PlayMainMusic()
     {
         musicAudioSource.clip = mainMusic;

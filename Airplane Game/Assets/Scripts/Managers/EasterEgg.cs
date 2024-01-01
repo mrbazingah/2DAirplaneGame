@@ -13,8 +13,12 @@ public class EasterEgg : MonoBehaviour
     bool fourthKeyPressed;
     float currentTimeBeforeCancel;
 
+    AudioManager audioManager;
+
     void Awake()
     {
+        audioManager = FindObjectOfType<AudioManager>();
+
         currentTimeBeforeCancel = timeBeforeCancel;
     }
 
@@ -31,6 +35,7 @@ public class EasterEgg : MonoBehaviour
         if (firstKeyPressed && secondKeyPressed && thirdKeyPressed && fourthKeyPressed)
         {
             SceneManager.LoadScene("EasterEggLoading");
+            audioManager.DestroyOnLoad();
         }
     }
 
