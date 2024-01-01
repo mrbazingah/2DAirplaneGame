@@ -29,10 +29,6 @@ public class MoveDown : MonoBehaviour
                 return;
             }
         }
-        else if (gameManager == null)
-        {
-            gameStarted = true;
-        }
 
         myRigidbody.velocity = new Vector2(myRigidbody.velocity.x, -speed);
     }

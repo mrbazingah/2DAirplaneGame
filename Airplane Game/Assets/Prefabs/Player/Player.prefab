@@ -410,7 +410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shieldDuration: 5
   shieldColor: {r: 0, g: 1, b: 0.06666667, a: 1}
-  isShieldedDebug: 1
+  isShieldedDebug: 0
   powerUpDuration: 7
 --- !u!114 &5027861603869881745
 MonoBehaviour:

@@ -30,12 +30,7 @@ public class PlayerMovement : MonoBehaviour
         if (!gameStarted)
         {
             myRigidbody.velocity = Vector3.zero;
-            myAudioSource.Pause();
             return;
-        }
-        else
-        {
-            myAudioSource.enabled = true;
         }
 
         audioManager?.PlayPlaneSFX(myAudioSource);
@@ -46,7 +41,7 @@ public class PlayerMovement : MonoBehaviour
     void Movement()
     {
         myRigidbody.velocity = new Vector2(0, 10);
-        myRigidbody.MovePosition(myRigidbody.position + moveInput * moveSpeed * Time.fixedDeltaTime);
+        myRigidbody?.MovePosition(myRigidbody.position + moveInput * moveSpeed * Time.fixedDeltaTime);
     }
 
     void OnMove(InputValue value)

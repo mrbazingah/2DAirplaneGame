@@ -11,6 +11,8 @@ TagManager:
   - Shield
   - PowerUp
   - ResetBulletCollider
+  - ResetCollider
+  - ResetEnemyCollider
   layers:
   - Default
   - TransparentFX

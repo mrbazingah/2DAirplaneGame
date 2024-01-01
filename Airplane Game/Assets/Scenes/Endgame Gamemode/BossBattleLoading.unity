@@ -654,6 +654,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 492473b2aac738c4e94405461faa5587, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  messageArray:
+  - So... you managed to deafet my minions
+  - Impressive... most impressive
+  - Now prepare to die!
 --- !u!1 &1215721353
 GameObject:
   m_ObjectHideFlags: 0

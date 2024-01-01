@@ -28,10 +28,12 @@ public class AudioManager : MonoBehaviour
     [SerializeField] float countdownSFXDuration;
 
     bool gameStarted;
+    bool countingDown;
     float musicVolume;
     float SFXVolume;
 
     GameManager gameManager;
+    AudioSource playerAudioSource;
     #endregion
 
     void Awake()
@@ -49,10 +51,12 @@ public class AudioManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }
 
-        VolumeOnChange();
+        GetVolume();
+
+        countingDown = true;
     }
 
-    public void VolumeOnChange()
+    public void GetVolume()
     {
         musicVolume = PlayerPrefs.GetFloat("Music");
         musicAudioSource.volume = musicVolume;
@@ -69,14 +73,18 @@ public class AudioManager : MonoBehaviour
             gameStarted = gameManager.GetGameStarted();
             if (!gameStarted)
             {
-                musicAudioSource.Stop();
-                musicAudioSource.enabled = false;
+                musicAudioSource?.Pause();
 
-                SFXAudioSource.Stop();
+                SFXAudioSource?.Stop();
                 SFXAudioSource.enabled = false;
 
-                countdownAudioSource.Stop();
-                countdownAudioSource.enabled = false;
+                playerAudioSource?.Pause();
+
+                if (!countingDown)
+                {
+                    countdownAudioSource?.Stop();
+                    countdownAudioSource.enabled = false;
+                }
                 return;
             }
             else if (gameStarted)
@@ -85,11 +93,6 @@ public class AudioManager : MonoBehaviour
                 SFXAudioSource.enabled = true;
                 countdownAudioSource.enabled = true;
             }
-        }
-        else
-        {
-            musicAudioSource.enabled = true;
-            SFXAudioSource.enabled = true;
         }
 
         PlayMusic();
@@ -118,70 +121,73 @@ public class AudioManager : MonoBehaviour
     void PlayMainMusic()
     {
         musicAudioSource.clip = mainMusic;
-        musicAudioSource.Play();
+        musicAudioSource?.Play();
     }
 
     void PlayBossMusic()
     {
         musicAudioSource.clip = bossMusic;
-        musicAudioSource.Play();
+        musicAudioSource?.Play();
     }
 
     void PlayMenuMusic()
     {
         musicAudioSource.clip = menuMusic;
-        musicAudioSource.Play();
+        musicAudioSource?.Play();
     }
     #endregion
 
     #region SFX
     public IEnumerator PlayCountdownSFX()
     {
+        countingDown = true;
+        countdownAudioSource.enabled = true;
+
         yield return new WaitForSeconds(countdownSFXDelay);
 
-        countdownAudioSource.enabled = true;
         countdownAudioSource.clip = countdownSFX;
-        countdownAudioSource.Play();
-
-        Debug.Log("Countdown Played");
+        countdownAudioSource?.Play();
 
         yield return new WaitForSeconds(countdownSFXDuration);
 
-        countdownAudioSource.enabled = false;
-        countdownAudioSource.Stop();
+        countingDown = false;
     }
 
     public void PlayExplosionSFX()
     {
-        SFXAudioSource.PlayOneShot(explosionSFX);
+        SFXAudioSource?.PlayOneShot(explosionSFX);
     }
 
     public void PlayPlayerShootingSFX()
     {
-        SFXAudioSource.PlayOneShot(playerShootingSFX);
+        SFXAudioSource?.PlayOneShot(playerShootingSFX);
     }
 
     public void PlayEnemyShootingSFX()
     {
-        SFXAudioSource.PlayOneShot(enemyShootingSFX);
+        SFXAudioSource?.PlayOneShot(enemyShootingSFX);
     }
 
-    public void PlayPlaneSFX(AudioSource playerAudioSource)
+    public void PlayPlaneSFX(AudioSource a)
     {
+        playerAudioSource = a;
+        playerAudioSource.volume = SFXVolume;
+
         if (!playerAudioSource.isPlaying)
         {
             playerAudioSource.clip = PlaneSFX;
-            playerAudioSource.Play();
+            playerAudioSource?.Play();
         }
     }
     public void PlayButtonClickSFX()
     {
-        SFXAudioSource.PlayOneShot(buttonClickSFX);
+        SFXAudioSource.enabled = true;
+        SFXAudioSource?.PlayOneShot(buttonClickSFX);
     }
 
     public void PlayItemPickupSFX()
     {
-        SFXAudioSource.PlayOneShot(itemPickupSFX);
+        SFXAudioSource?.PlayOneShot(itemPickupSFX);
     }
     #endregion
 

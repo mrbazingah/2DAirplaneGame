@@ -105,7 +105,7 @@ public class GameManager : MonoBehaviour
         if (gameCountdown > 0 && !countingDown)
         {
             gameStarted = false;
-            audioManager.PlayCountdownSFX();
+            StartCoroutine(audioManager?.PlayCountdownSFX());
             StartCoroutine(BeginCountDown());
         }
         else if (gameCountdown <= 0 && !gameStarted && !playerIsDead && !countDownIsDone)
@@ -331,6 +331,7 @@ public class GameManager : MonoBehaviour
         timerManager?.ResetTimer();
 
         gameStarted = true;
+        timeScale = 1;
     }
     #endregion
 

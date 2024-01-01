@@ -61,7 +61,7 @@ public class SettingsManager : MonoBehaviour
         musicVolume = musicVolumeSlider.value;
         PlayerPrefs.SetFloat("Music", musicVolume);
 
-        audioManager.VolumeOnChange();
+        audioManager.GetVolume();
     }
 
     public void SetSFXVolume()
@@ -69,7 +69,7 @@ public class SettingsManager : MonoBehaviour
         SFXVolume = SFXVolumeSlider.value;
         PlayerPrefs.SetFloat("SFX", SFXVolume);
 
-        audioManager.VolumeOnChange();
+        audioManager.GetVolume();
     }
 
     public void ChangeGamemode()

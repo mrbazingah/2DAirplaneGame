@@ -441,7 +441,7 @@ MonoBehaviour:
   explosionSFX: {fileID: 8300000, guid: 8b425a1ce4dd14f4080ed00bd21d6f90, type: 3}
   PlaneSFX: {fileID: 8300000, guid: 7ca9d1d9dcfb85e4c90e9957c2fb0ece, type: 3}
   playerShootingSFX: {fileID: 8300000, guid: 1b145bcffd767854fb0c71c37678ebaa, type: 3}
-  enemyShootingSFX: {fileID: 8300000, guid: 5c5dfb6bf6325334191788231b6baf9d, type: 3}
+  enemyShootingSFX: {fileID: 8300000, guid: 2fd41dd9116594a409979b9c4596898e, type: 3}
   buttonClickSFX: {fileID: 8300000, guid: 138d644b249fe36439a12786a97b7040, type: 3}
   itemPickupSFX: {fileID: 8300000, guid: 67a68c90eb646c245b9a937eea3bc54e, type: 3}
   countdownSFXDelay: 0.45

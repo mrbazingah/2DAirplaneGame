@@ -2,9 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MessageManager : MonoBehaviour
 {
+    [SerializeField] string[] messageArray;
+
     int textLine = 0;
 
     TextMeshProUGUI messageText;
@@ -38,16 +41,16 @@ public class MessageManager : MonoBehaviour
         }
         else
         {
-            string[] messageArray = new string[]
-            {
-            "So... you managed to deafet my minions",
-            "Impressive... most impressive",
-            "Now prepare to die!",
-            };
-
             if (textLine >= messageArray.Length)
             {
-                sceneLoader?.LoadDynaimcScene("BossBattle");
+                if (SceneManager.GetActiveScene().name == "BossBattleLoading")
+                {
+                    sceneLoader?.LoadDynaimcScene("BossBattle");
+                }
+                else
+                {
+
+                }
                 return;
             }
 
