@@ -25,7 +25,7 @@ public class MessageManager : MonoBehaviour
         OnButtonClick();
     }
 
-    private void Update()
+    void Update()
     {
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -49,7 +49,7 @@ public class MessageManager : MonoBehaviour
                 }
                 else
                 {
-
+                    sceneLoader?.LoadDynaimcScene("EasterEgg");
                 }
                 return;
             }

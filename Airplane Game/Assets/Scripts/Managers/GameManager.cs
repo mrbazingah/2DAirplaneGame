@@ -236,6 +236,12 @@ public class GameManager : MonoBehaviour
 
     void CheckGamemodeStatus()
     {
+        if (SceneManager.GetActiveScene().name == "EasterEgg")
+        {
+            sceneLoader?.LoadDynaimcScene("Start");
+            return;
+        }
+
         if (isHardcore)
         {
             sceneLoader?.LoadDynaimcScene("HardcoreGameOver");
