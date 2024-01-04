@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     #region Variables
     [Header("Lives")]
     [SerializeField] int lives;
+    [SerializeField] float protectionTime;
     [SerializeField] TextMeshProUGUI livesText;
     [SerializeField] float deathDelay;
     [Header("Countdown")]
@@ -15,7 +16,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI gameCountdownText;
     [Header("Pause Menu")]
     [SerializeField] GameObject pauseCanvas;
-    [SerializeField] bool gameStarted = false;
+    [SerializeField] bool gameStarted;
     [Space]
     [SerializeField] float timeScale;
     [Header("Boss Delay")]
@@ -23,7 +24,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] float bossStartDelay = 3f;
 
     //Game
-    bool countingDown = false;
+    bool countingDown;
     bool pauseMenuIsActive;
     bool countDownIsDone;
     int gameCountDownAtStart;
@@ -36,7 +37,8 @@ public class GameManager : MonoBehaviour
     bool bossIsDead;
     bool bossSequenceStarted;
     //Player
-    bool playerIsDead = false;
+    bool playerIsDead;
+    bool hasBeenHit;
 
     TimerManager timerManager;
     SceneLoader sceneLoader;
@@ -199,13 +201,27 @@ public class GameManager : MonoBehaviour
     #region Player
     public void PlayerLostLife()
     {
+        if (!hasBeenHit)
+        {
+            StartCoroutine(PlayerProtection());
+
+            if (lives <= 0 && !playerIsDead)
+            {
+                StartCoroutine(ProcessPlayerDeath());
+            }
+        }
+    }
+
+    IEnumerator PlayerProtection()
+    {
+        hasBeenHit = true;
+
         lives--;
         livesText.text = lives.ToString();
 
-        if (lives <= 0 && !playerIsDead)
-        {
-            StartCoroutine(ProcessPlayerDeath());
-        }
+        yield return new WaitForSeconds(protectionTime);
+
+        hasBeenHit = false;
     }
 
     IEnumerator ProcessPlayerDeath()

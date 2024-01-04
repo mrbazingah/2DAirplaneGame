@@ -19,7 +19,7 @@ public class PlayerUpgrades : MonoBehaviour
     TimerManager timerManager;
     SpriteRenderer mySpriteRenderer;
     GameManager gameManager;
-    VFXManager effectSpawner;
+    VFXManager vFXManager;
     AudioManager audioManager;
 
     void Awake()
@@ -27,7 +27,7 @@ public class PlayerUpgrades : MonoBehaviour
         timerManager = FindObjectOfType<TimerManager>();
         mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         gameManager = FindObjectOfType<GameManager>();
-        effectSpawner = FindObjectOfType<VFXManager>();
+        vFXManager = FindObjectOfType<VFXManager>();
         audioManager = FindObjectOfType<AudioManager>();
 
         powerUpDurationAtStart = powerUpDuration;
@@ -59,10 +59,18 @@ public class PlayerUpgrades : MonoBehaviour
             if (!isShielded)
             {
                 gameManager?.PlayerLostLife();
-                effectSpawner.SpawnNonMovingExplosion(transform.position);
+                vFXManager.SpawnNonMovingExplosion(transform.position);
             }
 
             Destroy(other.gameObject);
+        }
+        else if (other.CompareTag("Staffan"))
+        {
+            if (!isShielded)
+            {
+                gameManager?.PlayerLostLife();
+                vFXManager.SpawnNonMovingExplosion(transform.position);
+            }
         }
 
         if (other.CompareTag("Medkit"))
@@ -71,13 +79,13 @@ public class PlayerUpgrades : MonoBehaviour
             audioManager?.PlayItemPickupSFX();
             Destroy(other.gameObject);
         }
-        if (other.CompareTag("Shield"))
+        else if (other.CompareTag("Shield"))
         {
             shieldDuration = sheildDurationAtStart;
             audioManager?.PlayItemPickupSFX();
             Destroy(other.gameObject);
         }
-        if (other.CompareTag("PowerUp"))
+        else if (other.CompareTag("PowerUp"))
         {
             powerUpDuration = powerUpDurationAtStart;
             audioManager?.PlayItemPickupSFX();

@@ -23,6 +23,7 @@ public class Staffan : MonoBehaviour
     float currentStartAttackDelay;
     bool attack;
     Vector2 pastPosition;
+    int amountOfAttacks;
 
     Vector2 vector = Vector2.zero;
 
@@ -66,6 +67,11 @@ public class Staffan : MonoBehaviour
             StartCoroutine(ProcessAttack());
         }
 
+        ArmMovement();
+    }
+
+    void ArmMovement()
+    {
         if (attack)
         {
             arm1.transform.position = Vector2.Lerp(arm1.transform.position, new Vector2(attackDestination.x, arm1.transform.position.y), Time.deltaTime * 6);
@@ -83,6 +89,8 @@ public class Staffan : MonoBehaviour
         isAttacking = true;
         pastPosition = arm1.transform.position;
 
+        amountOfAttacks++;
+
         yield return new WaitForSeconds(attackDelay);
 
         attack = true;
@@ -93,7 +101,7 @@ public class Staffan : MonoBehaviour
 
         yield return new WaitForSeconds(returnDelay);
 
-        currentStartAttackDelay = startAttackDelay;
+        currentStartAttackDelay = Random.Range(3, startAttackDelay);
         isAttacking = false;
     }
 

@@ -13,6 +13,7 @@ TagManager:
   - ResetBulletCollider
   - ResetCollider
   - ResetEnemyCollider
+  - Staffan
   layers:
   - Default
   - TransparentFX
