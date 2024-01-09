@@ -10,11 +10,14 @@ public class Staffan : MonoBehaviour
     [SerializeField] GameObject arm2;
     [SerializeField] float offset;
     [SerializeField] float damping;
-    [Space]
+    [SerializeField] Vector2 phaseTwoPosition;
+    [Header("Attack")]
     [SerializeField] float startAttackDelay;
     [SerializeField] Vector2 attackDestination;
     [SerializeField] float attackDelay;
     [SerializeField] float returnDelay;
+    [Space]
+    [SerializeField] int maxAttacks;
     [Header("invisibility")]
     [SerializeField] float invisibleTimer;
     [SerializeField] Color invisibleColor;
@@ -24,6 +27,8 @@ public class Staffan : MonoBehaviour
     bool attack;
     Vector2 pastPosition;
     int amountOfAttacks;
+    bool phaseOneDonw;
+    bool startPhaseTwo;
 
     Vector2 vector = Vector2.zero;
 
@@ -41,7 +46,7 @@ public class Staffan : MonoBehaviour
         gameManager = FindObjectOfType<GameManager>();
 
         normalColor = spriteRenderer.color;
-        currentStartAttackDelay = startAttackDelay;
+        currentStartAttackDelay = Random.Range(startAttackDelay / 2, startAttackDelay);
     }
 
     void FixedUpdate()
@@ -55,16 +60,19 @@ public class Staffan : MonoBehaviour
 
     void Attack()
     {
-        if (currentStartAttackDelay > 0)
+        if (!phaseOneDonw)
         {
-            Vector2 targetPosition = new Vector2(offset, player.transform.position.y);
-            arm1.transform.position = Vector2.SmoothDamp(arm1.transform.position, targetPosition, ref vector, damping);
+            if (currentStartAttackDelay > 0)
+            {
+                Vector2 targetPosition = new Vector2(offset, player.transform.position.y);
+                arm1.transform.position = Vector2.SmoothDamp(arm1.transform.position, targetPosition, ref vector, damping);
 
-            currentStartAttackDelay -= Time.deltaTime;
-        }
-        else if (currentStartAttackDelay <= 0 && !isAttacking)
-        {
-            StartCoroutine(ProcessAttack());
+                currentStartAttackDelay -= Time.deltaTime;
+            }
+            else if (currentStartAttackDelay <= 0 && !isAttacking)
+            {
+                StartCoroutine(ProcessAttack());
+            }
         }
 
         ArmMovement();
@@ -72,22 +80,38 @@ public class Staffan : MonoBehaviour
 
     void ArmMovement()
     {
-        if (attack)
+        if (!phaseOneDonw)
         {
-            arm1.transform.position = Vector2.Lerp(arm1.transform.position, new Vector2(attackDestination.x, arm1.transform.position.y), Time.deltaTime * 6);
-        }
-        else if (!attack && isAttacking)
-        {
-            arm1.transform.position = Vector2.Lerp(arm1.transform.position, pastPosition, Time.deltaTime);
+            if (attack)
+            {
+                arm1.transform.position = Vector2.Lerp(arm1.transform.position, new Vector2(attackDestination.x, arm1.transform.position.y), Time.deltaTime * 6);
+            }
+            else if (!attack)
+            {
+                arm1.transform.position = Vector2.Lerp(arm1.transform.position, pastPosition, Time.deltaTime);
+            }
         }
 
         arm2.transform.position = new Vector2(-arm1.transform.position.x, arm1.transform.position.y);
+
+        if (phaseOneDonw)
+        {
+            arm1.transform.position = Vector2.Lerp(arm1.transform.position, new Vector2(phaseTwoPosition.x, arm1.transform.position.y), Time.deltaTime);
+
+            float timer = 3;
+            timer -= Time.deltaTime;
+
+            if (timer < 0)
+            {
+                startPhaseTwo = true;
+            }
+        }
     }
 
     IEnumerator ProcessAttack()
     {
         isAttacking = true;
-        pastPosition = arm1.transform.position;
+        pastPosition = new Vector2(offset, arm1.transform.position.y);
 
         amountOfAttacks++;
 
@@ -99,9 +123,14 @@ public class Staffan : MonoBehaviour
 
         attack = false;
 
+        if (amountOfAttacks == maxAttacks)
+        {
+            phaseOneDonw = true;
+        }
+
         yield return new WaitForSeconds(returnDelay);
 
-        currentStartAttackDelay = Random.Range(3, startAttackDelay);
+        currentStartAttackDelay = Random.Range(startAttackDelay/2, startAttackDelay);
         isAttacking = false;
     }
 
@@ -124,5 +153,10 @@ public class Staffan : MonoBehaviour
             spriteRenderer.color = invisibleColor;
             currentInvisibleTimer -= Time.deltaTime;
         }
+    }
+
+    public bool GetStartedPhaseTwo()
+    {
+        return startPhaseTwo;
     }
 }

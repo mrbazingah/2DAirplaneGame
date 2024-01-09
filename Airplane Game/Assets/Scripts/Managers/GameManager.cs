@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.VFX;
 
 public class GameManager : MonoBehaviour
 {
@@ -30,6 +31,7 @@ public class GameManager : MonoBehaviour
     int gameCountDownAtStart;
     int livesAtStart;
     float elapsedTime;
+    float timeScaleBefore;
     //Gamemode
     bool isEndgame;
     bool isHardcore;
@@ -45,6 +47,7 @@ public class GameManager : MonoBehaviour
     BossHealthBar bossHealthBar;
     EnemyBoss boss;
     AudioManager audioManager;
+    VFXManager vFXManager;
     #endregion
 
     void Awake()
@@ -54,6 +57,7 @@ public class GameManager : MonoBehaviour
         bossHealthBar = FindObjectOfType<BossHealthBar>();
         boss = FindObjectOfType<EnemyBoss>();
         audioManager = FindObjectOfType<AudioManager>();
+        vFXManager = FindObjectOfType<VFXManager>();    
 
         gameCountDownAtStart = gameCountdown;
         livesAtStart = lives;
@@ -176,6 +180,7 @@ public class GameManager : MonoBehaviour
     {
         pauseCanvas.SetActive(true);
         pauseMenuIsActive = true;
+        timeScaleBefore = timeScale;
         timeScale = 0;
         gameStarted = false;
 
@@ -186,7 +191,7 @@ public class GameManager : MonoBehaviour
     {
         pauseCanvas.SetActive(false);
         pauseMenuIsActive = false;
-        timeScale = 1;
+        timeScale = timeScaleBefore;
 
         ResetCountdown();
         timerManager?.StopTimer();
@@ -218,6 +223,9 @@ public class GameManager : MonoBehaviour
 
         lives--;
         livesText.text = lives.ToString();
+
+        PlayerMovement player = FindObjectOfType<PlayerMovement>();
+        vFXManager.SpawnNonMovingExplosion(player.transform.position);
 
         yield return new WaitForSeconds(protectionTime);
 

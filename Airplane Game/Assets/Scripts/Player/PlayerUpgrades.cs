@@ -19,7 +19,6 @@ public class PlayerUpgrades : MonoBehaviour
     TimerManager timerManager;
     SpriteRenderer mySpriteRenderer;
     GameManager gameManager;
-    VFXManager vFXManager;
     AudioManager audioManager;
 
     void Awake()
@@ -27,7 +26,6 @@ public class PlayerUpgrades : MonoBehaviour
         timerManager = FindObjectOfType<TimerManager>();
         mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         gameManager = FindObjectOfType<GameManager>();
-        vFXManager = FindObjectOfType<VFXManager>();
         audioManager = FindObjectOfType<AudioManager>();
 
         powerUpDurationAtStart = powerUpDuration;
@@ -59,7 +57,6 @@ public class PlayerUpgrades : MonoBehaviour
             if (!isShielded)
             {
                 gameManager?.PlayerLostLife();
-                vFXManager.SpawnNonMovingExplosion(transform.position);
             }
 
             Destroy(other.gameObject);
@@ -69,7 +66,6 @@ public class PlayerUpgrades : MonoBehaviour
             if (!isShielded)
             {
                 gameManager?.PlayerLostLife();
-                vFXManager.SpawnNonMovingExplosion(transform.position);
             }
         }
 

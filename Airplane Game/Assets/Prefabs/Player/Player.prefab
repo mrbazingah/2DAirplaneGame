@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 733937060}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PowerUpShootPos2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40,7 +40,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 920798054}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: MainShootPos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71,7 +71,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2391366531003190238}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ShootingPos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106,7 +106,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6619427140214359379}
   - component: {fileID: 6619427140214359378}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player Visuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -196,7 +196,7 @@ GameObject:
   - component: {fileID: 297407678}
   - component: {fileID: 8948125984842157145}
   - component: {fileID: 5027861603869881745}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -438,7 +438,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2924682891387318283}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PowerUpShootPos1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
