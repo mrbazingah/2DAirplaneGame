@@ -21,6 +21,7 @@ public class Enemy : MonoBehaviour
     GameManager gameManager;
     AudioManager audioManager;
     VFXManager vFXManager;
+    EnemySpawner spawner;
     #endregion
 
     void Start()
@@ -28,6 +29,7 @@ public class Enemy : MonoBehaviour
         gameManager = FindObjectOfType<GameManager>();
         vFXManager = FindObjectOfType<VFXManager>();
         audioManager = FindObjectOfType<AudioManager>();
+        spawner = FindObjectOfType<EnemySpawner>();
 
         shootDelayAtStart = shootDelay;
 
@@ -78,22 +80,40 @@ public class Enemy : MonoBehaviour
 
     void HandleRandomDrop()
     {
-        dropChance = Random.Range(1, dropChance + 1);
-
-        if (dropChance == 1 && !hasDropped)
+        int overAllDropChance = spawner.GetDropChance();
+        if (overAllDropChance == dropChance)
         {
-            //Gets current Gamemode and removes medkits if it is hardcore
-            int gamemode = PlayerPrefs.GetInt("Gamemode");
-            if (gamemode == 2)
+            Droping();
+        }
+        else
+        {
+            dropChance = Random.Range(1, dropChance + 1);
+
+            if (dropChance == 1 && !hasDropped)
             {
-                Instantiate(upgradeArray[Random.Range(0, upgradeArray.Length - 1)], transform.position, Quaternion.identity);
+                Droping();
             }
             else
             {
-                Instantiate(upgradeArray[Random.Range(0, upgradeArray.Length)], transform.position, Quaternion.identity);
+                spawner.AddDropChance();
             }
-
-            hasDropped = true;
         }
+    }
+
+    void Droping()
+    {
+        //Gets current Gamemode and removes medkits if it is hardcore
+        int gamemode = PlayerPrefs.GetInt("Gamemode");
+        if (gamemode == 2)
+        {
+            Instantiate(upgradeArray[Random.Range(0, upgradeArray.Length - 1)], transform.position, Quaternion.identity);
+        }
+        else
+        {
+            Instantiate(upgradeArray[Random.Range(0, upgradeArray.Length)], transform.position, Quaternion.identity);
+        }
+
+        spawner.ResetDropChance();
+        hasDropped = true;
     }
 }

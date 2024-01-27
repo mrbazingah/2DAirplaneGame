@@ -10,12 +10,14 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] Transform playerShootTransform;
     [Header("Power Up")]
+    [SerializeField] float powerUpShootDelay;
     [SerializeField] Transform powerUpShootTransform1;
     [SerializeField] Transform powerUpShootTransform2;
 
     bool isShooting;
     bool hasPowerUp;
     bool gameStarted;
+    float currentShootDelay;
 
     GameManager gameManager;
     PlayerUpgrades playerUpgrades;
@@ -34,7 +36,6 @@ public class PlayerShooting : MonoBehaviour
         gameStarted = gameManager.GetGameStarted();
         if (!gameStarted) { return; }
 
-        hasPowerUp = playerUpgrades.GetPowerUp();
         Shooting();
     }
 
@@ -45,6 +46,16 @@ public class PlayerShooting : MonoBehaviour
             StartCoroutine(Shoot());
 
             audioManager?.PlayPlayerShootingSFX();
+        }
+
+        hasPowerUp = playerUpgrades.GetPowerUp();
+        if (hasPowerUp)
+        {
+            currentShootDelay = powerUpShootDelay;
+        }
+        else
+        {
+            currentShootDelay = shootDelay;
         }
     }
 
@@ -62,7 +73,7 @@ public class PlayerShooting : MonoBehaviour
             Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
         }
 
-        yield return new WaitForSeconds(shootDelay);
+        yield return new WaitForSeconds(currentShootDelay);
 
         isShooting = false;
     }

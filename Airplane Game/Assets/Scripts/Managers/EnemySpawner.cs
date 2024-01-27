@@ -6,24 +6,30 @@ public class EnemySpawner : MonoBehaviour
     #region Variables
     [Header("Enemy")]
     [SerializeField] GameObject enemyPrefab;
+    [Space]
+    [SerializeField] GameObject secondEnemyPrefab;
     [Header("Position")]
-    [SerializeField] float maxSpawnPosX;
-    [SerializeField] float minSpawnPosX;
+    [SerializeField] float xSpawnPos;
     [SerializeField] float spawnPosY;
     [Header("Spawn")]
     [SerializeField] float spawnDelay;
-    [SerializeField] float spawnIncreaseProcent;
+    [SerializeField] float spawnIncrease;
+    [Space]
+    [SerializeField] float secondSpawnDelay;
+    [SerializeField] float secondSpawnIncrease;
+    [Space]
     [SerializeField] bool spawnEnemy;
+    [SerializeField] bool spawnSecondEnemy;
     [Space]
     [SerializeField] float timeIncreaments;
-    [SerializeField] float increaseInTimeIncreaments;
-    [SerializeField] float minutes;
 
     float currentSpawnDelay;
-    float spawnIncrease;
     float timeCheck;
+
     bool gameStarted;
     float elapsedTime;
+
+    int dropChance;
 
     GameManager gameManager;
     TimerManager timerManager;
@@ -36,10 +42,10 @@ public class EnemySpawner : MonoBehaviour
         timerManager = FindObjectOfType<TimerManager>();
         effectSpawner = FindObjectOfType<VFXManager>();
 
-        spawnIncreaseProcent /= 100;
+        spawnIncrease /= 100;
+        secondSpawnIncrease /= 100;
 
         timeCheck = timeIncreaments;
-        minutes *= 60;
     }
 
     void Update()
@@ -56,6 +62,7 @@ public class EnemySpawner : MonoBehaviour
         DestroyEnemies();
     }
 
+    #region Spawn
     void IncreaseSpawing()
     {
         if (timerManager != null)
@@ -65,17 +72,19 @@ public class EnemySpawner : MonoBehaviour
 
         if (elapsedTime >= timeCheck)
         {
-            if (elapsedTime >= minutes)
-            {
-                timeIncreaments += timeIncreaments;
-                minutes += minutes;
-            }
+            float timeIncrease = timeIncreaments;
+            timeIncrease *= spawnIncrease;
+            timeIncreaments += timeIncrease;
 
             timeCheck += timeIncreaments;
 
-            spawnIncrease = spawnDelay;
-            spawnIncrease *= spawnIncreaseProcent;
-            spawnDelay -= spawnIncrease;
+            float spawn = spawnDelay;
+            spawn *= spawnIncrease;
+            spawnDelay -= spawn;
+
+            float secondSpawn = secondSpawnDelay;
+            secondSpawn *= secondSpawnIncrease;
+            spawnDelay -= secondSpawn;
         }
     }
 
@@ -83,8 +92,15 @@ public class EnemySpawner : MonoBehaviour
     {
         if (currentSpawnDelay <= 0)
         {
-            Vector2 spawnPos = new Vector2(Random.Range(minSpawnPosX, maxSpawnPosX), spawnPosY);
+            Vector2 spawnPos = new Vector2(Random.Range(-xSpawnPos, xSpawnPos), spawnPosY);
             Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+            
+            if (spawnSecondEnemy)
+            {
+                Vector2 secondSpawnPos = new Vector2(Random.Range(-xSpawnPos, xSpawnPos), spawnPosY + 1);
+                Instantiate(secondEnemyPrefab, secondSpawnPos, Quaternion.identity);
+            }
+
             currentSpawnDelay = spawnDelay;
         }
         else if (currentSpawnDelay > 0)
@@ -92,6 +108,7 @@ public class EnemySpawner : MonoBehaviour
             currentSpawnDelay -= Time.deltaTime;
         }
     }
+    #endregion
 
     void DestroyEnemies()
     {
@@ -114,5 +131,20 @@ public class EnemySpawner : MonoBehaviour
                 Destroy(enemyBullets[i]);
             }
         }
+    }
+
+    public void AddDropChance()
+    {
+        dropChance++;
+    }
+
+    public void ResetDropChance()
+    {
+        dropChance = 0;
+    }
+
+    public int GetDropChance()
+    {
+        return dropChance;
     }
 }

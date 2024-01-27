@@ -27,8 +27,10 @@ public class Staffan : MonoBehaviour
     bool attack;
     Vector2 pastPosition;
     int amountOfAttacks;
-    bool phaseOneDonw;
+    bool phaseOneDone;
     bool startPhaseTwo;
+
+    float timer = 3;
 
     Vector2 vector = Vector2.zero;
 
@@ -56,11 +58,12 @@ public class Staffan : MonoBehaviour
 
         Attack();
         InvisibleTimer();
+        ArmMovement();
     }
 
     void Attack()
     {
-        if (!phaseOneDonw)
+        if (!phaseOneDone)
         {
             if (currentStartAttackDelay > 0)
             {
@@ -74,13 +77,11 @@ public class Staffan : MonoBehaviour
                 StartCoroutine(ProcessAttack());
             }
         }
-
-        ArmMovement();
     }
 
     void ArmMovement()
     {
-        if (!phaseOneDonw)
+        if (!phaseOneDone)
         {
             if (attack)
             {
@@ -94,11 +95,10 @@ public class Staffan : MonoBehaviour
 
         arm2.transform.position = new Vector2(-arm1.transform.position.x, arm1.transform.position.y);
 
-        if (phaseOneDonw)
+        if (phaseOneDone)
         {
             arm1.transform.position = Vector2.Lerp(arm1.transform.position, new Vector2(phaseTwoPosition.x, arm1.transform.position.y), Time.deltaTime);
 
-            float timer = 3;
             timer -= Time.deltaTime;
 
             if (timer < 0)
@@ -125,7 +125,7 @@ public class Staffan : MonoBehaviour
 
         if (amountOfAttacks == maxAttacks)
         {
-            phaseOneDonw = true;
+            phaseOneDone = true;
         }
 
         yield return new WaitForSeconds(returnDelay);

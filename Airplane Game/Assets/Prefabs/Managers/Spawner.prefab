@@ -61,12 +61,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefab: {fileID: 8680607564351085780, guid: 96614d1fd6caaa640ace013b3d260a97, type: 3}
-  maxSpawnPosX: 3
-  minSpawnPosX: -3
+  secondEnemyPrefab: {fileID: 1021198350097452119, guid: 47b8a7ec9cbddae498e616583b0ac742, type: 3}
+  xSpawnPos: 3
   spawnPosY: 25
-  spawnDelay: 2.88
-  spawnIncreaseProcent: 21.5
+  spawnDelay: 2.55
+  spawnIncrease: 21.5
+  secondSpawnDelay: 3.2
+  secondSpawnIncrease: 20
   spawnEnemy: 1
+  spawnSecondEnemy: 1
   timeIncreaments: 30
-  increaseInTimeIncreaments: 60
-  minutes: 4

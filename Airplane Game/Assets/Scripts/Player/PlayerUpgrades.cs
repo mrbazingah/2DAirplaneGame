@@ -15,6 +15,9 @@ public class PlayerUpgrades : MonoBehaviour
     float sheildDurationAtStart;
     bool hasPowerUp;
     bool isShielded;
+    bool gameStarted;
+
+    Color normalColor;
 
     TimerManager timerManager;
     SpriteRenderer mySpriteRenderer;
@@ -32,10 +35,15 @@ public class PlayerUpgrades : MonoBehaviour
         powerUpDuration = 0;
         sheildDurationAtStart = shieldDuration;
         shieldDuration = 0;
+
+        normalColor = mySpriteRenderer.color;
     }
 
     void Update()
     {
+        gameStarted = gameManager.GetGameStarted();
+        if ( !gameStarted ) { return; }
+
         int gamemode = PlayerPrefs.GetInt("Gamemode");
         if (gamemode == 1 && timerManager != null)
         {
@@ -52,6 +60,8 @@ public class PlayerUpgrades : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (!gameStarted) { return; }
+
         if (other.CompareTag("EnemyBullet") || other.CompareTag("Enemy"))
         {
             if (!isShielded)
@@ -101,7 +111,7 @@ public class PlayerUpgrades : MonoBehaviour
         }
         else if (shieldDuration < 0 && !isShieldedDebug)
         {
-            mySpriteRenderer.color = Color.white;
+            mySpriteRenderer.color = normalColor;
 
             isShielded = false;
         }
