@@ -893,8 +893,8 @@ PrefabInstance:
       value: Spawner
       objectReference: {fileID: 0}
     - target: {fileID: 5726048613276975390, guid: 79cdd218fdf424940becb8eb09dc460c, type: 3}
-      propertyPath: secondSpawnDelay
-      value: 4
+      propertyPath: spawnSecondEnemy
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 79cdd218fdf424940becb8eb09dc460c, type: 3}
@@ -905,6 +905,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1814590796, guid: da4a8f1b4e3d0b04197e90a5dd473b4c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6619427140544348737, guid: da4a8f1b4e3d0b04197e90a5dd473b4c, type: 3}
       propertyPath: m_RootOrder
       value: 7

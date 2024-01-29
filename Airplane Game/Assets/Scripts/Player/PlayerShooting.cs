@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerShooting : MonoBehaviour
@@ -16,8 +15,9 @@ public class PlayerShooting : MonoBehaviour
 
     bool isShooting;
     bool hasPowerUp;
-    bool gameStarted;
     float currentShootDelay;
+
+    bool gameStarted;
 
     GameManager gameManager;
     PlayerUpgrades playerUpgrades;

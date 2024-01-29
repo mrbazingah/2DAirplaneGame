@@ -140,7 +140,7 @@ MonoBehaviour:
   movementSpeed: 0.13
   rotationSpeed: 10
   rotationModifier: 90
-  detonationDelay: 5
+  detonationDelay: 3
 --- !u!114 &1006778502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153,4 +153,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b4855c8418d8fe48b4c59ded1ad454e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 5
+  speed: 4.5

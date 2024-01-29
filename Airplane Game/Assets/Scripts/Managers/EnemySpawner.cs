@@ -24,6 +24,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] float timeIncreaments;
 
     float currentSpawnDelay;
+    float secondCurrentSpawnDelay;
     float timeCheck;
 
     bool gameStarted;
@@ -53,11 +54,8 @@ public class EnemySpawner : MonoBehaviour
         gameStarted = gameManager.GetGameStarted();
         if (!gameStarted) { return; }
 
-        if (spawnEnemy)
-        {
-            SpawnShip();
-        }
-
+        SpawnShip();
+        SpawnSecondShip();
         IncreaseSpawing();
         DestroyEnemies();
     }
@@ -84,28 +82,37 @@ public class EnemySpawner : MonoBehaviour
 
             float secondSpawn = secondSpawnDelay;
             secondSpawn *= secondSpawnIncrease;
-            spawnDelay -= secondSpawn;
+            secondSpawnDelay -= secondSpawn;
         }
     }
 
     void SpawnShip()
     {
-        if (currentSpawnDelay <= 0)
+        if (currentSpawnDelay <= 0 && spawnEnemy)
         {
             Vector2 spawnPos = new Vector2(Random.Range(-xSpawnPos, xSpawnPos), spawnPosY);
             Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
-            
-            if (spawnSecondEnemy)
-            {
-                Vector2 secondSpawnPos = new Vector2(Random.Range(-xSpawnPos, xSpawnPos), spawnPosY + 1);
-                Instantiate(secondEnemyPrefab, secondSpawnPos, Quaternion.identity);
-            }
 
             currentSpawnDelay = spawnDelay;
         }
         else if (currentSpawnDelay > 0)
         {
             currentSpawnDelay -= Time.deltaTime;
+        }
+    }
+
+    void SpawnSecondShip()
+    {
+        if (secondCurrentSpawnDelay <= 0 && spawnSecondEnemy)
+        {
+            Vector2 secondSpawnPos = new Vector2(Random.Range(-xSpawnPos, xSpawnPos), spawnPosY + 1);
+            Instantiate(secondEnemyPrefab, secondSpawnPos, Quaternion.identity);
+
+            secondCurrentSpawnDelay = secondSpawnDelay;
+        }
+        else if (secondCurrentSpawnDelay > 0)
+        {
+            secondCurrentSpawnDelay -= Time.deltaTime;
         }
     }
     #endregion
