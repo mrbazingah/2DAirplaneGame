@@ -427,7 +427,7 @@ MonoBehaviour:
   shootDelay: 0.23
   bulletPrefab: {fileID: 5208025757117672753, guid: 7ed5080d18c036147b83b2cdfc4cf47f, type: 3}
   playerShootTransform: {fileID: 920798054}
-  powerUpShootDelay: 0.165
+  powerUpShootDelay: 0.155
   powerUpShootTransform1: {fileID: 2924682891387318283}
   powerUpShootTransform2: {fileID: 733937060}
 --- !u!1 &8917312165034359249

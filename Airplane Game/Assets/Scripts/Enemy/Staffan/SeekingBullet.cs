@@ -56,14 +56,10 @@ public class SeekingBullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Bullet"))
+        if (other.CompareTag("Bullet") || other.CompareTag("EnemyBullet"))
         {
             Destroy(gameObject);
             Destroy(other.gameObject);
-        }
-        else if (other.CompareTag("EnemyBullet"))
-        {
-            Debug.Log("You're gay");
         }
     }
 }
