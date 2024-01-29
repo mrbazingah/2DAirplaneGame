@@ -2901,7 +2901,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lives: 10
-  protectionTime: 0.45
+  protectionTime: 2
   livesText: {fileID: 2092515161}
   deathDelay: 1.2
   gameCountdown: 3
