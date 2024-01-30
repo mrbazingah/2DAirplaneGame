@@ -107,7 +107,6 @@ RectTransform:
   m_Children:
   - {fileID: 193031115}
   - {fileID: 1474143210}
-  - {fileID: 2112698861}
   m_Father: {fileID: 815447456}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -163,7 +162,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -364,8 +363,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: -5, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
+  m_AnchoredPosition: {x: 0.014198303, y: 0}
+  m_SizeDelta: {x: -9.9715, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1814590795
 GameObject:
@@ -443,42 +442,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &2112698860
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2112698861}
-  m_Layer: 5
-  m_Name: Handle Slide Area
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &2112698861
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2112698860}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 532087056}
-  m_RootOrder: 2
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4128283124856162634
 GameObject:
   m_ObjectHideFlags: 0
@@ -613,6 +576,7 @@ GameObject:
   - component: {fileID: 297407678}
   - component: {fileID: 8948125984842157145}
   - component: {fileID: 5027861603869881745}
+  - component: {fileID: 5515595084482280440}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -845,11 +809,32 @@ MonoBehaviour:
   shootDelay: 0.23
   bulletPrefab: {fileID: 5208025757117672753, guid: 7ed5080d18c036147b83b2cdfc4cf47f, type: 3}
   playerShootTransform: {fileID: 920798054}
-  coolDownTimer: 5
-  coolDownSlider: {fileID: 532087057}
   powerUpShootDelay: 0.155
   powerUpShootTransform1: {fileID: 2924682891387318283}
   powerUpShootTransform2: {fileID: 733937060}
+--- !u!114 &5515595084482280440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6619427140544348742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 641d4b9e52fe7794a9317474a1fd3aa3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coolDownTime: 5
+  coolDownBonus: 1.4
+  rechargeBonus: 1.75
+  rechargeDelay: 4
+  rechargeColor: {r: 1, g: 0.12893075, b: 0.12893075, a: 1}
+  fadeTime: 1
+  fadeDelay: 0
+  fadeColor: {r: 0, g: 0, b: 0, a: 0}
+  coolDownSlider: {fileID: 532087057}
+  sliderFillImage: {fileID: 1814590797}
+  sliderBackgroundImage: {fileID: 193031116}
 --- !u!1 &8917312165034359249
 GameObject:
   m_ObjectHideFlags: 0

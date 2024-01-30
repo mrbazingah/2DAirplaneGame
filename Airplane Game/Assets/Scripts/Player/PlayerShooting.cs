@@ -22,6 +22,7 @@ public class PlayerShooting : MonoBehaviour
     GameManager gameManager;
     PlayerUpgrades playerUpgrades;
     AudioManager audioManager;
+    PlayerCoolDown coolDown;
     #endregion
 
     void Awake()
@@ -29,6 +30,7 @@ public class PlayerShooting : MonoBehaviour
         gameManager = FindObjectOfType<GameManager>();
         playerUpgrades = FindObjectOfType<PlayerUpgrades>();
         audioManager = FindObjectOfType<AudioManager>();
+        coolDown = FindObjectOfType<PlayerCoolDown>();  
     }
 
     void Update()
@@ -41,7 +43,9 @@ public class PlayerShooting : MonoBehaviour
 
     void Shooting()
     {
-        if (Input.GetKey(KeyCode.Space) && !isShooting)
+        bool isRecharing = coolDown.GetIsRecharging();
+
+        if (Input.GetKey(KeyCode.Space) && !isShooting && !isRecharing)
         {
             StartCoroutine(Shoot());
 
