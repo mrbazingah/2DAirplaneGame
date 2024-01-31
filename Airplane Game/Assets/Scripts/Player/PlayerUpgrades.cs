@@ -101,12 +101,11 @@ public class PlayerUpgrades : MonoBehaviour
 
     void ShieldEffect()
     {
-        shieldDuration -= Time.deltaTime;
-
         if (shieldDuration > 0 || isShieldedDebug)
         {
             isShielded = true;
 
+            shieldDuration -= Time.deltaTime;
             mySpriteRenderer.color = shieldColor;
         }
         else if (shieldDuration < 0 && !isShieldedDebug)
@@ -119,11 +118,10 @@ public class PlayerUpgrades : MonoBehaviour
         
     void PowerUpEffect()
     {
-        powerUpDuration -= Time.deltaTime;
-
         if (powerUpDuration > 0)
         {
             hasPowerUp = true;
+            powerUpDuration -= Time.deltaTime;
         }
         else if (powerUpDuration < 0)
         {
