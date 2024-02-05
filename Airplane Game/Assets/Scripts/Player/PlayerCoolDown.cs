@@ -5,6 +5,7 @@ public class PlayerCoolDown : MonoBehaviour
 {
     [Header("Cool Down")]
     [SerializeField] float coolDownTime;
+    [SerializeField] float coolDownBonusPowerUp;
     [SerializeField] float coolDownBonus;
     [Header("Recharge")]
     [SerializeField] float rechargeBonus;
@@ -18,7 +19,8 @@ public class PlayerCoolDown : MonoBehaviour
     [SerializeField] Image sliderFillImage;
     [SerializeField] Image sliderBackgroundImage;
 
-    float currentCoolDownTimer;
+    float currentCoolDownTime;
+    float coolDownBonusAtStart;
     float currentRechargeDelay;
     float currentFadeTime;
 
@@ -30,16 +32,22 @@ public class PlayerCoolDown : MonoBehaviour
     bool gameStarted;
 
     GameManager gameManager;
+    PlayerUpgrades playerUpgrades;
 
     void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
+        playerUpgrades = FindObjectOfType<PlayerUpgrades>();
 
         normalColor = sliderFillImage.color;
 
         coolDownSlider.maxValue = coolDownTime;
         currentRechargeDelay = rechargeDelay;
         currentFadeTime = fadeTime;
+        coolDownBonusAtStart = coolDownBonus;
+
+        sliderFillImage.color = fadeColor;
+        sliderBackgroundImage.color = fadeColor;
     }
 
     void Update()
@@ -54,43 +62,55 @@ public class PlayerCoolDown : MonoBehaviour
 
     void CoolDown()
     {
-        if (Input.GetKey(KeyCode.Space) && currentCoolDownTimer < coolDownTime && !isRecharing)
+        bool hasPowerUp = playerUpgrades.GetPowerUp();
+        if (hasPowerUp) 
         {
-            currentCoolDownTimer += Time.deltaTime * coolDownBonus;
+            coolDownBonus = coolDownBonusPowerUp;
+        }
+        else
+        {
+            coolDownBonus = coolDownBonusAtStart;
+        }
+
+        if (Input.GetKey(KeyCode.Space) && currentCoolDownTime < coolDownTime && !isRecharing)
+        {
+            currentCoolDownTime += Time.deltaTime * coolDownBonus;
             isRecharing = false;
             isShooting = true;
         }
-        else if (currentCoolDownTimer <= 0)
+        else if (currentCoolDownTime <= 0)
         {
             isRecharing = false;
             sliderFillImage.color = Color.white;
         }
-        else if (currentCoolDownTimer >= coolDownTime || isRecharing || Input.GetKeyDown(KeyCode.R))
+        else if (currentCoolDownTime >= coolDownTime || isRecharing || Input.GetKeyDown(KeyCode.R))
         {
             sliderFillImage.color = rechargeColor;
 
-            currentCoolDownTimer -= Time.deltaTime * rechargeBonus;
+            currentCoolDownTime -= Time.deltaTime * rechargeBonus;
             isRecharing = true;
             isShooting = false;
         }
 
-        coolDownSlider.value = currentCoolDownTimer;
+        coolDownSlider.value = currentCoolDownTime;
+        coolDownSlider.maxValue = coolDownTime;
     }
 
     void RechargeDelay()
     {
-        if (Input.GetKey(KeyCode.Space))
+        if (Input.GetKey(KeyCode.Space) && !isRecharing)
         {
             currentRechargeDelay = rechargeDelay;
         }
-        else if (currentCoolDownTimer > 0 && !Input.GetKey(KeyCode.Space))
+        else if (currentCoolDownTime > 0 && !Input.GetKey(KeyCode.Space))
         {
-            currentRechargeDelay -= Time.deltaTime;
-        }
-        else if (currentRechargeDelay <= 0)
-        {
-            isRecharing = true;
-            currentRechargeDelay = rechargeDelay;
+            currentRechargeDelay -= Time.deltaTime * rechargeBonus;
+
+            if (currentRechargeDelay <= 0)
+            {
+                isRecharing = true;
+                currentRechargeDelay = rechargeDelay;
+            }
         }
     }
 
@@ -105,7 +125,7 @@ public class PlayerCoolDown : MonoBehaviour
 
             currentFadeTime = fadeTime;
         }
-        else if (currentCoolDownTimer <= 0)
+        else if (currentCoolDownTime <= 0)
         {
             startFade = true;
         }
@@ -125,6 +145,11 @@ public class PlayerCoolDown : MonoBehaviour
                 currentFadeTime -= Time.deltaTime;
             }
         }
+    }
+
+    public void ResetCoolDown()
+    {
+        currentCoolDownTime = 0;
     }
 
     public bool GetIsRecharging()

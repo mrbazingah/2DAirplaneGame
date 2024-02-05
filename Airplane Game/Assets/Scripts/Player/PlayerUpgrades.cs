@@ -23,6 +23,7 @@ public class PlayerUpgrades : MonoBehaviour
     SpriteRenderer mySpriteRenderer;
     GameManager gameManager;
     AudioManager audioManager;
+    PlayerCoolDown playerCoolDown;
 
     void Awake()
     {
@@ -30,6 +31,7 @@ public class PlayerUpgrades : MonoBehaviour
         mySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         gameManager = FindObjectOfType<GameManager>();
         audioManager = FindObjectOfType<AudioManager>();
+        playerCoolDown = FindObjectOfType<PlayerCoolDown>();
 
         powerUpDurationAtStart = powerUpDuration;
         powerUpDuration = 0;
@@ -95,6 +97,8 @@ public class PlayerUpgrades : MonoBehaviour
         {
             powerUpDuration = powerUpDurationAtStart;
             audioManager?.PlayItemPickupSFX();
+            playerCoolDown.ResetCoolDown();
+
             Destroy(other.gameObject);
         }
     }
