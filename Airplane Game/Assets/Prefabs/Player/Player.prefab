@@ -162,7 +162,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -825,12 +825,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   coolDownTime: 5
+  coolDownBonusPowerUp: 0.72
   coolDownBonus: 1.4
   rechargeBonus: 1.75
-  rechargeDelay: 4
+  rechargeDelay: 4.5
   rechargeColor: {r: 1, g: 0.12893075, b: 0.12893075, a: 1}
-  fadeTime: 1
-  fadeDelay: 0
+  fadeTime: 0
   fadeColor: {r: 0, g: 0, b: 0, a: 0}
   coolDownSlider: {fileID: 532087057}
   sliderFillImage: {fileID: 1814590797}
