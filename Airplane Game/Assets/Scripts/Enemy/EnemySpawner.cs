@@ -66,6 +66,11 @@ public class EnemySpawner : MonoBehaviour
         if (timerManager != null)
         {
             elapsedTime = timerManager.GetElapsedTime();
+
+            if (elapsedTime == 4 * 60)
+            {
+                spawnSecondEnemy = true;
+            }
         }
 
         if (elapsedTime >= timeCheck)
@@ -76,13 +81,19 @@ public class EnemySpawner : MonoBehaviour
 
             timeCheck += timeIncreaments;
 
-            float spawn = spawnDelay;
-            spawn *= spawnIncrease;
-            spawnDelay -= spawn;
+            if (spawnEnemy)
+            {
+                float spawn = spawnDelay;
+                spawn *= spawnIncrease;
+                spawnDelay -= spawn;
+            }
 
-            float secondSpawn = secondSpawnDelay;
-            secondSpawn *= secondSpawnIncrease;
-            secondSpawnDelay -= secondSpawn;
+            if (spawnSecondEnemy)
+            {
+                float secondSpawn = secondSpawnDelay;
+                secondSpawn *= secondSpawnIncrease;
+                secondSpawnDelay -= secondSpawn;
+            }
         }
     }
 
@@ -105,7 +116,7 @@ public class EnemySpawner : MonoBehaviour
     {
         if (secondCurrentSpawnDelay <= 0 && spawnSecondEnemy)
         {
-            Vector2 secondSpawnPos = new Vector2(Random.Range(-xSpawnPos, xSpawnPos), spawnPosY + 1);
+            Vector2 secondSpawnPos = new Vector2(0, Random.Range(1, 3) + spawnPosY);
             Instantiate(secondEnemyPrefab, secondSpawnPos, Quaternion.identity);
 
             secondCurrentSpawnDelay = secondSpawnDelay;

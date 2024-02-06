@@ -328,7 +328,6 @@ public class GameManager : MonoBehaviour
             float bossHealth = bossHealthBar?.GetHealth() ?? 0;
             if (bossHealth <= 0 && !bossIsDead)
             {
-                audioManager?.DestroyOnLoad();
                 StartCoroutine(boss?.ProccessDeath());
                 bossIsDead = true;
             }

@@ -68,6 +68,6 @@ MonoBehaviour:
   spawnIncrease: 21.5
   secondSpawnDelay: 4
   secondSpawnIncrease: 20
-  spawnEnemy: 0
-  spawnSecondEnemy: 1
+  spawnEnemy: 1
+  spawnSecondEnemy: 0
   timeIncreaments: 30

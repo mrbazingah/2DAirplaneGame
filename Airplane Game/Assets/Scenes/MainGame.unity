@@ -892,14 +892,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spawner
       objectReference: {fileID: 0}
-    - target: {fileID: 5726048613276975390, guid: 79cdd218fdf424940becb8eb09dc460c, type: 3}
-      propertyPath: spawnEnemy
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5726048613276975390, guid: 79cdd218fdf424940becb8eb09dc460c, type: 3}
-      propertyPath: spawnSecondEnemy
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 79cdd218fdf424940becb8eb09dc460c, type: 3}
 --- !u!1001 &6619427139961920453
@@ -909,6 +901,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 815447459, guid: da4a8f1b4e3d0b04197e90a5dd473b4c, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 519420031}
     - target: {fileID: 1814590796, guid: da4a8f1b4e3d0b04197e90a5dd473b4c, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

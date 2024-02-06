@@ -172,6 +172,7 @@ public class EnemyBoss : MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
 
+        audioManager?.DestroyOnLoad();
         sceneLoader.LoadDynaimcScene("Win");
     }
 }

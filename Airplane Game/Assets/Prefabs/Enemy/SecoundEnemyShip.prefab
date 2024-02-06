@@ -95,8 +95,8 @@ GameObject:
   - component: {fileID: 1021198350251526240}
   - component: {fileID: 1021198350097452114}
   - component: {fileID: 1021198350097452117}
-  - component: {fileID: 1021198350097452116}
-  - component: {fileID: 4244333048278269217}
+  - component: {fileID: 6061835449076054250}
+  - component: {fileID: -1295573001157841371}
   m_Layer: 0
   m_Name: SecoundEnemyShip
   m_TagString: Enemy
@@ -158,7 +158,22 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1.7, y: 1}
   m_Direction: 1
---- !u!114 &1021198350097452116
+--- !u!114 &6061835449076054250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021198350097452119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbdd683237395084fb4afb5ac6c9e861, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  downSpeed: 8
+  sideSpeed: 3.2
+  range: 2
+--- !u!114 &-1295573001157841371
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -170,27 +185,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fc1e13bceb71304586f63bcf8110070, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 1873821718506765305, guid: a4205468004c69d4280d95d097be42b0, type: 3}
+  bulletPrefab: {fileID: 6292705557243492921, guid: 61db8821b037ecf40928f85efcc09720, type: 3}
   enemyShootTransform: {fileID: 1021198351528372732}
-  shootDelay: 2.3
+  shootDelay: 1
   upgradeArray:
-  - {fileID: 2079684111001275842, guid: 60f025ee8318cb444b5f6c361e030325, type: 3}
   - {fileID: 3357196112249332084, guid: 2914bfac576df3347afba15d3f5fde63, type: 3}
+  - {fileID: 2079684111001275842, guid: 60f025ee8318cb444b5f6c361e030325, type: 3}
   - {fileID: 2429316979824023869, guid: 47b9de8b7512b9e4baf63266ae0b34cf, type: 3}
   dropChance: 7
---- !u!114 &4244333048278269217
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1021198350097452119}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b4855c8418d8fe48b4c59ded1ad454e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 7.5
 --- !u!1 &1021198351528372735
 GameObject:
   m_ObjectHideFlags: 0

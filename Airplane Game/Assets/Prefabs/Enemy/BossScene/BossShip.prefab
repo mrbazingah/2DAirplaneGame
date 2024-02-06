@@ -306,7 +306,7 @@ MonoBehaviour:
   enemyShootTransform1: {fileID: 9135137889564802262}
   enemyShootTransform2: {fileID: 482220597743635001}
   enemyShootTransform3: {fileID: 2352893543483945201}
-  damageFromPlayer: 0.5
+  damageFromPlayer: 1
 --- !u!82 &4604823779019046340
 AudioSource:
   m_ObjectHideFlags: 0
