@@ -6,13 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Start.unity
+    path: Assets/Scenes/Menu/Start.unity
     guid: db47914465abaa541992ba035b451170
   - enabled: 1
     path: Assets/Scenes/MainGame.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
-    path: Assets/Scenes/GameOver/GameOver.unity
+    path: Assets/Scenes/Menu/GameOver/GameOver.unity
     guid: 2e31a3d926c232c49b3390fc4612a0bd
   - enabled: 1
     path: Assets/Scenes/Endgame Gamemode/BossBattleLoading.unity
@@ -21,34 +21,34 @@ EditorBuildSettings:
     path: Assets/Scenes/Endgame Gamemode/BossBattle.unity
     guid: e052658619200984c9f5198c0f25af24
   - enabled: 1
-    path: Assets/Scenes/GameOver/HardcoreGameOver.unity
+    path: Assets/Scenes/Menu/GameOver/HardcoreGameOver.unity
     guid: dbea6a3352a264141b903516530d121d
   - enabled: 1
-    path: Assets/Scenes/GameOver/EndgameGameOver.unity
+    path: Assets/Scenes/Menu/GameOver/EndgameGameOver.unity
     guid: c0d9c02ed9f290749832add44a6e1fbe
   - enabled: 1
-    path: Assets/Scenes/EasterEgg.unity
+    path: Assets/Scenes/Unused/EasterEgg.unity
     guid: 32194554577dd7d47baf333d8b36256f
   - enabled: 1
-    path: Assets/Scenes/EasterEggLoading.unity
+    path: Assets/Scenes/Unused/EasterEggLoading.unity
     guid: 404e5cb34be56834297c72c38e93d9af
   - enabled: 1
-    path: Assets/Scenes/GameOver/BossBattleGameOver.unity
+    path: Assets/Scenes/Menu/GameOver/BossBattleGameOver.unity
     guid: fdf6f5afa8b7ee543af7a4781cc183cd
   - enabled: 1
-    path: Assets/Scenes/Win.unity
+    path: Assets/Scenes/Menu/Win.unity
     guid: 4cd4bc3c28fc03448bd9e6692dd82328
   - enabled: 1
-    path: Assets/Scenes/Settings.unity
+    path: Assets/Scenes/Menu/Settings.unity
     guid: ec51e1077abdd4c4fb5e9545d4f923bc
   - enabled: 1
-    path: Assets/Scenes/Highscore/HighscoreLoading.unity
+    path: Assets/Scenes/Menu/Highscore/HighscoreLoading.unity
     guid: 0fa65de34d832984d89000e13e9af026
   - enabled: 1
-    path: Assets/Scenes/Highscore/HardcoreHighscore.unity
+    path: Assets/Scenes/Menu/Highscore/HardcoreHighscore.unity
     guid: 4b324e67685a1884abb6bf89e6e97e72
   - enabled: 1
-    path: Assets/Scenes/Highscore/SurvivalHighscore.unity
+    path: Assets/Scenes/Menu/Highscore/SurvivalHighscore.unity
     guid: 0948353add49f8a4f9575fb5ea3a1e36
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: f4d57725f333c55428ac392fb6596ba4, type: 2}
