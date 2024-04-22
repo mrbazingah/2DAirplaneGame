@@ -909,6 +909,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5515595084482280440, guid: da4a8f1b4e3d0b04197e90a5dd473b4c, type: 3}
+      propertyPath: rechargeDelay
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6619427140544348737, guid: da4a8f1b4e3d0b04197e90a5dd473b4c, type: 3}
       propertyPath: m_RootOrder
       value: 7

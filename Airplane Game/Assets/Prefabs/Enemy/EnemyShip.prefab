@@ -88,7 +88,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bulletPrefab: {fileID: 6292705557243492921, guid: 61db8821b037ecf40928f85efcc09720, type: 3}
   enemyShootTransform: {fileID: 8680607565788297599}
-  shootDelay: 2
+  shootDelay: 1.7
   upgradeArray:
   - {fileID: 2079684111001275842, guid: 60f025ee8318cb444b5f6c361e030325, type: 3}
   - {fileID: 3357196112249332084, guid: 2914bfac576df3347afba15d3f5fde63, type: 3}
