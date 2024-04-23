@@ -18,7 +18,10 @@ public class EasterEgg : MonoBehaviour
     void Awake()
     {
         audioManager = FindObjectOfType<AudioManager>();
+    }
 
+    void Start()
+    {
         currentTimeBeforeCancel = timeBeforeCancel;
     }
 

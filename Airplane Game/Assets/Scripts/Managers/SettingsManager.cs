@@ -26,9 +26,12 @@ public class SettingsManager : MonoBehaviour
     void Awake()
     {
         audioManager = FindObjectOfType<AudioManager>();
+    }
 
+    void Start()
+    {
         LoadSavedGamemode();
-        
+
         if (PlayerPrefs.HasKey("Main") && PlayerPrefs.HasKey("Music") && PlayerPrefs.HasKey("SFX"))
         {
             LoadSavedVolumes();

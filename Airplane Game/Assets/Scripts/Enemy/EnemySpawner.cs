@@ -42,7 +42,10 @@ public class EnemySpawner : MonoBehaviour
         gameManager = FindObjectOfType<GameManager>();
         timerManager = FindObjectOfType<TimerManager>();
         effectSpawner = FindObjectOfType<VFXManager>();
+    }
 
+    void Start()
+    {
         spawnIncrease /= 100;
         secondSpawnIncrease /= 100;
 

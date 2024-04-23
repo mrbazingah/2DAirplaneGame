@@ -5,6 +5,7 @@ public class PlayerCoolDown : MonoBehaviour
 {
     [Header("Cool Down")]
     [SerializeField] float coolDownTime;
+    [SerializeField] float addToCoolDown;
     [SerializeField] float coolDownBonusPowerUp;
     [SerializeField] float coolDownBonus;
     [Header("Recharge")]
@@ -38,7 +39,10 @@ public class PlayerCoolDown : MonoBehaviour
     {
         gameManager = FindObjectOfType<GameManager>();
         playerUpgrades = FindObjectOfType<PlayerUpgrades>();
+    }
 
+    void Start()
+    {
         normalColor = sliderFillImage.color;
 
         coolDownSlider.maxValue = coolDownTime;
@@ -60,6 +64,11 @@ public class PlayerCoolDown : MonoBehaviour
         FadeSlider();
     }
 
+    public void AddForEveryBullet()
+    {
+        currentCoolDownTime += addToCoolDown;
+    }
+
     void CoolDown()
     {
         bool hasPowerUp = playerUpgrades.GetPowerUp();
@@ -74,7 +83,6 @@ public class PlayerCoolDown : MonoBehaviour
 
         if (Input.GetKey(KeyCode.Space) && currentCoolDownTime < coolDownTime && !isRecharing)
         {
-            currentCoolDownTime += Time.deltaTime * coolDownBonus;
             isRecharing = false;
             isShooting = true;
         }

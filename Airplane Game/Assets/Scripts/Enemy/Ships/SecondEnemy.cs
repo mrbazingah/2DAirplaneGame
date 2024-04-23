@@ -15,10 +15,13 @@ public class SecondEnemy : MonoBehaviour
 
     GameManager gameManager;
 
-    void Start()
+    void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
+    }
 
+    void Start()
+    {
         pos = transform.position;
 
         rot = Quaternion.Euler(0, 0, -180);

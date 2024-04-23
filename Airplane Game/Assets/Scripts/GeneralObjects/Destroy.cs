@@ -7,7 +7,7 @@ public class Destroy : MonoBehaviour
 {
     [SerializeField] float despawnDelay;
 
-    void Awake()
+    void Start()
     {
         StartCoroutine(StartDestroyTimer());
     }

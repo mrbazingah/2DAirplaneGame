@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyBoss : MonoBehaviour
@@ -40,14 +41,17 @@ public class EnemyBoss : MonoBehaviour
     AudioManager audioManager;
     #endregion
 
-    void Start()
+    void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
         healthBar = FindObjectOfType<BossHealthBar>();
         sceneLoader = FindObjectOfType<SceneLoader>();
         effectSpawner = FindObjectOfType<VFXManager>();
         audioManager = FindObjectOfType<AudioManager>();
+    }
 
+    void Start()
+    {
         shootDelayAtStart = shootDelay;
 
         localPointA = (Vector2)transform.position + pointA;

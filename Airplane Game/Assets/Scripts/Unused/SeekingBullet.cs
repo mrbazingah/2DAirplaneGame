@@ -21,7 +21,10 @@ public class SeekingBullet : MonoBehaviour
         player = FindObjectOfType<PlayerMovement>();
         gameManager = FindObjectOfType<GameManager>();
         vFXManager = FindObjectOfType<VFXManager>();
+    }
 
+    void Start()
+    {
         StartCoroutine(Detonate());
     }
 

@@ -17,10 +17,13 @@ public class HardcoreScoreManager : MonoBehaviour
 
     TimerManager timerManager;
 
-    void Start()
+    void Awake()
     {
         timerManager = FindObjectOfType<TimerManager>();
+    }
 
+    void Start()
+    {
         SetNewScore();
         GetPreviousScores();
     }

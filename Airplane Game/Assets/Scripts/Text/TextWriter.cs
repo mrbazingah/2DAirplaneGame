@@ -9,7 +9,7 @@ public class TextWriter : MonoBehaviour
 
     List<TextWriterSingle> textWriterSingleList;
 
-    void Awake()
+    void Start()
     {
         instance = this;
         textWriterSingleList = new List<TextWriterSingle>();

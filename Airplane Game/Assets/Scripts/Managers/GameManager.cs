@@ -58,7 +58,10 @@ public class GameManager : MonoBehaviour
         boss = FindObjectOfType<EnemyBoss>();
         audioManager = FindObjectOfType<AudioManager>();
         vFXManager = FindObjectOfType<VFXManager>();    
+    }
 
+    void Start()
+    {
         gameCountDownAtStart = gameCountdown;
         livesAtStart = lives;
 

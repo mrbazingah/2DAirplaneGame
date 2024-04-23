@@ -1,7 +1,5 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
@@ -39,7 +37,10 @@ public class AudioManager : MonoBehaviour
     void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
+    }
 
+    void Start()
+    {
         int numberOfAudioManagers = FindObjectsOfType<AudioManager>().Length;
         if (numberOfAudioManagers > 1)
         {

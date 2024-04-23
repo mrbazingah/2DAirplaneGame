@@ -9,7 +9,12 @@ public class CursorManager : MonoBehaviour
 
     GameManager gameManager;
 
-    void Awake()
+    private void Awake()
+    {
+        gameManager = FindObjectOfType<GameManager>();
+    }
+
+    void Start()
     {
         int amountOfCursorManager = FindObjectsOfType<CursorManager>().Length;
         if (amountOfCursorManager > 1)
@@ -21,8 +26,6 @@ public class CursorManager : MonoBehaviour
         {
             DontDestroyOnLoad(gameObject);
         }
-
-        gameManager = FindObjectOfType<GameManager>();
     }
 
     void Update()

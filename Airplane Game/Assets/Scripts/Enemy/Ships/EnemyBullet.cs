@@ -9,7 +9,7 @@ public class EnemyBullet : MonoBehaviour
     Rigidbody2D myRigidbody;
     GameManager gameManager;
 
-    void Start()
+    void Awake()
     {
         myRigidbody = GetComponent<Rigidbody2D>();
         gameManager = FindObjectOfType<GameManager>();

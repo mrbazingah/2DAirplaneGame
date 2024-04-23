@@ -24,13 +24,16 @@ public class Enemy : MonoBehaviour
     EnemySpawner spawner;
     #endregion
 
-    void Start()
+    void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
         vFXManager = FindObjectOfType<VFXManager>();
         audioManager = FindObjectOfType<AudioManager>();
         spawner = FindObjectOfType<EnemySpawner>();
+    }
 
+    void Start()
+    {
         shootDelayAtStart = shootDelay;
 
         rot = Quaternion.Euler(0, 0, -180);

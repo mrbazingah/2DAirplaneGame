@@ -16,6 +16,11 @@ public class ScoreManager : MonoBehaviour
 
     TimerManager timerManager;
 
+    void Awake()
+    {
+        timerManager = FindObjectOfType<TimerManager>();
+    }
+
     void Start()
     {
         int gamemode = PlayerPrefs.GetInt("Gamemode");
@@ -24,8 +29,6 @@ public class ScoreManager : MonoBehaviour
             gameObject.SetActive(false);
             Destroy(gameObject);
         }
-
-        timerManager = FindObjectOfType<TimerManager>();
 
         SetNewScore();
         GetPreviousScores();
