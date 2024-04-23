@@ -825,7 +825,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   coolDownTime: 5
-  addToCoolDown: 0.5
+  addToCoolDown: 0.3
   coolDownBonusPowerUp: 0.72
   coolDownBonus: 1.4
   rechargeBonus: 1.75
