@@ -66,7 +66,14 @@ public class PlayerCoolDown : MonoBehaviour
 
     public void AddForEveryBullet()
     {
-        currentCoolDownTime += addToCoolDown;
+        if (playerUpgrades.GetPowerUp())
+        {
+            currentCoolDownTime += addToCoolDown / 2;
+        }
+        else
+        {
+            currentCoolDownTime += addToCoolDown;
+        }
     }
 
     void CoolDown()
@@ -91,6 +98,7 @@ public class PlayerCoolDown : MonoBehaviour
             isRecharing = false;
             sliderFillImage.color = Color.white;
         }
+        //Forced recharge
         else if (currentCoolDownTime >= coolDownTime || isRecharing || Input.GetKeyDown(KeyCode.R))
         {
             sliderFillImage.color = rechargeColor;
@@ -110,15 +118,19 @@ public class PlayerCoolDown : MonoBehaviour
         {
             currentRechargeDelay = rechargeDelay;
         }
-        else if (currentCoolDownTime > 0 && !Input.GetKey(KeyCode.Space))
+        else if (currentCoolDownTime > 0 && !Input.GetKey(KeyCode.Space) && !isRecharing)
         {
             currentRechargeDelay -= Time.deltaTime * rechargeBonus;
+        }
 
-            if (currentRechargeDelay <= 0)
-            {
-                isRecharing = true;
-                currentRechargeDelay = rechargeDelay;
-            }
+        if (currentRechargeDelay <= 0 && !Input.GetKey(KeyCode.Space) && currentCoolDownTime > 0)
+        {
+            currentCoolDownTime -= Time.deltaTime * rechargeBonus;
+            sliderFillImage.color = Color.white;
+        }
+        else if (Input.GetKey(KeyCode.Space))
+        {
+            currentRechargeDelay = rechargeDelay;
         }
     }
 

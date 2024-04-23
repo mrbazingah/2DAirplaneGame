@@ -829,7 +829,7 @@ MonoBehaviour:
   coolDownBonusPowerUp: 0.72
   coolDownBonus: 1.4
   rechargeBonus: 1.75
-  rechargeDelay: 7
+  rechargeDelay: 3
   rechargeColor: {r: 1, g: 0.12893075, b: 0.12893075, a: 1}
   fadeTime: 0
   fadeColor: {r: 0, g: 0, b: 0, a: 0}
