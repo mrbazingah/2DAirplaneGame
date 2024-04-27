@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
@@ -17,6 +16,7 @@ public class EnemySpawner : MonoBehaviour
     [Space]
     [SerializeField] float secondSpawnDelay;
     [SerializeField] float secondSpawnIncrease;
+    [SerializeField] float minToSpawn;
     [Space]
     [SerializeField] bool spawnEnemy;
     [SerializeField] bool spawnSecondEnemy;
@@ -117,6 +117,8 @@ public class EnemySpawner : MonoBehaviour
 
     void SpawnSecondShip()
     {
+        if (elapsedTime < minToSpawn * 60f) { return; }
+
         if (secondCurrentSpawnDelay <= 0 && spawnSecondEnemy)
         {
             Vector2 secondSpawnPos = new Vector2(0, Random.Range(1, 3) + spawnPosY);
