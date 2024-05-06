@@ -806,7 +806,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec3c795f1e6dd03438f4fbb4f2088f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shootDelay: 0.23
+  shootDelay: 0.2
   bulletPrefab: {fileID: 5208025757117672753, guid: 7ed5080d18c036147b83b2cdfc4cf47f, type: 3}
   playerShootTransform: {fileID: 920798054}
   powerUpShootDelay: 0.155
@@ -829,7 +829,7 @@ MonoBehaviour:
   coolDownBonusPowerUp: 0.72
   coolDownBonus: 1.4
   rechargeBonus: 1.75
-  rechargeDelay: 3
+  rechargeDelay: 2.5
   rechargeColor: {r: 1, g: 0.12893075, b: 0.12893075, a: 1}
   fadeTime: 0
   fadeColor: {r: 0, g: 0, b: 0, a: 0}
