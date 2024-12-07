@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -8,6 +7,20 @@ public class TextWriter : MonoBehaviour
     static TextWriter instance;
 
     List<TextWriterSingle> textWriterSingleList;
+
+    void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+            textWriterSingleList = new List<TextWriterSingle>();
+        }
+        else
+        {
+            Debug.LogWarning("Multiple TextWriter instances detected. Ensure there's only one active TextWriter in the scene.");
+            Destroy(gameObject);
+        }
+    }
 
     void Start()
     {

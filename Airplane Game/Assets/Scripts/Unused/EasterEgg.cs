@@ -1,11 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class EasterEgg : MonoBehaviour
 {
     [SerializeField] float timeBeforeCancel;
+    [SerializeField] KeyCode[] keys;
 
     bool firstKeyPressed;
     bool secondKeyPressed;
@@ -27,7 +26,7 @@ public class EasterEgg : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.M))
+        if (Input.GetKeyDown(keys[0]))
         {
             firstKeyPressed = true;
             currentTimeBeforeCancel = timeBeforeCancel;
@@ -55,7 +54,7 @@ public class EasterEgg : MonoBehaviour
         {
             if (firstKeyPressed)
             {
-                if (Input.GetKeyDown(KeyCode.E))
+                if (Input.GetKeyDown(keys[1]))
                 {
                     secondKeyPressed = true;
                     currentTimeBeforeCancel = timeBeforeCancel;
@@ -63,7 +62,7 @@ public class EasterEgg : MonoBehaviour
             }
             if (secondKeyPressed)
             {
-                if (Input.GetKeyDown(KeyCode.O))
+                if (Input.GetKeyDown(keys[2]))
                 {
                     thirdKeyPressed = true;
                     currentTimeBeforeCancel = timeBeforeCancel;
@@ -71,7 +70,7 @@ public class EasterEgg : MonoBehaviour
             }
             if (thirdKeyPressed)
             {
-                if (Input.GetKeyDown(KeyCode.W))
+                if (Input.GetKeyDown(keys[3]))
                 {
                     fourthKeyPressed = true;
                     currentTimeBeforeCancel = timeBeforeCancel;

@@ -1,15 +1,14 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PlayerCoolDown : MonoBehaviour
 {
     [Header("Cool Down")]
-    [SerializeField] float coolDownTime;
+    [SerializeField] float maxCoolDownValue;
     [SerializeField] float addToCoolDown;
-    [SerializeField] float coolDownBonusPowerUp;
-    [SerializeField] float coolDownBonus;
     [Header("Recharge")]
-    [SerializeField] float rechargeBonus;
+    [SerializeField] float rechargeSpeed;
     [SerializeField] float rechargeDelay;
     [SerializeField] Color rechargeColor;
     [Header("Fade")]
@@ -20,14 +19,12 @@ public class PlayerCoolDown : MonoBehaviour
     [SerializeField] Image sliderFillImage;
     [SerializeField] Image sliderBackgroundImage;
 
-    float currentCoolDownTime;
-    float coolDownBonusAtStart;
+    float currentCoolDownValue;
     float currentRechargeDelay;
     float currentFadeTime;
 
-    bool isShooting;
-
-    bool isRecharing;
+    bool isForceRecharing;
+    bool isRecharging;
     Color normalColor;
 
     bool gameStarted;
@@ -45,10 +42,9 @@ public class PlayerCoolDown : MonoBehaviour
     {
         normalColor = sliderFillImage.color;
 
-        coolDownSlider.maxValue = coolDownTime;
+        coolDownSlider.maxValue = maxCoolDownValue;
         currentRechargeDelay = rechargeDelay;
         currentFadeTime = fadeTime;
-        coolDownBonusAtStart = coolDownBonus;
 
         sliderFillImage.color = fadeColor;
         sliderBackgroundImage.color = fadeColor;
@@ -59,121 +55,122 @@ public class PlayerCoolDown : MonoBehaviour
         gameStarted = gameManager.GetGameStarted();
         if (!gameStarted ) { return; }
 
-        CoolDown();
-        RechargeDelay();
+        CheckCoolDownState();
+        StartCoolDown();
+        StartForcedCoolDown();
         FadeSlider();
+        ApplyColors();
+
+        if (Input.GetKey(KeyCode.Space) && !isForceRecharing)
+        {
+            StopCoolDown();
+        }
     }
 
     public void AddForEveryBullet()
     {
         if (playerUpgrades.GetPowerUp())
         {
-            currentCoolDownTime += addToCoolDown / 2;
+            currentCoolDownValue += addToCoolDown / 2;
         }
         else
         {
-            currentCoolDownTime += addToCoolDown;
+            currentCoolDownValue += addToCoolDown;
         }
     }
 
-    void CoolDown()
+    void CheckCoolDownState()
     {
-        bool hasPowerUp = playerUpgrades.GetPowerUp();
-        if (hasPowerUp) 
+        if (currentCoolDownValue > 0 && currentCoolDownValue < maxCoolDownValue)
         {
-            coolDownBonus = coolDownBonusPowerUp;
+            CoolDownTimer();
+        }
+        else if (currentCoolDownValue >= maxCoolDownValue)
+        {
+            isForceRecharing = true;
+        }
+
+        coolDownSlider.value = currentCoolDownValue;
+    }
+
+    void CoolDownTimer()
+    {
+        if (currentRechargeDelay > 0 && !isForceRecharing && !isRecharging)
+        {
+            currentRechargeDelay -= Time.deltaTime;
         }
         else
         {
-            coolDownBonus = coolDownBonusAtStart;
+            currentRechargeDelay = rechargeDelay;
+            isRecharging = true;
         }
+    }
 
-        if (Input.GetKey(KeyCode.Space) && currentCoolDownTime < coolDownTime && !isRecharing)
+    void StartCoolDown()
+    {
+        if (!isRecharging) { return; }
+
+        currentCoolDownValue -= rechargeSpeed * Time.deltaTime;
+
+        if (currentCoolDownValue <= 0)
         {
-            isRecharing = false;
-            isShooting = true;
+            ResetCoolDown();
         }
-        else if (currentCoolDownTime <= 0)
+    }
+
+    void StartForcedCoolDown()
+    {
+        if (!isForceRecharing) { return; }
+
+        currentCoolDownValue -= rechargeSpeed * Time.deltaTime;
+
+        if (currentCoolDownValue <= 0)
         {
-            isRecharing = false;
-            sliderFillImage.color = Color.white;
+            ResetCoolDown();
         }
-        //Forced recharge
-        else if (currentCoolDownTime >= coolDownTime || isRecharing || Input.GetKeyDown(KeyCode.R))
+    }
+
+    void ApplyColors()
+    {
+        if (!isForceRecharing)
+        {
+            sliderBackgroundImage.color = normalColor;
+            sliderFillImage.color = normalColor;
+        }
+        else
         {
             sliderFillImage.color = rechargeColor;
-
-            currentCoolDownTime -= Time.deltaTime * rechargeBonus;
-            isRecharing = true;
-            isShooting = false;
-        }
-
-        coolDownSlider.value = currentCoolDownTime;
-        coolDownSlider.maxValue = coolDownTime;
-    }
-
-    void RechargeDelay()
-    {
-        if (Input.GetKey(KeyCode.Space) && !isRecharing)
-        {
-            currentRechargeDelay = rechargeDelay;
-        }
-        else if (currentCoolDownTime > 0 && !Input.GetKey(KeyCode.Space) && !isRecharing)
-        {
-            currentRechargeDelay -= Time.deltaTime * rechargeBonus;
-        }
-
-        if (currentRechargeDelay <= 0 && !Input.GetKey(KeyCode.Space) && currentCoolDownTime > 0)
-        {
-            currentCoolDownTime -= Time.deltaTime * rechargeBonus;
-            sliderFillImage.color = Color.white;
-        }
-        else if (Input.GetKey(KeyCode.Space))
-        {
-            currentRechargeDelay = rechargeDelay;
         }
     }
 
     void FadeSlider()
     {
-        bool startFade = false;
-
-        if (isShooting)
+        if (currentCoolDownValue > 0)
         {
-            sliderFillImage.color = normalColor;
-            sliderBackgroundImage.color = normalColor;
-
-            currentFadeTime = fadeTime;
+            normalColor.a = 1;
         }
-        else if (currentCoolDownTime <= 0)
+        else
         {
-            startFade = true;
+            normalColor.a -= fadeTime * Time.deltaTime;
         }
 
-        if (startFade)
-        {
-            if (currentFadeTime <= Time.deltaTime)
-            {
-                sliderFillImage.color = fadeColor;
-                sliderBackgroundImage.color = fadeColor;
-                startFade = false;
-            }
-            else
-            {
-                sliderFillImage.color = Color.Lerp(sliderFillImage.color, fadeColor, Time.deltaTime / currentFadeTime);
-                sliderBackgroundImage.color = Color.Lerp(sliderFillImage.color, fadeColor, Time.deltaTime / currentFadeTime);
-                currentFadeTime -= Time.deltaTime;
-            }
-        }
+    }
+    
+    void StopCoolDown()
+    {
+        isRecharging = false;
+        currentRechargeDelay = rechargeDelay;
     }
 
     public void ResetCoolDown()
     {
-        currentCoolDownTime = 0;
+        currentCoolDownValue = 0;
+        isRecharging = false;
+        isForceRecharing = false;
     }
 
     public bool GetIsRecharging()
     {
-        return isRecharing;
+        return isForceRecharing;
     }
 }

@@ -23,6 +23,7 @@ public class MessageManager : MonoBehaviour
     void Start()
     {
         OnButtonClick();
+        OnButtonClick();
     }
 
     void Update()

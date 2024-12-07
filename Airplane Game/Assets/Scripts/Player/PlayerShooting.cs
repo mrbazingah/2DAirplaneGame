@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PlayerShooting : MonoBehaviour
 {
-    #region-- Variables
+    #region Variables
     [Header("Shooting")]
     [SerializeField] float shootDelay;
     [SerializeField] GameObject bulletPrefab;
@@ -70,14 +70,14 @@ public class PlayerShooting : MonoBehaviour
         if (!hasPowerUp)
         {
             Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
-            coolDown.AddForEveryBullet();
         }
         else if (hasPowerUp)
         {
             Instantiate(bulletPrefab, powerUpShootTransform1.position, transform.rotation);
             Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
-            coolDown.AddForEveryBullet();
         }
+
+        coolDown.AddForEveryBullet();
 
         yield return new WaitForSeconds(currentShootDelay);
 

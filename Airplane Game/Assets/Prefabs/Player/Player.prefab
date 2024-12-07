@@ -824,14 +824,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 641d4b9e52fe7794a9317474a1fd3aa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  coolDownTime: 5
+  maxCoolDownValue: 3
   addToCoolDown: 0.3
-  coolDownBonusPowerUp: 0.72
-  coolDownBonus: 1.4
-  rechargeBonus: 1.75
-  rechargeDelay: 2.5
+  rechargeSpeed: 0.85
+  rechargeDelay: 0.85
   rechargeColor: {r: 1, g: 0.12893075, b: 0.12893075, a: 1}
-  fadeTime: 0
+  fadeTime: 5
   fadeColor: {r: 0, g: 0, b: 0, a: 0}
   coolDownSlider: {fileID: 532087057}
   sliderFillImage: {fileID: 1814590797}
