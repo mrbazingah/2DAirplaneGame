@@ -14,6 +14,8 @@ public class StaffanPhase2 : MonoBehaviour
 
     float currentAttackDelay;
 
+    GameObject currentBullet;
+
     StaffanPhase1 phase1;
     GameManager gameManager;
 
@@ -36,7 +38,13 @@ public class StaffanPhase2 : MonoBehaviour
         {
             phase1.StartPhase(true);
             currentAmountOfAttacks = 0;
+            maxAmountOfAttacks = 10000000;
             phase++;
+        }
+
+        if (!canAttack && currentBullet != null)
+        {
+            Destroy(currentBullet);
         }
     }
 
@@ -59,8 +67,8 @@ public class StaffanPhase2 : MonoBehaviour
 
     void SpawnBullet()
     {
-        GameObject bullet = Instantiate(bulletPrefab, spawnPos, Quaternion.Euler(0,0,-180));
-        Destroy(bullet.GetComponent<MoveDown>());
+        currentBullet = Instantiate(bulletPrefab, spawnPos, Quaternion.Euler(0,0,-180));
+        Destroy(currentBullet.GetComponent<MoveDown>());
     }
 
     public void StartPhase(bool b)

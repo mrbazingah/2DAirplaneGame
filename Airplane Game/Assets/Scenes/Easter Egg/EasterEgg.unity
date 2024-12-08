@@ -2034,7 +2034,7 @@ RectTransform:
   m_GameObject: {fileID: 5228628348424691763}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.38958332, y: 0.38958332, z: 0.38958332}
+  m_LocalScale: {x: -0.3895833, y: 0.38958332, z: 0.38958332}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5468806283409226651}
@@ -2043,8 +2043,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 5.700555, y: -0.3994665}
-  m_SizeDelta: {x: 30, y: 2.5}
+  m_AnchoredPosition: {x: -5.97, y: -0.3994665}
+  m_SizeDelta: {x: 30, y: 1.3}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &342043061704098104
 CanvasRenderer:
@@ -2651,7 +2651,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -5.9869456, y: -0.39946654}
-  m_SizeDelta: {x: 30, y: 2.5}
+  m_SizeDelta: {x: 30, y: 1.3}
   m_Pivot: {x: 0, y: 1}
 --- !u!4 &6354399857701664788
 Transform:
@@ -2855,8 +2855,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 7.159775, y: -91}
-  m_SizeDelta: {x: 1.9200134, y: 1.8499756}
+  m_AnchoredPosition: {x: 0, y: -102}
+  m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8327428852902256107
 CanvasRenderer:
@@ -2873,6 +2873,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1899892127, guid: c0ea8c01112ba4b459454f65ee402250, type: 3}
+      propertyPath: damage
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 8478292119516526915, guid: c0ea8c01112ba4b459454f65ee402250, type: 3}
       propertyPath: m_RootOrder
       value: 9
@@ -2883,7 +2887,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8478292119516526915, guid: c0ea8c01112ba4b459454f65ee402250, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.66
+      value: 2.49
       objectReference: {fileID: 0}
     - target: {fileID: 8478292119516526915, guid: c0ea8c01112ba4b459454f65ee402250, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2943,8 +2947,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e1548f488796ef4ba10ef898f318083, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 0
-  damage: 0
+  health: 100
 --- !u!114 &8901195766448373156
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -4,27 +4,25 @@ using UnityEngine.UI;
 public class StaffanHealthBar : MonoBehaviour
 {
     [SerializeField] float health;
-    [SerializeField] float damage;
 
     Slider healthSlider;
+    Staffan staffan;
 
     void Start()
     {
+        staffan = FindObjectOfType<Staffan>();
         healthSlider = GetComponent<Slider>();
         healthSlider.maxValue = health;
     }
 
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Bullet"))
-        {
-            TakeDamage(damage);
-            healthSlider.value = health;
-        }
-    }
-
-    void TakeDamage(float damage)
+    public void TakeDamage(float damage)
     {
         health -= damage;
+        healthSlider.value = health;
+
+        if (health <= 0)
+        {
+            StartCoroutine(staffan.ProccessDeath());
+        }
     }
 }

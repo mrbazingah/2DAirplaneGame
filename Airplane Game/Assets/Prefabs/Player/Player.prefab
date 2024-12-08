@@ -824,7 +824,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 641d4b9e52fe7794a9317474a1fd3aa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxCoolDownValue: 3
+  maxCoolDownValue: 4
   addToCoolDown: 0.3
   rechargeSpeed: 0.85
   rechargeDelay: 0.85

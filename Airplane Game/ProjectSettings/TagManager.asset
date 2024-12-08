@@ -72,11 +72,11 @@ TagManager:
   - name: Enemy
     uniqueID: 629807799
     locked: 0
-  - name: Player
-    uniqueID: 924066169
-    locked: 0
   - name: Staffan
     uniqueID: 1300033709
+    locked: 0
+  - name: Player
+    uniqueID: 924066169
     locked: 0
   - name: Canvas
     uniqueID: 989396577

@@ -5,11 +5,14 @@ public class EasterEgg : MonoBehaviour
 {
     [SerializeField] float timeBeforeCancel;
     [SerializeField] KeyCode[] keys;
+    [SerializeField] GameObject cheatButton;
 
     bool firstKeyPressed;
     bool secondKeyPressed;
     bool thirdKeyPressed;
     bool fourthKeyPressed;
+
+    bool hasAlreadyKilled;
 
     float currentTimeBeforeCancel;
 
@@ -23,10 +26,14 @@ public class EasterEgg : MonoBehaviour
     void Start()
     {
         currentTimeBeforeCancel = timeBeforeCancel;
+        hasAlreadyKilled = PlayerPrefs.HasKey("StaffanKilled");
+        cheatButton.SetActive(hasAlreadyKilled);
     }
 
     void Update()
     {
+        if (hasAlreadyKilled) { return; }
+
         if (Input.GetKeyDown(keys[0]))
         {
             firstKeyPressed = true;

@@ -485,6 +485,7 @@ GameObject:
   - component: {fileID: 8478292119516526913}
   - component: {fileID: 8478292118952049888}
   - component: {fileID: 1517665394}
+  - component: {fileID: 1899892127}
   m_Layer: 0
   m_Name: Staffan
   m_TagString: Untagged
@@ -571,10 +572,10 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.00057926774, y: -0.11499402}
+  m_Offset: {x: 0, y: -0.030907467}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -585,7 +586,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.0405936, y: 0.885156}
+  m_Size: {x: 1.0405936, y: 0.71698284}
   m_EdgeRadius: 0
 --- !u!114 &8478292118952049888
 MonoBehaviour:
@@ -628,3 +629,16 @@ MonoBehaviour:
   attackDelay: 3
   spawnPos: {x: 0, y: 3}
   maxAmountOfAttacks: 10
+--- !u!114 &1899892127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8478292119516526917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5f05553ac7c9f24cb6aa23a4bd6f365, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10

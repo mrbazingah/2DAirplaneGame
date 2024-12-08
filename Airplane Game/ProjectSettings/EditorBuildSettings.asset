@@ -36,10 +36,10 @@ EditorBuildSettings:
     path: Assets/Scenes/Menu/Settings.unity
     guid: ec51e1077abdd4c4fb5e9545d4f923bc
   - enabled: 1
-    path: Assets/Scenes/Unused/EasterEgg.unity
+    path: Assets/Scenes/Easter Egg/EasterEgg.unity
     guid: 32194554577dd7d47baf333d8b36256f
   - enabled: 1
-    path: Assets/Scenes/Unused/EasterEggLoading.unity
+    path: Assets/Scenes/Easter Egg/EasterEggLoading.unity
     guid: 404e5cb34be56834297c72c38e93d9af
   - enabled: 1
     path: Assets/Scenes/Menu/Highscore/HighscoreLoading.unity

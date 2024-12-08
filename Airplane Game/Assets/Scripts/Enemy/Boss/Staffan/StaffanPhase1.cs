@@ -53,7 +53,7 @@ public class StaffanPhase1 : MonoBehaviour
         currentReleaseDelay = releaseDelay;
         currentReturnDelay = returnDelay;
 
-        StartPhase(true);
+        canAttack = true;
     }
 
     void ProcessAttack()
@@ -213,5 +213,6 @@ public class StaffanPhase1 : MonoBehaviour
     {
         canAttack = b;
         currentAmountOfAttacks = 0;
+        maxAmountOfAttacks = 10000000;
     }
 }
