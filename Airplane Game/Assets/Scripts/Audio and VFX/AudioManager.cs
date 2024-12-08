@@ -9,11 +9,11 @@ public class AudioManager : MonoBehaviour
     [SerializeField] AudioSource musicAudioSource;
     [SerializeField] AudioSource SFXAudioSource;
     [SerializeField] AudioSource countdownAudioSource;
-    [Header("Audio")]
+    [Header("Music")]
     [SerializeField] AudioClip mainMusic;
     [SerializeField] AudioClip bossMusic;
     [SerializeField] AudioClip menuMusic;
-    [Space]
+    [Header("Sound Effects")]
     [SerializeField] AudioClip countdownSFX;
     [SerializeField] AudioClip explosionSFX;
     [SerializeField] AudioClip PlaneSFX;

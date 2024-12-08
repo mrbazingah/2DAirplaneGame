@@ -53,7 +53,7 @@ public class StaffanPhase1 : MonoBehaviour
         currentReleaseDelay = releaseDelay;
         currentReturnDelay = returnDelay;
 
-        StartPhase();
+        StartPhase(true);
     }
 
     void ProcessAttack()
@@ -141,7 +141,7 @@ public class StaffanPhase1 : MonoBehaviour
     {
         if (currentAmountOfAttacks >= maxAmountOfAttacks)
         {
-            phase2.StartPhase();
+            phase2.StartPhase(true);
             canAttack = false;
         }
     }
@@ -163,6 +163,11 @@ public class StaffanPhase1 : MonoBehaviour
         else if (!isAttacking)
         {
             ArmsFollowsPlayer();
+        }
+
+        if (!canAttack)
+        {
+            MoveArmsAway();
         }
     }
 
@@ -196,10 +201,17 @@ public class StaffanPhase1 : MonoBehaviour
         Vector2 armPos = new Vector2(armOffset, arm1.transform.position.y);
         LerpArms(armPos, armSpeed);
     }
+
+    void MoveArmsAway()
+    {
+        Vector2 armPos = new Vector2(armOffset + 3, arm1.transform.position.y);
+        LerpArms(armPos, armSpeed);
+    }
     #endregion
 
-    public void StartPhase()
+    public void StartPhase(bool b)
     {
-        canAttack = true;
+        canAttack = b;
+        currentAmountOfAttacks = 0;
     }
 }

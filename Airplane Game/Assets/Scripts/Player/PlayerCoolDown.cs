@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PlayerCoolDown : MonoBehaviour
@@ -21,7 +20,6 @@ public class PlayerCoolDown : MonoBehaviour
 
     float currentCoolDownValue;
     float currentRechargeDelay;
-    float currentFadeTime;
 
     bool isForceRecharing;
     bool isRecharging;
@@ -41,10 +39,10 @@ public class PlayerCoolDown : MonoBehaviour
     void Start()
     {
         normalColor = sliderFillImage.color;
+        normalColor.a = 0;
 
         coolDownSlider.maxValue = maxCoolDownValue;
         currentRechargeDelay = rechargeDelay;
-        currentFadeTime = fadeTime;
 
         sliderFillImage.color = fadeColor;
         sliderBackgroundImage.color = fadeColor;

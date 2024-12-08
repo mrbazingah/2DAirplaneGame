@@ -611,7 +611,7 @@ MonoBehaviour:
   returnDelay: 0.75
   chargeXPos: 6.2
   releaseXPos: 2.9
-  maxAmountOfAttacks: 0
+  maxAmountOfAttacks: 5
 --- !u!114 &1517665394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -627,3 +627,4 @@ MonoBehaviour:
   bulletPrefab: {fileID: 1873821718506765305, guid: a4205468004c69d4280d95d097be42b0, type: 3}
   attackDelay: 3
   spawnPos: {x: 0, y: 3}
+  maxAmountOfAttacks: 10

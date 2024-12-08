@@ -5,6 +5,10 @@ public class StaffanPhase2 : MonoBehaviour
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] float attackDelay;
     [SerializeField] Vector2 spawnPos;
+    [SerializeField] int maxAmountOfAttacks;
+
+    int currentAmountOfAttacks;
+    int phase;
 
     bool canAttack;
 
@@ -27,11 +31,18 @@ public class StaffanPhase2 : MonoBehaviour
     void Update()
     {
         Attack();    
+
+        if (currentAmountOfAttacks >=  maxAmountOfAttacks && phase < 1)
+        {
+            phase1.StartPhase(true);
+            currentAmountOfAttacks = 0;
+            phase++;
+        }
     }
 
     void Attack()
     {
-        if (canAttack && gameManager.GetGameStarted())
+        if (canAttack && gameManager.GetGameStarted() && currentAmountOfAttacks < maxAmountOfAttacks)
         {
             if (currentAttackDelay > 0)
             {
@@ -41,17 +52,19 @@ public class StaffanPhase2 : MonoBehaviour
             {
                 currentAttackDelay = attackDelay;
                 SpawnBullet();
+                currentAmountOfAttacks++;
             }
         }
     }
 
     void SpawnBullet()
     {
-        Instantiate(bulletPrefab, spawnPos, Quaternion.Euler(0,0,-180));
+        GameObject bullet = Instantiate(bulletPrefab, spawnPos, Quaternion.Euler(0,0,-180));
+        Destroy(bullet.GetComponent<MoveDown>());
     }
 
-    public void StartPhase()
+    public void StartPhase(bool b)
     {
-        canAttack = true;
+        canAttack = b;
     }
 }

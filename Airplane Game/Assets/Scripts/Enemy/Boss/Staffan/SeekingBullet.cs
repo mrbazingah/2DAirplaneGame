@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class SeekingBullet : MonoBehaviour
@@ -23,17 +21,22 @@ public class SeekingBullet : MonoBehaviour
         vFXManager = FindObjectOfType<VFXManager>();
     }
 
-    void Start()
+    void Update()
     {
-        StartCoroutine(Detonate());
+        Detonate();
     }
 
-    IEnumerator Detonate()
+    void Detonate()
     {
-        yield return new WaitForSeconds(detonationDelay);
-
-        vFXManager.SpawnNonMovingExplosion(transform.position);
-        Destroy(gameObject);
+        if (detonationDelay > 0)
+        {
+            detonationDelay -= Time.deltaTime;
+        }
+        else
+        {
+            vFXManager.SpawnNonMovingExplosion(transform.position);
+            Destroy(gameObject);
+        }
     }
 
     void FixedUpdate()

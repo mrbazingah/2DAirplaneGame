@@ -10,6 +10,7 @@ public class EasterEgg : MonoBehaviour
     bool secondKeyPressed;
     bool thirdKeyPressed;
     bool fourthKeyPressed;
+
     float currentTimeBeforeCancel;
 
     AudioManager audioManager;

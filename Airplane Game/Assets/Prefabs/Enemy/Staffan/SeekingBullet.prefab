@@ -140,7 +140,7 @@ MonoBehaviour:
   movementSpeed: 0.13
   rotationSpeed: 10
   rotationModifier: 90
-  detonationDelay: 3
+  detonationDelay: 1.5
 --- !u!114 &1006778502
 MonoBehaviour:
   m_ObjectHideFlags: 0
