@@ -39,6 +39,7 @@ public class PlayerShooting : MonoBehaviour
         if (!gameStarted) { return; }
 
         Shooting();
+
     }
 
     void Shooting()

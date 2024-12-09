@@ -896,6 +896,10 @@ PrefabInstance:
       propertyPath: minToSpawn
       value: 2.5
       objectReference: {fileID: 0}
+    - target: {fileID: 5726048613276975390, guid: 79cdd218fdf424940becb8eb09dc460c, type: 3}
+      propertyPath: timeIncreaments
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 79cdd218fdf424940becb8eb09dc460c, type: 3}
 --- !u!1001 &6619427139961920453

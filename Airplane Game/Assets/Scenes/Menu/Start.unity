@@ -1043,7 +1043,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Settings
+          m_StringArgument: CheatSettings
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &701590980
@@ -1115,7 +1115,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timeBeforeCancel: 10
   keys: 6d000000650000006f00000077000000
-  cheatButton: {fileID: 0}
+  cheatButton: {fileID: 701590976}
 --- !u!4 &1097882507
 Transform:
   m_ObjectHideFlags: 0

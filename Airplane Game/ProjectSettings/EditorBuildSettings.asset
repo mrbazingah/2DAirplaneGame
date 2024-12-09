@@ -36,6 +36,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Menu/Settings.unity
     guid: ec51e1077abdd4c4fb5e9545d4f923bc
   - enabled: 1
+    path: Assets/Scenes/Menu/CheatSettings.unity
+    guid: ec8a1e53e58da7d4bb4b6d5c8eebe48c
+  - enabled: 1
     path: Assets/Scenes/Easter Egg/EasterEgg.unity
     guid: 32194554577dd7d47baf333d8b36256f
   - enabled: 1

@@ -10,9 +10,7 @@ public class PlayerCoolDown : MonoBehaviour
     [SerializeField] float rechargeSpeed;
     [SerializeField] float rechargeDelay;
     [SerializeField] Color rechargeColor;
-    [Header("Fade")]
     [SerializeField] float fadeTime;
-    [SerializeField] Color fadeColor;
     [Header("Components")]
     [SerializeField] Slider coolDownSlider;
     [SerializeField] Image sliderFillImage;
@@ -41,17 +39,16 @@ public class PlayerCoolDown : MonoBehaviour
         normalColor = sliderFillImage.color;
         normalColor.a = 0;
 
+        ApplyColors();
+
         coolDownSlider.maxValue = maxCoolDownValue;
         currentRechargeDelay = rechargeDelay;
-
-        sliderFillImage.color = fadeColor;
-        sliderBackgroundImage.color = fadeColor;
     }
 
     void Update()
     {
         gameStarted = gameManager.GetGameStarted();
-        if (!gameStarted ) { return; }
+        if (!gameStarted || PlayerPrefs.HasKey("NoCoolDown")) { return; }
 
         CheckCoolDownState();
         StartCoolDown();
@@ -67,6 +64,8 @@ public class PlayerCoolDown : MonoBehaviour
 
     public void AddForEveryBullet()
     {
+        if (PlayerPrefs.HasKey("NoCoolDown")) { return; }
+
         if (playerUpgrades.GetPowerUp())
         {
             currentCoolDownValue += addToCoolDown / 2;

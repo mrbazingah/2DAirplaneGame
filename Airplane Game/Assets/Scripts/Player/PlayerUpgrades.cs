@@ -30,13 +30,19 @@ public class PlayerUpgrades : MonoBehaviour
         gameManager = FindObjectOfType<GameManager>();
         audioManager = FindObjectOfType<AudioManager>();
         playerCoolDown = FindObjectOfType<PlayerCoolDown>();
+    }
 
+    void Start()
+    {
         powerUpDurationAtStart = powerUpDuration;
         powerUpDuration = 0;
         sheildDurationAtStart = shieldDuration;
         shieldDuration = 0;
 
         normalColor = mySpriteRenderer.color;
+
+        hasPowerUp = PlayerPrefs.HasKey("AlwaysPowerUp");
+        isShieldedDebug = PlayerPrefs.HasKey("AlwaysShielded") && !isShieldedDebug;
     }
 
     void Update()
@@ -120,6 +126,12 @@ public class PlayerUpgrades : MonoBehaviour
         
     void PowerUpEffect()
     {
+        if (PlayerPrefs.HasKey("AlwaysPowerUp"))
+        {
+            hasPowerUp = true;
+            return;
+        }
+
         if (powerUpDuration > 0)
         {
             hasPowerUp = true;

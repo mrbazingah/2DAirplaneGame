@@ -27,6 +27,8 @@ public class EnemySpawner : MonoBehaviour
     float secondCurrentSpawnDelay;
     float timeCheck;
 
+    bool spawningSecond;
+
     bool gameStarted;
     float elapsedTime;
 
@@ -97,6 +99,14 @@ public class EnemySpawner : MonoBehaviour
                 secondSpawn *= secondSpawnIncrease;
                 secondSpawnDelay -= secondSpawn;
             }
+        }
+
+        if (!spawningSecond && elapsedTime > minToSpawn * 60f)
+        {
+            secondSpawnDelay *= 1.7f;
+            spawnDelay *= 1.7f;
+            timeIncreaments = 30;
+            spawningSecond = true;
         }
     }
 
