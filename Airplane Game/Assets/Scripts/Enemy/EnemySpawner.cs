@@ -115,7 +115,8 @@ public class EnemySpawner : MonoBehaviour
         if (currentSpawnDelay <= 0 && spawnEnemy)
         {
             Vector2 spawnPos = new Vector2(Random.Range(-xSpawnPos, xSpawnPos), spawnPosY);
-            Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+            GameObject spawned = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+            spawned.transform.SetParent(GameObject.Find("Enemies").transform);
 
             currentSpawnDelay = spawnDelay;
         }
@@ -132,7 +133,8 @@ public class EnemySpawner : MonoBehaviour
         if (secondCurrentSpawnDelay <= 0 && spawnSecondEnemy)
         {
             Vector2 secondSpawnPos = new Vector2(0, Random.Range(1, 3) + spawnPosY);
-            Instantiate(secondEnemyPrefab, secondSpawnPos, Quaternion.identity);
+            GameObject spawned = Instantiate(secondEnemyPrefab, secondSpawnPos, Quaternion.identity);
+            spawned.transform.SetParent(GameObject.Find("Enemies").transform);
 
             secondCurrentSpawnDelay = secondSpawnDelay;
         }

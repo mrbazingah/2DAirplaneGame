@@ -70,12 +70,16 @@ public class PlayerShooting : MonoBehaviour
 
         if (!hasPowerUp)
         {
-            Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
+            GameObject spawned = Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
+            spawned.transform.SetParent(GameObject.Find("Bullets").transform);
         }
         else if (hasPowerUp)
         {
-            Instantiate(bulletPrefab, powerUpShootTransform1.position, transform.rotation);
-            Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
+            GameObject spawned1 = Instantiate(bulletPrefab, powerUpShootTransform1.position, transform.rotation);
+            GameObject spawned2 = Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
+
+            spawned1.transform.SetParent(GameObject.Find("Bullets").transform);
+            spawned2.transform.SetParent(GameObject.Find("Bullets").transform);
         }
 
         coolDown.AddForEveryBullet();

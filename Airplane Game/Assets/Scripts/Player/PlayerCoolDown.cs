@@ -15,13 +15,19 @@ public class PlayerCoolDown : MonoBehaviour
     [SerializeField] Slider coolDownSlider;
     [SerializeField] Image sliderFillImage;
     [SerializeField] Image sliderBackgroundImage;
+    [SerializeField] Image outerLayerImage;
 
     float currentCoolDownValue;
     float currentRechargeDelay;
 
     bool isForceRecharing;
     bool isRecharging;
-    Color normalColor;
+
+    Color fillColor;
+    Color backgroundColor;
+    Color outerLayerColor;
+
+    float alphaValue;
 
     bool gameStarted;
 
@@ -36,13 +42,23 @@ public class PlayerCoolDown : MonoBehaviour
 
     void Start()
     {
-        normalColor = sliderFillImage.color;
-        normalColor.a = 0;
-
+        SetColors();
         ApplyColors();
 
         coolDownSlider.maxValue = maxCoolDownValue;
         currentRechargeDelay = rechargeDelay;
+    }
+
+    void SetColors()
+    {
+        fillColor = sliderFillImage.color;
+        fillColor.a = 0;
+
+        backgroundColor = sliderBackgroundImage.color;
+        backgroundColor.a = 0;
+
+        outerLayerColor = outerLayerImage.color;
+        outerLayerColor.a = 0;
     }
 
     void Update()
@@ -131,8 +147,9 @@ public class PlayerCoolDown : MonoBehaviour
     {
         if (!isForceRecharing)
         {
-            sliderBackgroundImage.color = normalColor;
-            sliderFillImage.color = normalColor;
+            sliderBackgroundImage.color = backgroundColor;
+            outerLayerImage.color = outerLayerColor;
+            sliderFillImage.color = fillColor;
         }
         else
         {
@@ -144,13 +161,16 @@ public class PlayerCoolDown : MonoBehaviour
     {
         if (currentCoolDownValue > 0)
         {
-            normalColor.a = 1;
+            alphaValue = 1;
         }
         else
         {
-            normalColor.a -= fadeTime * Time.deltaTime;
+            alphaValue -= fadeTime * Time.deltaTime;
         }
 
+        backgroundColor.a = alphaValue;
+        outerLayerColor.a = alphaValue;
+        fillColor.a = alphaValue;
     }
     
     void StopCoolDown()
