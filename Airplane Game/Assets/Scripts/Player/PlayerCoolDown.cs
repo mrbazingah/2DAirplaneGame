@@ -9,8 +9,8 @@ public class PlayerCoolDown : MonoBehaviour
     [SerializeField] float addToCoolDown;
     [Header("Recharge")]
     [SerializeField] float rechargeSpeed;
-    [SerializeField] float rechargeDelay;
-    [SerializeField] Color rechargeColor;
+    [SerializeField] float passiveRechargeDelay;
+    [SerializeField] Color forcedRechargeColor;
     [SerializeField] float fadeTime;
     [Header("Components")]
     [SerializeField] Slider coolDownSlider;
@@ -19,10 +19,10 @@ public class PlayerCoolDown : MonoBehaviour
     [SerializeField] Image outerLayerImage;
 
     float currentCoolDownValue;
-    float currentRechargeDelay;
+    float currentPassiveRechargeDelay;
 
     bool isForceRecharing;
-    bool isRecharging;
+    bool isPassiveRecharging;
 
     Color fillColor;
     Color backgroundColor;
@@ -47,7 +47,7 @@ public class PlayerCoolDown : MonoBehaviour
         ApplyColors();
 
         coolDownSlider.maxValue = maxCoolDownValue;
-        currentRechargeDelay = rechargeDelay;
+        currentPassiveRechargeDelay = passiveRechargeDelay;
     }
 
     void SetColors()
@@ -68,7 +68,7 @@ public class PlayerCoolDown : MonoBehaviour
         if (!gameStarted || PlayerPrefs.HasKey("NoCoolDown")) { return; }
 
         CheckCoolDownState();
-        StartCoolDown();
+        StartPassiveCoolDown();
         StartForcedCoolDown();
         FadeSlider();
         ApplyColors();
@@ -97,7 +97,7 @@ public class PlayerCoolDown : MonoBehaviour
     {
         if (currentCoolDownValue > 0 && currentCoolDownValue < maxCoolDownValue)
         {
-            CoolDownTimer();
+            PassiveCoolDownTimer();
         }
         else if (currentCoolDownValue >= maxCoolDownValue)
         {
@@ -107,22 +107,22 @@ public class PlayerCoolDown : MonoBehaviour
         coolDownSlider.value = currentCoolDownValue;
     }
 
-    void CoolDownTimer()
+    void PassiveCoolDownTimer()
     {
-        if (currentRechargeDelay > 0 && !isForceRecharing && !isRecharging)
+        if (currentPassiveRechargeDelay > 0 && !isForceRecharing && !isPassiveRecharging)
         {
-            currentRechargeDelay -= Time.deltaTime;
+            currentPassiveRechargeDelay -= Time.deltaTime;
         }
         else
         {
-            currentRechargeDelay = rechargeDelay;
-            isRecharging = true;
+            currentPassiveRechargeDelay = passiveRechargeDelay;
+            isPassiveRecharging = true;
         }
     }
 
-    void StartCoolDown()
+    void StartPassiveCoolDown()
     {
-        if (!isRecharging) { return; }
+        if (!isPassiveRecharging) { return; }
 
         currentCoolDownValue -= rechargeSpeed * Time.deltaTime;
 
@@ -134,6 +134,7 @@ public class PlayerCoolDown : MonoBehaviour
 
     void OnReload(InputValue value)
     {
+        currentCoolDownValue = maxCoolDownValue;
         isForceRecharing = true;
     }
 
@@ -159,7 +160,7 @@ public class PlayerCoolDown : MonoBehaviour
         }
         else
         {
-            sliderFillImage.color = rechargeColor;
+            sliderFillImage.color = forcedRechargeColor;
         }
     }
 
@@ -181,14 +182,14 @@ public class PlayerCoolDown : MonoBehaviour
     
     void StopCoolDown()
     {
-        isRecharging = false;
-        currentRechargeDelay = rechargeDelay;
+        isPassiveRecharging = false;
+        currentPassiveRechargeDelay = passiveRechargeDelay;
     }
 
     public void ResetCoolDown()
     {
         currentCoolDownValue = 0;
-        isRecharging = false;
+        isPassiveRecharging = false;
         isForceRecharing = false;
     }
 

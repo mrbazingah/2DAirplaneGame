@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 
 public class PlayerShooting : MonoBehaviour
 {
@@ -16,6 +17,8 @@ public class PlayerShooting : MonoBehaviour
 
     bool isShooting;
     bool hasPowerUp;
+    bool isRecharging;
+
     float currentShootDelay;
 
     bool gameStarted;
@@ -36,18 +39,17 @@ public class PlayerShooting : MonoBehaviour
 
     void Update()
     {
+        isRecharging = coolDown.GetIsRecharging();
         gameStarted = gameManager.GetGameStarted();
         if (!gameStarted) { return; }
 
         CheckPowerUp();
-
+        HandleShoot();
     }
 
-    void OnFire(InputValue value, InputAction.CallbackContext context)
+    void HandleShoot()
     {
-        bool isRecharing = coolDown.GetIsRecharging();
-
-        if (!isShooting && !isRecharing)
+        if (!isShooting && !isRecharging && (Input.GetKey(KeyCode.Space) || Input.GetMouseButton(0)))
         {
             StartCoroutine(Shoot());
             audioManager?.PlayPlayerShootingSFX();

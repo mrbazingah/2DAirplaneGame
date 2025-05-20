@@ -29,7 +29,7 @@
                     "id": "2d8da86e-ab14-47cd-bc21-21abca43db11",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Tap,Hold",
                     "initialStateCheck": false
                 },
                 {

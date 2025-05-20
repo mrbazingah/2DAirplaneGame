@@ -6,11 +6,14 @@ public class PlayerUpgrades : MonoBehaviour
     [SerializeField] float shieldDuration;
     [SerializeField] Color shieldColor;
     [SerializeField] bool isShieldedDebug;
+    [SerializeField] float blinkDelay;
+    [SerializeField] float timeBetweenBlinks;
     [Header("PowerUp")]
     [SerializeField] float powerUpDuration;
 
     float powerUpDurationAtStart;
     float sheildDurationAtStart;
+    float timeBetweenBlinksAtStart;
     bool hasPowerUp;
     bool isShielded;
     bool gameStarted;
@@ -38,6 +41,8 @@ public class PlayerUpgrades : MonoBehaviour
         powerUpDuration = 0;
         sheildDurationAtStart = shieldDuration;
         shieldDuration = 0;
+
+        timeBetweenBlinksAtStart = timeBetweenBlinks;
 
         normalColor = mySpriteRenderer.color;
 
@@ -121,6 +126,20 @@ public class PlayerUpgrades : MonoBehaviour
             mySpriteRenderer.color = normalColor;
 
             isShielded = false;
+        }
+
+        if (isShielded && shieldDuration <= blinkDelay)
+        {
+            if (timeBetweenBlinks > 0)
+            {
+                timeBetweenBlinks -= Time.deltaTime;
+                mySpriteRenderer.color = shieldColor;
+            }
+            else if (timeBetweenBlinks < 0)
+            {
+                timeBetweenBlinks = timeBetweenBlinksAtStart;
+                mySpriteRenderer.color = normalColor;
+            }
         }
     }
         

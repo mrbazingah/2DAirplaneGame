@@ -837,9 +837,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dc9cf3bbb228124a8dcb3bf538952c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shieldDuration: 5
+  shieldDuration: 7
   shieldColor: {r: 0, g: 1, b: 0.06666667, a: 1}
   isShieldedDebug: 0
+  blinkDelay: 3
+  timeBetweenBlinks: 0.5
   powerUpDuration: 7
 --- !u!114 &5027861603869881745
 MonoBehaviour:
@@ -874,8 +876,8 @@ MonoBehaviour:
   maxCoolDownValue: 4
   addToCoolDown: 0.3
   rechargeSpeed: 0.85
-  rechargeDelay: 0.85
-  rechargeColor: {r: 1, g: 0.12893075, b: 0.12893075, a: 1}
+  passiveRechargeDelay: 0.85
+  forcedRechargeColor: {r: 1, g: 0, b: 0, a: 1}
   fadeTime: 5
   coolDownSlider: {fileID: 532087057}
   sliderFillImage: {fileID: 1814590797}
