@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerShooting : MonoBehaviour
 {
@@ -38,21 +39,23 @@ public class PlayerShooting : MonoBehaviour
         gameStarted = gameManager.GetGameStarted();
         if (!gameStarted) { return; }
 
-        Shooting();
+        CheckPowerUp();
 
     }
 
-    void Shooting()
+    void OnFire(InputValue value, InputAction.CallbackContext context)
     {
         bool isRecharing = coolDown.GetIsRecharging();
 
-        if (Input.GetKey(KeyCode.Space) && !isShooting && !isRecharing)
+        if (!isShooting && !isRecharing)
         {
             StartCoroutine(Shoot());
-
             audioManager?.PlayPlayerShootingSFX();
         }
+    }
 
+    void CheckPowerUp()
+    {
         hasPowerUp = playerUpgrades.GetPowerUp();
         if (hasPowerUp)
         {

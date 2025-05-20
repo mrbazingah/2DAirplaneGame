@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PlayerCoolDown : MonoBehaviour
@@ -129,6 +130,11 @@ public class PlayerCoolDown : MonoBehaviour
         {
             ResetCoolDown();
         }
+    }
+
+    void OnReload(InputValue value)
+    {
+        isForceRecharing = true;
     }
 
     void StartForcedCoolDown()
