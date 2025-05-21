@@ -93,4 +93,9 @@ public class PlayerShooting : MonoBehaviour
 
         isShooting = false;
     }
+
+    public bool GetIsShooting()
+    {
+        return isShooting;
+    }
 }

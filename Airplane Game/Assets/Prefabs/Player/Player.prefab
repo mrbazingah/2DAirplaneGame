@@ -841,8 +841,10 @@ MonoBehaviour:
   shieldColor: {r: 0, g: 1, b: 0.06666667, a: 1}
   isShieldedDebug: 0
   blinkDelay: 3
-  timeBetweenBlinks: 0.5
+  timeBetweenBlinks: 0.3
   powerUpDuration: 7
+  powerUpTimerImage: {fileID: 0}
+  shieldTimerImage: {fileID: 0}
 --- !u!114 &5027861603869881745
 MonoBehaviour:
   m_ObjectHideFlags: 0

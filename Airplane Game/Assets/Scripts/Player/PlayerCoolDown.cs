@@ -23,6 +23,7 @@ public class PlayerCoolDown : MonoBehaviour
 
     bool isForceRecharing;
     bool isPassiveRecharging;
+    bool turnOffCoolDown;
 
     Color fillColor;
     Color backgroundColor;
@@ -34,11 +35,13 @@ public class PlayerCoolDown : MonoBehaviour
 
     GameManager gameManager;
     PlayerUpgrades playerUpgrades;
+    PlayerShooting playerShooting;
 
     void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
         playerUpgrades = FindObjectOfType<PlayerUpgrades>();
+        playerShooting = FindObjectOfType<PlayerShooting>();
     }
 
     void Start()
@@ -64,6 +67,23 @@ public class PlayerCoolDown : MonoBehaviour
 
     void Update()
     {
+        turnOffCoolDown = playerUpgrades.GetPowerUp();
+
+        if (turnOffCoolDown)
+        {
+            currentCoolDownValue = 0;
+
+            backgroundColor.a = 0;
+            outerLayerColor.a = 0;
+            fillColor.a = 0;
+
+            sliderBackgroundImage.color = backgroundColor;
+            outerLayerImage.color = outerLayerColor;
+            sliderFillImage.color = fillColor;
+
+            return;
+        }
+
         gameStarted = gameManager.GetGameStarted();
         if (!gameStarted || PlayerPrefs.HasKey("NoCoolDown")) { return; }
 
@@ -73,7 +93,7 @@ public class PlayerCoolDown : MonoBehaviour
         FadeSlider();
         ApplyColors();
 
-        if (Input.GetKey(KeyCode.Space) && !isForceRecharing)
+        if (playerShooting.GetIsShooting() && !isForceRecharing)
         {
             StopCoolDown();
         }
@@ -81,7 +101,7 @@ public class PlayerCoolDown : MonoBehaviour
 
     public void AddForEveryBullet()
     {
-        if (PlayerPrefs.HasKey("NoCoolDown")) { return; }
+        if (PlayerPrefs.HasKey("NoCoolDown") || turnOffCoolDown) { return; }
 
         if (playerUpgrades.GetPowerUp())
         {

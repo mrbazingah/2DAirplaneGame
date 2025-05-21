@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerUpgrades : MonoBehaviour
 {
@@ -10,9 +11,12 @@ public class PlayerUpgrades : MonoBehaviour
     [SerializeField] float timeBetweenBlinks;
     [Header("PowerUp")]
     [SerializeField] float powerUpDuration;
+    [Header("Timers")]
+    [SerializeField] Image powerUpTimerImage;
+    [SerializeField] Image shieldTimerImage;
 
     float powerUpDurationAtStart;
-    float sheildDurationAtStart;
+    float shieldDurationAtStart;
     float timeBetweenBlinksAtStart;
     bool hasPowerUp;
     bool isShielded;
@@ -39,7 +43,7 @@ public class PlayerUpgrades : MonoBehaviour
     {
         powerUpDurationAtStart = powerUpDuration;
         powerUpDuration = 0;
-        sheildDurationAtStart = shieldDuration;
+        shieldDurationAtStart = shieldDuration;
         shieldDuration = 0;
 
         timeBetweenBlinksAtStart = timeBetweenBlinks;
@@ -67,6 +71,7 @@ public class PlayerUpgrades : MonoBehaviour
 
         PowerUpEffect();
         ShieldEffect();
+        HandleTimers();
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -98,7 +103,7 @@ public class PlayerUpgrades : MonoBehaviour
         }
         else if (other.CompareTag("Shield"))
         {
-            shieldDuration = sheildDurationAtStart;
+            shieldDuration = shieldDurationAtStart;
             audioManager?.PlayItemPickupSFX();
             Destroy(other.gameObject);
         }
@@ -119,7 +124,6 @@ public class PlayerUpgrades : MonoBehaviour
             isShielded = true;
 
             shieldDuration -= Time.deltaTime;
-            mySpriteRenderer.color = shieldColor;
         }
         else if (shieldDuration < 0 && !isShieldedDebug)
         {
@@ -129,17 +133,20 @@ public class PlayerUpgrades : MonoBehaviour
         }
 
         if (isShielded && shieldDuration <= blinkDelay)
-        {
+        { 
             if (timeBetweenBlinks > 0)
             {
                 timeBetweenBlinks -= Time.deltaTime;
-                mySpriteRenderer.color = shieldColor;
             }
             else if (timeBetweenBlinks < 0)
             {
                 timeBetweenBlinks = timeBetweenBlinksAtStart;
-                mySpriteRenderer.color = normalColor;
+                mySpriteRenderer.color = mySpriteRenderer.color == normalColor? shieldColor : normalColor;
             }
+        }
+        else if (isShielded)
+        {
+            mySpriteRenderer.color = shieldColor;
         }
     }
         
@@ -156,9 +163,34 @@ public class PlayerUpgrades : MonoBehaviour
             hasPowerUp = true;
             powerUpDuration -= Time.deltaTime;
         }
-        else if (powerUpDuration < 0)
+        else if (powerUpDuration <= 0)
         {
             hasPowerUp = false;
+        }
+    }
+
+    void HandleTimers()
+    {
+        if (powerUpDuration > 0)
+        {
+            powerUpTimerImage.fillAmount = powerUpDuration / powerUpDurationAtStart;
+            powerUpTimerImage.gameObject.SetActive(true);
+        }
+        else if (powerUpDuration <= 0)
+        {
+            powerUpTimerImage.fillAmount = 0;
+            powerUpTimerImage.gameObject.SetActive(false);
+        }
+
+        if (shieldDuration > 0)
+        {
+            shieldTimerImage.fillAmount = shieldDuration / shieldDurationAtStart;
+            shieldTimerImage.gameObject.SetActive(true);
+        }
+        else if (shieldDuration <= 0)
+        {
+            shieldTimerImage.fillAmount = 0;
+            shieldTimerImage.gameObject.SetActive(false);
         }
     }
 
