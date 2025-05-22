@@ -238,6 +238,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
+--- !u!114 &287106363 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7995642468692546226, guid: 555b9424b10f780469c19ca1447d8a0d, type: 3}
+  m_PrefabInstance: {fileID: 287106362}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fe479d3d8c05e041bddf232cba6aacb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &290094525
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -338,7 +349,6 @@ GameObject:
   - component: {fileID: 314124362}
   - component: {fileID: 314124361}
   - component: {fileID: 314124360}
-  - component: {fileID: 314124363}
   m_Layer: 5
   m_Name: MainMenuButton
   m_TagString: Untagged
@@ -411,7 +421,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 314124363}
+      - m_Target: {fileID: 287106363}
         m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
         m_MethodName: LoadDynaimcScene
         m_Mode: 5
@@ -461,18 +471,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 314124358}
   m_CullTransparentMesh: 1
---- !u!114 &314124363
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 314124358}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fe479d3d8c05e041bddf232cba6aacb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &321970125
 GameObject:
   m_ObjectHideFlags: 0

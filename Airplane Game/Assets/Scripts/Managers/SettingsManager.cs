@@ -29,7 +29,7 @@ public class SettingsManager : MonoBehaviour
     {
         LoadSavedGamemode();
 
-        if (PlayerPrefs.HasKey("Main") && PlayerPrefs.HasKey("Music") && PlayerPrefs.HasKey("SFX"))
+        if (PlayerPrefs.HasKey("Main") || PlayerPrefs.HasKey("Music") || PlayerPrefs.HasKey("SFX"))
         {
             LoadSavedVolumes();
         }
