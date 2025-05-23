@@ -224,3 +224,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   transitionSpeed: 1
   fadeImage: {fileID: 1398077970}
+  destroyDelay: 0.3

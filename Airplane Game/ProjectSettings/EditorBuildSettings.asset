@@ -30,13 +30,13 @@ EditorBuildSettings:
     path: Assets/Scenes/Menu/GameOver/BossBattleGameOver.unity
     guid: fdf6f5afa8b7ee543af7a4781cc183cd
   - enabled: 1
-    path: Assets/Scenes/Menu/Win.unity
+    path: Assets/Scenes/Menu/GameOver/Win.unity
     guid: 4cd4bc3c28fc03448bd9e6692dd82328
   - enabled: 1
-    path: Assets/Scenes/Menu/Settings.unity
+    path: Assets/Scenes/Menu/Settings/Settings.unity
     guid: ec51e1077abdd4c4fb5e9545d4f923bc
   - enabled: 1
-    path: Assets/Scenes/Menu/CheatSettings.unity
+    path: Assets/Scenes/Menu/Settings/CheatSettings.unity
     guid: ec8a1e53e58da7d4bb4b6d5c8eebe48c
   - enabled: 1
     path: Assets/Scenes/Easter Egg/EasterEgg.unity

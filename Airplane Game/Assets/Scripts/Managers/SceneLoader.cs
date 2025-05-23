@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -6,6 +7,7 @@ public class SceneLoader : MonoBehaviour
 {
     [SerializeField] float transitionSpeed = 1f;
     [SerializeField] Image fadeImage;
+    [SerializeField] float destroyDelay = 0.3f;
 
     Color fadeImageColor = Color.black;
     bool startTransition;  
@@ -13,6 +15,12 @@ public class SceneLoader : MonoBehaviour
     string sceneName;
 
     AudioManager audioManager;
+    GameManager gameManager;
+
+    void Awake()
+    {
+        gameManager = FindObjectOfType<GameManager>();
+    }
 
     void Start()
     {
@@ -40,23 +48,22 @@ public class SceneLoader : MonoBehaviour
 
     void Update()
     {
-        ClosingTrasition();
+        ClosingTransition();
         OpeningTransition();
     }
 
-    void ClosingTrasition()
+    void ClosingTransition()
     {
         if (!startTransition) return;
 
-        Debug.Log("Closing transition started");
-
         if (fadeImageColor.a < 1)
         {
-            fadeImageColor.a += transitionSpeed * Time.deltaTime;
+            fadeImageColor.a += transitionSpeed * Time.unscaledDeltaTime;
             fadeImage.color = fadeImageColor;
         }
         else
         {
+            gameManager?.SetTimeScale(1f);
             SceneManager.LoadScene(sceneName);
         }
     }
@@ -79,6 +86,13 @@ public class SceneLoader : MonoBehaviour
 
     public void DestroyAudioManager()
     {
+        StartCoroutine(DestroyAudioSourceDelay());
+    }
+
+    IEnumerator DestroyAudioSourceDelay()
+    {
+        yield return new WaitForSeconds(destroyDelay);
+
         audioManager = FindObjectOfType<AudioManager>();
         audioManager?.DestroyOnLoad();
     }

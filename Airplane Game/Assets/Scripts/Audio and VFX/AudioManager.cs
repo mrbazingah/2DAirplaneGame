@@ -59,6 +59,20 @@ public class AudioManager : MonoBehaviour
 
     public void GetVolume()
     {
+        if (musicAudioSource == null)
+        {
+            musicAudioSource = GameObject.Find("Music").GetComponent<AudioSource>();
+        }
+        if (countdownAudioSource == null)
+        {
+            countdownAudioSource = GameObject.Find("Countdown").GetComponent<AudioSource>();
+        }
+        if (SFXAudioSource == null)
+        {
+            SFXAudioSource = GameObject.Find("SFX").GetComponent<AudioSource>();
+        }
+
+
         musicVolume = PlayerPrefs.GetFloat("Music");
         musicAudioSource.volume = musicVolume;
 
@@ -69,6 +83,8 @@ public class AudioManager : MonoBehaviour
 
     void Update()
     {
+        if (musicAudioSource == null || SFXAudioSource == null || countdownAudioSource == null) return;
+
         if (gameManager != null)
         {
             gameStarted = gameManager.GetGameStarted();

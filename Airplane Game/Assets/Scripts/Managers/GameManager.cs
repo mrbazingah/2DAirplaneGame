@@ -199,6 +199,11 @@ public class GameManager : MonoBehaviour
         timerManager?.StopTimer();
     }
 
+    public void SetTimeScale(float newTimeScale)
+    {
+        timeScale = newTimeScale;
+    }
+
     public bool GetPauseMenuIsActive()
     {
         return pauseMenuIsActive;
@@ -306,7 +311,6 @@ public class GameManager : MonoBehaviour
             bossSequenceStarted = false;
         }
     }
-
 
     IEnumerator StartBossDelay()
     {
