@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Interactions;
 
 public class PlayerShooting : MonoBehaviour
 {
@@ -18,8 +17,10 @@ public class PlayerShooting : MonoBehaviour
     bool isShooting;
     bool hasPowerUp;
     bool isRecharging;
+    bool isFireHeld; 
 
     float currentShootDelay;
+    float lastShootTime;
 
     bool gameStarted;
 
@@ -34,7 +35,7 @@ public class PlayerShooting : MonoBehaviour
         gameManager = FindObjectOfType<GameManager>();
         playerUpgrades = FindObjectOfType<PlayerUpgrades>();
         audioManager = FindObjectOfType<AudioManager>();
-        coolDown = FindObjectOfType<PlayerCoolDown>();  
+        coolDown = FindObjectOfType<PlayerCoolDown>();
     }
 
     void Update()
@@ -44,41 +45,40 @@ public class PlayerShooting : MonoBehaviour
         if (!gameStarted) { return; }
 
         CheckPowerUp();
-        HandleShoot();
-    }
 
-    void HandleShoot()
-    {
-        if (!isShooting && !isRecharging && (Input.GetKey(KeyCode.Space) || Input.GetMouseButton(0)))
+        if (isFireHeld && !isShooting && !isRecharging && Time.time - lastShootTime >= currentShootDelay)
         {
             StartCoroutine(Shoot());
-            audioManager?.PlayPlayerShootingSFX();
+        }
+    }
+
+    void OnFire(InputValue value)
+    {
+        isFireHeld = value.isPressed;
+
+        if (value.isPressed && !isShooting && !isRecharging && Time.time - lastShootTime >= currentShootDelay)
+        {
+            StartCoroutine(Shoot());
         }
     }
 
     void CheckPowerUp()
     {
         hasPowerUp = playerUpgrades.GetPowerUp();
-        if (hasPowerUp)
-        {
-            currentShootDelay = powerUpShootDelay;
-        }
-        else
-        {
-            currentShootDelay = shootDelay;
-        }
+        currentShootDelay = hasPowerUp ? powerUpShootDelay : shootDelay;
     }
 
     IEnumerator Shoot()
     {
         isShooting = true;
+        lastShootTime = Time.time;
 
         if (!hasPowerUp)
         {
             GameObject spawned = Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
             spawned.transform.SetParent(GameObject.Find("Bullets").transform);
         }
-        else if (hasPowerUp)
+        else
         {
             GameObject spawned1 = Instantiate(bulletPrefab, powerUpShootTransform1.position, transform.rotation);
             GameObject spawned2 = Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
@@ -87,6 +87,7 @@ public class PlayerShooting : MonoBehaviour
             spawned2.transform.SetParent(GameObject.Find("Bullets").transform);
         }
 
+        audioManager?.PlayPlayerShootingSFX();
         coolDown.AddForEveryBullet();
 
         yield return new WaitForSeconds(currentShootDelay);
