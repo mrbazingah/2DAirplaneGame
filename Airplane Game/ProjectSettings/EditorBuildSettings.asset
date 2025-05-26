@@ -36,6 +36,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Menu/Settings/Settings.unity
     guid: ec51e1077abdd4c4fb5e9545d4f923bc
   - enabled: 1
+    path: Assets/Scenes/Menu/Settings/KeyBindSettings.unity
+    guid: 57085666e1dc14a43bb9ee1512891824
+  - enabled: 1
     path: Assets/Scenes/Menu/Settings/CheatSettings.unity
     guid: ec8a1e53e58da7d4bb4b6d5c8eebe48c
   - enabled: 1

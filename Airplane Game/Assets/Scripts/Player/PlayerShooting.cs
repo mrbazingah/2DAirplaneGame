@@ -9,6 +9,7 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] float shootDelay;
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] Transform playerShootTransform;
+
     [Header("Power Up")]
     [SerializeField] float powerUpShootDelay;
     [SerializeField] Transform powerUpShootTransform1;
@@ -17,12 +18,14 @@ public class PlayerShooting : MonoBehaviour
     bool isShooting;
     bool hasPowerUp;
     bool isRecharging;
-    bool isFireHeld; 
+    bool isFireHeld;
 
     float currentShootDelay;
     float lastShootTime;
 
     bool gameStarted;
+
+    Coroutine shootingCoroutine;
 
     GameManager gameManager;
     PlayerUpgrades playerUpgrades;
@@ -40,25 +43,27 @@ public class PlayerShooting : MonoBehaviour
 
     void Update()
     {
-        isRecharging = coolDown.GetIsRecharging();
         gameStarted = gameManager.GetGameStarted();
-        if (!gameStarted) { return; }
+        isRecharging = coolDown.GetIsRecharging();
+
+        if (!gameStarted) return;
 
         CheckPowerUp();
-
-        if (isFireHeld && !isShooting && !isRecharging && Time.time - lastShootTime >= currentShootDelay)
-        {
-            StartCoroutine(Shoot());
-        }
     }
 
     void OnFire(InputValue value)
     {
         isFireHeld = value.isPressed;
 
-        if (value.isPressed && !isShooting && !isRecharging && Time.time - lastShootTime >= currentShootDelay)
+        if (isFireHeld && shootingCoroutine == null && !isRecharging)
         {
-            StartCoroutine(Shoot());
+            shootingCoroutine = StartCoroutine(ContinuousShoot());
+        }
+        else if (!isFireHeld && shootingCoroutine != null)
+        {
+            StopCoroutine(shootingCoroutine);
+            shootingCoroutine = null;
+            isShooting = false;
         }
     }
 
@@ -68,31 +73,43 @@ public class PlayerShooting : MonoBehaviour
         currentShootDelay = hasPowerUp ? powerUpShootDelay : shootDelay;
     }
 
-    IEnumerator Shoot()
+    IEnumerator ContinuousShoot()
     {
-        isShooting = true;
-        lastShootTime = Time.time;
-
-        if (!hasPowerUp)
+        while (isFireHeld && !isRecharging)
         {
-            GameObject spawned = Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
-            spawned.transform.SetParent(GameObject.Find("Bullets").transform);
+            if (!isShooting)
+            {
+                isShooting = true;
+                lastShootTime = Time.time;
+
+                // Shoot
+                if (!hasPowerUp)
+                {
+                    GameObject spawned = Instantiate(bulletPrefab, playerShootTransform.position, transform.rotation);
+                    spawned.transform.SetParent(GameObject.Find("Bullets").transform);
+                }
+                else
+                {
+                    GameObject spawned1 = Instantiate(bulletPrefab, powerUpShootTransform1.position, transform.rotation);
+                    GameObject spawned2 = Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
+                    spawned1.transform.SetParent(GameObject.Find("Bullets").transform);
+                    spawned2.transform.SetParent(GameObject.Find("Bullets").transform);
+                }
+
+                audioManager?.PlayPlayerShootingSFX();
+                coolDown.AddForEveryBullet();
+
+                yield return new WaitForSeconds(currentShootDelay);
+                isShooting = false;
+            }
+            else
+            {
+                yield return null; 
+            }
         }
-        else
-        {
-            GameObject spawned1 = Instantiate(bulletPrefab, powerUpShootTransform1.position, transform.rotation);
-            GameObject spawned2 = Instantiate(bulletPrefab, powerUpShootTransform2.position, transform.rotation);
-
-            spawned1.transform.SetParent(GameObject.Find("Bullets").transform);
-            spawned2.transform.SetParent(GameObject.Find("Bullets").transform);
-        }
-
-        audioManager?.PlayPlayerShootingSFX();
-        coolDown.AddForEveryBullet();
-
-        yield return new WaitForSeconds(currentShootDelay);
 
         isShooting = false;
+        shootingCoroutine = null;
     }
 
     public bool GetIsShooting()
