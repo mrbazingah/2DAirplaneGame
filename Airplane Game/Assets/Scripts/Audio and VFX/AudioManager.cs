@@ -24,6 +24,7 @@ public class AudioManager : MonoBehaviour
     [Space]
     [SerializeField] float countdownSFXDelay;
     [SerializeField] float countdownSFXDuration;
+    [SerializeField] float defaultVolume;
 
     bool gameStarted;
     bool countingDown;
@@ -59,12 +60,22 @@ public class AudioManager : MonoBehaviour
 
     public void GetVolume()
     {
-        musicVolume = PlayerPrefs.GetFloat("Music");
-        musicAudioSource.volume = musicVolume;
+        if (PlayerPrefs.HasKey("Music"))
+        {
+            musicVolume = PlayerPrefs.GetFloat("Music");
+            musicAudioSource.volume = musicVolume;
 
-        SFXVolume = PlayerPrefs.GetFloat("SFX");
-        SFXAudioSource.volume = SFXVolume;
-        countdownAudioSource.volume = SFXVolume;
+            SFXVolume = PlayerPrefs.GetFloat("SFX");
+            SFXAudioSource.volume = SFXVolume;
+            countdownAudioSource.volume = SFXVolume;
+        }
+        else
+        {
+            musicVolume = defaultVolume;
+            SFXVolume = defaultVolume;
+            PlayerPrefs.SetFloat("Music", musicVolume);
+            PlayerPrefs.SetFloat("SFX", SFXVolume);
+        }
     }
 
     void Update()

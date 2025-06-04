@@ -44,3 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba805ab323aa49449937affb799e43a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  audioManagerPrefab: {fileID: 8843491829731658527, guid: a40cb633b9e8468499dbd00ae70a4b8a, type: 3}
