@@ -60,6 +60,12 @@ public class AudioManager : MonoBehaviour
 
     public void GetVolume()
     {
+        if (musicAudioSource == null || SFXAudioSource == null)
+        {
+            musicAudioSource = GameObject.Find("Music").GetComponent<AudioSource>();
+            SFXAudioSource = GameObject.Find("SFX").GetComponent<AudioSource>();
+        }
+
         if (PlayerPrefs.HasKey("Music"))
         {
             musicVolume = PlayerPrefs.GetFloat("Music");
@@ -122,10 +128,29 @@ public class AudioManager : MonoBehaviour
             }
         }
 
-        PlayMusic();
+        CheckMusic();
     }
 
     #region Music
+    void CheckMusic()
+    {
+        if (musicAudioSource.isPlaying)
+        {
+            if ((SceneManager.GetActiveScene().name == "BossBattle" || SceneManager.GetActiveScene().name == "EasterEgg") && musicAudioSource.clip != bossMusic)
+            {
+                musicAudioSource.Stop();
+                Debug.Log("Stopping boss music");
+            }
+            else if (SceneManager.GetActiveScene().name == "MainGame" && musicAudioSource.clip != mainMusic)
+            {
+                musicAudioSource.Stop();
+                Debug.Log("Stopping main music");
+            }
+        }
+
+        PlayMusic();
+    }
+    
     void PlayMusic()
     {
         if (!musicAudioSource.isPlaying)
@@ -137,10 +162,12 @@ public class AudioManager : MonoBehaviour
             else if (SceneManager.GetActiveScene().name == "MainGame")
             {
                 PlayMainMusic();
+                Debug.Log("Playing main music");
             }
             else
             {
                 PlayMenuMusic();
+                Debug.Log("Playing menu music");
             }
         }
     }
@@ -220,6 +247,10 @@ public class AudioManager : MonoBehaviour
 
     public void DestroyOnLoad()
     {
+        musicAudioSource?.Stop();
+        SFXAudioSource?.Stop();
+        countdownAudioSource?.Stop();
+
         gameObject.SetActive(false);
         Destroy(gameObject);
     }
