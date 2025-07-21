@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections.Generic;
 
 public class InputRebindForMove : MonoBehaviour
 {
@@ -40,73 +41,164 @@ public class InputRebindForMove : MonoBehaviour
     [SerializeField] string listeningText = "Press any key...";
 
     private InputAction moveAction;
+    private InputActionRebindingExtensions.RebindingOperation currentRebindOperation;
 
-    // Binding indexes for WASD and Arrow keys in the Move action bindings
-    private readonly int bindingIndexUpW = 1;
-    private readonly int bindingIndexUpArrow = 2;
-    private readonly int bindingIndexDownS = 3;
-    private readonly int bindingIndexDownArrow = 4;
-    private readonly int bindingIndexLeftA = 5;
-    private readonly int bindingIndexLeftArrow = 6;
-    private readonly int bindingIndexRightD = 7;
-    private readonly int bindingIndexRightArrow = 8;
+    // Dynamic binding mapping - will be populated at runtime
+    private Dictionary<string, int> bindingIndices = new Dictionary<string, int>();
 
     void Awake()
     {
-        moveAction = inputActions.FindActionMap(actionMapName).FindAction(actionName);
+        if (inputActions == null)
+        {
+            Debug.LogError("InputActionAsset is null!");
+            return;
+        }
 
+        var actionMap = inputActions.FindActionMap(actionMapName);
+        if (actionMap == null)
+        {
+            Debug.LogError($"Action map '{actionMapName}' not found!");
+            return;
+        }
+
+        moveAction = actionMap.FindAction(actionName);
         if (moveAction == null)
         {
             Debug.LogError($"Action '{actionName}' not found in map '{actionMapName}'.");
             return;
         }
 
-        moveAction.Enable();
-
         LoadRebinds();
+        PopulateBindingIndices();
         UpdateAllButtonLabels();
-
-        upWButton.onClick.AddListener(() => StartRebind(bindingIndexUpW, upWButton, upWButtonText));
-        upArrowButton.onClick.AddListener(() => StartRebind(bindingIndexUpArrow, upArrowButton, upArrowButtonText));
-        downSButton.onClick.AddListener(() => StartRebind(bindingIndexDownS, downSButton, downSButtonText));
-        downArrowButton.onClick.AddListener(() => StartRebind(bindingIndexDownArrow, downArrowButton, downArrowButtonText));
-        leftAButton.onClick.AddListener(() => StartRebind(bindingIndexLeftA, leftAButton, leftAButtonText));
-        leftArrowButton.onClick.AddListener(() => StartRebind(bindingIndexLeftArrow, leftArrowButton, leftArrowButtonText));
-        rightDButton.onClick.AddListener(() => StartRebind(bindingIndexRightD, rightDButton, rightDButtonText));
-        rightArrowButton.onClick.AddListener(() => StartRebind(bindingIndexRightArrow, rightArrowButton, rightArrowButtonText));
+        SetupButtonListeners();
     }
 
-    void StartRebind(int bindingIndex, Button button, TMP_Text buttonText)
+    void OnEnable()
     {
+        if (moveAction != null)
+            moveAction.Enable();
+    }
+
+    void OnDisable()
+    {
+        if (currentRebindOperation != null)
+        {
+            currentRebindOperation.Cancel();
+            currentRebindOperation.Dispose();
+            currentRebindOperation = null;
+        }
+
+        if (moveAction != null)
+            moveAction.Disable();
+    }
+
+    void PopulateBindingIndices()
+    {
+        bindingIndices.Clear();
+
+        for (int i = 0; i < moveAction.bindings.Count; i++)
+        {
+            var binding = moveAction.bindings[i];
+
+            // Skip composite bindings (they have no path)
+            if (binding.isComposite)
+                continue;
+
+            // Map based on binding names or paths
+            if (binding.name == "up" || binding.path.Contains("w"))
+                bindingIndices["upW"] = i;
+            else if (binding.name == "up" || binding.path.Contains("upArrow"))
+                bindingIndices["upArrow"] = i;
+            else if (binding.name == "down" || binding.path.Contains("s"))
+                bindingIndices["downS"] = i;
+            else if (binding.name == "down" || binding.path.Contains("downArrow"))
+                bindingIndices["downArrow"] = i;
+            else if (binding.name == "left" || binding.path.Contains("a"))
+                bindingIndices["leftA"] = i;
+            else if (binding.name == "left" || binding.path.Contains("leftArrow"))
+                bindingIndices["leftArrow"] = i;
+            else if (binding.name == "right" || binding.path.Contains("d"))
+                bindingIndices["rightD"] = i;
+            else if (binding.name == "right" || binding.path.Contains("rightArrow"))
+                bindingIndices["rightArrow"] = i;
+        }
+
+        // Debug output to help you verify the mapping
+        Debug.Log("Binding indices found:");
+        foreach (var kvp in bindingIndices)
+        {
+            Debug.Log($"{kvp.Key}: {kvp.Value} - {moveAction.bindings[kvp.Value].effectivePath}");
+        }
+    }
+
+    void SetupButtonListeners()
+    {
+        if (upWButton != null)
+            upWButton.onClick.AddListener(() => StartRebind("upW", upWButton, upWButtonText));
+        if (upArrowButton != null)
+            upArrowButton.onClick.AddListener(() => StartRebind("upArrow", upArrowButton, upArrowButtonText));
+        if (downSButton != null)
+            downSButton.onClick.AddListener(() => StartRebind("downS", downSButton, downSButtonText));
+        if (downArrowButton != null)
+            downArrowButton.onClick.AddListener(() => StartRebind("downArrow", downArrowButton, downArrowButtonText));
+        if (leftAButton != null)
+            leftAButton.onClick.AddListener(() => StartRebind("leftA", leftAButton, leftAButtonText));
+        if (leftArrowButton != null)
+            leftArrowButton.onClick.AddListener(() => StartRebind("leftArrow", leftArrowButton, leftArrowButtonText));
+        if (rightDButton != null)
+            rightDButton.onClick.AddListener(() => StartRebind("rightD", rightDButton, rightDButtonText));
+        if (rightArrowButton != null)
+            rightArrowButton.onClick.AddListener(() => StartRebind("rightArrow", rightArrowButton, rightArrowButtonText));
+    }
+
+    void StartRebind(string bindingKey, Button button, TMP_Text buttonText)
+    {
+        if (!bindingIndices.ContainsKey(bindingKey))
+        {
+            Debug.LogError($"Binding key '{bindingKey}' not found in indices.");
+            return;
+        }
+
+        int bindingIndex = bindingIndices[bindingKey];
+
         if (bindingIndex >= moveAction.bindings.Count)
         {
             Debug.LogError("Binding index out of range.");
             return;
         }
 
+        // Cancel any existing rebind operation
+        if (currentRebindOperation != null)
+        {
+            currentRebindOperation.Cancel();
+            currentRebindOperation.Dispose();
+        }
+
         buttonText.text = listeningText;
         button.interactable = false;
 
-        moveAction.Disable();
-
-        moveAction.PerformInteractiveRebinding(bindingIndex)
+        // Don't disable the entire action, just the specific binding
+        currentRebindOperation = moveAction.PerformInteractiveRebinding(bindingIndex)
             .WithCancelingThrough("<Keyboard>/escape")
             .WithControlsExcluding("<Mouse>/leftButton")
+            .WithControlsExcluding("<Mouse>/rightButton")
+            .WithControlsExcluding("<Mouse>/middleButton")
             .OnComplete(operation =>
             {
-                // Check for duplicate bindings here
-                var newPath = moveAction.bindings[bindingIndex].overridePath;
-                if (string.IsNullOrEmpty(newPath))
-                    newPath = moveAction.bindings[bindingIndex].path;
+                var newBinding = moveAction.bindings[bindingIndex];
+                string newPath = newBinding.effectivePath;
 
-                if (IsBindingDuplicate(newPath, moveAction, bindingIndex))
+                if (IsBindingDuplicate(newPath, bindingIndex))
                 {
                     Debug.LogWarning($"Key {newPath} is already bound to another action. Rebind cancelled.");
 
-                    // Remove this override because of duplicate
+                    // Remove the duplicate binding
                     moveAction.RemoveBindingOverride(bindingIndex);
 
-                    UpdateButtonLabel(bindingIndex, buttonText);
+                    // Show error message to user (you might want to add a UI element for this)
+                    buttonText.text = "Duplicate!";
+                    StartCoroutine(ResetButtonTextAfterDelay(buttonText, bindingIndex, 1f));
                 }
                 else
                 {
@@ -114,57 +206,117 @@ public class InputRebindForMove : MonoBehaviour
                     UpdateButtonLabel(bindingIndex, buttonText);
                 }
 
-                operation.Dispose();
-                moveAction.Enable();
+                CleanupRebindOperation(operation);
                 button.interactable = true;
             })
             .OnCancel(operation =>
             {
-                operation.Dispose();
-                moveAction.Enable();
+                CleanupRebindOperation(operation);
                 UpdateButtonLabel(bindingIndex, buttonText);
                 button.interactable = true;
             })
             .Start();
     }
 
-    bool IsBindingDuplicate(string newBindingPath, InputAction currentAction, int currentBindingIndex)
+    void CleanupRebindOperation(InputActionRebindingExtensions.RebindingOperation operation)
     {
-        // Check all bindings in the whole InputActionAsset
-        foreach (var map in inputActions.actionMaps)
+        if (operation != null)
         {
-            foreach (var action in map.actions)
+            operation.Dispose();
+            if (currentRebindOperation == operation)
+                currentRebindOperation = null;
+        }
+    }
+
+    System.Collections.IEnumerator ResetButtonTextAfterDelay(TMP_Text buttonText, int bindingIndex, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        UpdateButtonLabel(bindingIndex, buttonText);
+    }
+
+    bool IsBindingDuplicate(string newBindingPath, int currentBindingIndex)
+    {
+        if (string.IsNullOrEmpty(newBindingPath))
+            return false;
+
+        // Check all bindings in the current action
+        for (int i = 0; i < moveAction.bindings.Count; i++)
+        {
+            if (i == currentBindingIndex)
+                continue;
+
+            var binding = moveAction.bindings[i];
+            if (binding.isComposite)
+                continue;
+
+            string existingPath = binding.effectivePath;
+
+            // Normalize paths for comparison
+            if (NormalizeBindingPath(existingPath) == NormalizeBindingPath(newBindingPath))
             {
-                for (int i = 0; i < action.bindings.Count; i++)
+                return true;
+            }
+        }
+
+        // Also check other actions in the same action map for conflicts
+        var actionMap = inputActions.FindActionMap(actionMapName);
+        foreach (var action in actionMap.actions)
+        {
+            if (action == moveAction)
+                continue;
+
+            for (int i = 0; i < action.bindings.Count; i++)
+            {
+                var binding = action.bindings[i];
+                if (binding.isComposite)
+                    continue;
+
+                string existingPath = binding.effectivePath;
+
+                if (NormalizeBindingPath(existingPath) == NormalizeBindingPath(newBindingPath))
                 {
-                    // Skip the binding we are rebinding now
-                    if (action == currentAction && i == currentBindingIndex)
-                        continue;
-
-                    string effectivePath = action.bindings[i].effectivePath;
-
-                    // Compare paths exactly
-                    if (!string.IsNullOrEmpty(effectivePath) &&
-                        effectivePath == newBindingPath)
-                    {
-                        return true;
-                    }
+                    Debug.LogWarning($"Binding conflicts with {action.name} action");
+                    return true;
                 }
             }
         }
+
         return false;
+    }
+
+    string NormalizeBindingPath(string path)
+    {
+        if (string.IsNullOrEmpty(path))
+            return string.Empty;
+
+        // Remove device prefixes and normalize
+        return path.Replace("<Keyboard>/", "").Replace("<Mouse>/", "").ToLower();
     }
 
     void UpdateAllButtonLabels()
     {
-        UpdateButtonLabel(bindingIndexUpW, upWButtonText);
-        UpdateButtonLabel(bindingIndexUpArrow, upArrowButtonText);
-        UpdateButtonLabel(bindingIndexDownS, downSButtonText);
-        UpdateButtonLabel(bindingIndexDownArrow, downArrowButtonText);
-        UpdateButtonLabel(bindingIndexLeftA, leftAButtonText);
-        UpdateButtonLabel(bindingIndexLeftArrow, leftArrowButtonText);
-        UpdateButtonLabel(bindingIndexRightD, rightDButtonText);
-        UpdateButtonLabel(bindingIndexRightArrow, rightArrowButtonText);
+        foreach (var kvp in bindingIndices)
+        {
+            TMP_Text textComponent = GetTextComponentForKey(kvp.Key);
+            if (textComponent != null)
+                UpdateButtonLabel(kvp.Value, textComponent);
+        }
+    }
+
+    TMP_Text GetTextComponentForKey(string key)
+    {
+        return key switch
+        {
+            "upW" => upWButtonText,
+            "upArrow" => upArrowButtonText,
+            "downS" => downSButtonText,
+            "downArrow" => downArrowButtonText,
+            "leftA" => leftAButtonText,
+            "leftArrow" => leftArrowButtonText,
+            "rightD" => rightDButtonText,
+            "rightArrow" => rightArrowButtonText,
+            _ => null
+        };
     }
 
     void UpdateButtonLabel(int bindingIndex, TMP_Text buttonText)
@@ -187,6 +339,7 @@ public class InputRebindForMove : MonoBehaviour
     {
         string rebindsJson = inputActions.SaveBindingOverridesAsJson();
         PlayerPrefs.SetString("move_rebinds", rebindsJson);
+        PlayerPrefs.Save();
     }
 
     void LoadRebinds()
@@ -198,16 +351,27 @@ public class InputRebindForMove : MonoBehaviour
         }
     }
 
-    public void ResetBinding(int bindingIndex, TMP_Text buttonText)
+    public void ResetBinding(string bindingKey)
     {
-        if (bindingIndex >= moveAction.bindings.Count)
+        if (!bindingIndices.ContainsKey(bindingKey))
         {
-            Debug.LogError("Binding index out of range.");
+            Debug.LogError($"Binding key '{bindingKey}' not found.");
             return;
         }
 
+        int bindingIndex = bindingIndices[bindingKey];
         moveAction.RemoveBindingOverride(bindingIndex);
         SaveRebinds();
-        UpdateButtonLabel(bindingIndex, buttonText);
+
+        TMP_Text textComponent = GetTextComponentForKey(bindingKey);
+        if (textComponent != null)
+            UpdateButtonLabel(bindingIndex, textComponent);
+    }
+
+    public void ResetAllBindings()
+    {
+        moveAction.RemoveAllBindingOverrides();
+        SaveRebinds();
+        UpdateAllButtonLabels();
     }
 }

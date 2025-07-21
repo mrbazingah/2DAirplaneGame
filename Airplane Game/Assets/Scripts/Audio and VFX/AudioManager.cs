@@ -139,12 +139,14 @@ public class AudioManager : MonoBehaviour
             if ((SceneManager.GetActiveScene().name == "BossBattle" || SceneManager.GetActiveScene().name == "EasterEgg") && musicAudioSource.clip != bossMusic)
             {
                 musicAudioSource.Stop();
-                Debug.Log("Stopping boss music");
             }
             else if (SceneManager.GetActiveScene().name == "MainGame" && musicAudioSource.clip != mainMusic)
             {
                 musicAudioSource.Stop();
-                Debug.Log("Stopping main music");
+            }
+            else if (SceneManager.GetActiveScene().name != "BossBattle" && SceneManager.GetActiveScene().name != "EasterEgg" && SceneManager.GetActiveScene().name != "MainGame" && musicAudioSource.clip != menuMusic)
+            {
+                musicAudioSource.Stop();
             }
         }
 
@@ -162,12 +164,10 @@ public class AudioManager : MonoBehaviour
             else if (SceneManager.GetActiveScene().name == "MainGame")
             {
                 PlayMainMusic();
-                Debug.Log("Playing main music");
             }
             else
             {
                 PlayMenuMusic();
-                Debug.Log("Playing menu music");
             }
         }
     }
