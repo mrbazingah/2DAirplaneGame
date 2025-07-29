@@ -18,14 +18,14 @@ public class Enemy : MonoBehaviour
 
     GameManager gameManager;
     AudioManager audioManager;
-    VFXManager vFXManager;
+    VFXManager VFXManager;
     EnemySpawner spawner;
     #endregion
 
     void Awake()
     {
         gameManager = FindObjectOfType<GameManager>();
-        vFXManager = FindObjectOfType<VFXManager>();
+        VFXManager = FindObjectOfType<VFXManager>();
         audioManager = FindObjectOfType<AudioManager>();
         spawner = FindObjectOfType<EnemySpawner>();
     }
@@ -38,13 +38,10 @@ public class Enemy : MonoBehaviour
         transform.rotation = rot;
     }
 
-    void FixedUpdate()
+    void Update()
     {
         gameStarted = gameManager.GetGameStarted();
-        if (!gameStarted) 
-        {
-            return; 
-        }
+        if (!gameStarted) { return; }
 
         Shooting();
     }
@@ -68,7 +65,7 @@ public class Enemy : MonoBehaviour
     {
         if (other.CompareTag("Bullet"))
         {
-            vFXManager?.SpawnExplosion(transform.position);
+            VFXManager?.SpawnExplosion(transform.position);
             HandleRandomDrop();
             Destroy(other.gameObject);
             Destroy(gameObject);

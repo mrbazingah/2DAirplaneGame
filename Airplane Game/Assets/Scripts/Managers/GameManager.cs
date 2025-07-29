@@ -262,7 +262,7 @@ public class GameManager : MonoBehaviour
 
         CheckGamemodeStatus();
 
-        gameStarted = true;
+        //gameStarted = true;
     }
 
     void CheckGamemodeStatus()

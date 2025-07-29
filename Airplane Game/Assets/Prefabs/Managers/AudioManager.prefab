@@ -446,4 +446,4 @@ MonoBehaviour:
   itemPickupSFX: {fileID: 8300000, guid: 67a68c90eb646c245b9a937eea3bc54e, type: 3}
   countdownSFXDelay: 0.45
   countdownSFXDuration: 3.6
-  defaultVolume: 0.08
+  defaultVolume: 0.2

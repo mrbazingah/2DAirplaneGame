@@ -41,17 +41,24 @@ public class PlayerUpgrades : MonoBehaviour
 
     void Start()
     {
-        powerUpDurationAtStart = powerUpDuration;
-        powerUpDuration = 0;
-        shieldDurationAtStart = shieldDuration;
-        shieldDuration = 0;
-
         timeBetweenBlinksAtStart = timeBetweenBlinks;
-
         normalColor = mySpriteRenderer.color;
 
-        hasPowerUp = PlayerPrefs.HasKey("AlwaysPowerUp");
-        isShieldedDebug = PlayerPrefs.HasKey("AlwaysShielded") && !isShieldedDebug;
+        if (PlayerPrefs.HasKey("AlwaysShielded"))
+        {
+            isShieldedDebug = true;
+        }
+        else
+        {
+            powerUpDurationAtStart = powerUpDuration;
+            powerUpDuration = 0;
+        }
+
+        if (!PlayerPrefs.HasKey("AlwaysPowerUp"))
+        {
+            shieldDurationAtStart = shieldDuration;
+            shieldDuration = 0;
+        }
     }
 
     void Update()
@@ -123,7 +130,10 @@ public class PlayerUpgrades : MonoBehaviour
         {
             isShielded = true;
 
-            shieldDuration -= Time.deltaTime;
+            if (!isShieldedDebug)
+            {
+                shieldDuration -= Time.deltaTime;
+            }
         }
         else if (shieldDuration < 0 && !isShieldedDebug)
         {
@@ -132,7 +142,7 @@ public class PlayerUpgrades : MonoBehaviour
             isShielded = false;
         }
 
-        if (isShielded && shieldDuration <= blinkDelay)
+        if (isShielded && shieldDuration <= blinkDelay && !isShieldedDebug)
         { 
             if (timeBetweenBlinks > 0)
             {

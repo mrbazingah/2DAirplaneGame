@@ -51,6 +51,8 @@ public class PlayerCoolDown : MonoBehaviour
 
         coolDownSlider.maxValue = maxCoolDownValue;
         currentPassiveRechargeDelay = passiveRechargeDelay;
+
+        turnOffCoolDown = PlayerPrefs.HasKey("NoCoolDown");
     }
 
     void SetColors()
@@ -101,7 +103,7 @@ public class PlayerCoolDown : MonoBehaviour
 
     public void AddForEveryBullet()
     {
-        if (PlayerPrefs.HasKey("NoCoolDown") || turnOffCoolDown) { return; }
+        if (turnOffCoolDown) { return; }
 
         if (playerUpgrades.GetPowerUp())
         {

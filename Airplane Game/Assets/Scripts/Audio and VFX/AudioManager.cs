@@ -251,7 +251,10 @@ public class AudioManager : MonoBehaviour
         SFXAudioSource?.Stop();
         countdownAudioSource?.Stop();
 
+        FindObjectOfType<ButtonClick>()?.SetIsLoadingScene();
+
         gameObject.SetActive(false);
         Destroy(gameObject);
+        Destroy(this);
     }
 }
