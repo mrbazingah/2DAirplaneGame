@@ -24,7 +24,6 @@ public class MoveDown : MonoBehaviour
             if (!gameStarted)
             {
                 myRigidbody.velocity = Vector3.zero;
-                Debug.Log("Game not started, stopping movement.");
                 return;
             }
         }
