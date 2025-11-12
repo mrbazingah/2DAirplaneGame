@@ -204,6 +204,12 @@ public class PlayerUpgrades : MonoBehaviour
         }
     }
 
+    public void TurnOffTimers()
+    {
+        powerUpDuration = 0;
+        shieldDuration = 0;
+    }
+
     public bool GetPowerUp()
     {
         return hasPowerUp;
