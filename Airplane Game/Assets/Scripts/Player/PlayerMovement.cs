@@ -43,8 +43,6 @@ public class PlayerMovement : MonoBehaviour
         myRigidbody?.MovePosition(myRigidbody.position + moveInput * moveSpeed * Time.fixedDeltaTime);
     }
 
-
-
     void OnMove(InputValue value)
     {
         if (!gameStarted) { return; }
