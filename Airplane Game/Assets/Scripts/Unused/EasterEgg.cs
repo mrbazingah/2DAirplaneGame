@@ -32,8 +32,6 @@ public class EasterEgg : MonoBehaviour
 
     void Update()
     {
-        if (hasAlreadyKilled) { return; }
-
         if (Input.GetKeyDown(keys[0]))
         {
             firstKeyPressed = true;
