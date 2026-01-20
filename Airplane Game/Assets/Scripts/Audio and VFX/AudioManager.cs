@@ -247,9 +247,20 @@ public class AudioManager : MonoBehaviour
 
     public void DestroyOnLoad()
     {
-        musicAudioSource?.Stop();
-        SFXAudioSource?.Stop();
-        countdownAudioSource?.Stop();
+        if (musicAudioSource != null)
+        {
+            musicAudioSource.Stop();
+        }
+
+        if (playerAudioSource != null)
+        {
+            playerAudioSource.Stop();
+        }
+
+        if (countdownAudioSource != null)
+        {
+            countdownAudioSource.Stop();
+        }
 
         FindObjectOfType<ButtonClick>()?.SetIsLoadingScene();
 
