@@ -2,4 +2,6 @@ A solo 2D Galaga-like shooter where the objective is to survive as long as you c
 
 Features: Tilemap. progressive difficulty, highscore and timer
 
+Play: https://mrbazinga.itch.io/red-wing
+
 <img width="1152" height="648" alt="Airplane(1)" src="https://github.com/user-attachments/assets/cdd7236c-e731-4bd0-92d0-e483025b9e86" />
